@@ -6,7 +6,7 @@ color 0F
 
 cd /d "%~dp0"
 
-set "REPO_URL=https://github.com/acoscolin/operacionessifu_alex.git"
+set "REPO_URL=https://acoscolin@github.com/acoscolin/operacionessifu_alex.git"
 set "WEB_URL=https://acoscolin.github.io/operacionessifu_alex/"
 set "GIT_USER=acoscolin"
 set "GIT_EMAIL=somospadelbarcelona@gmail.com"
