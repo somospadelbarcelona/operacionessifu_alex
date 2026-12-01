@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SUPER MOTOR LIVE & VISTA EN TIEMPO REAL DE FICHAJES - SIFU GIRONA v2.0
+   SUPER MOTOR LIVE & VISTA EN TIEMPO REAL DE FICHAJES - SIFU BARCELONA v2.1
    ========================================================================== */
 
 (function () {
@@ -13,17 +13,20 @@
     nextSyncCountdown: 900, // 15 min en segundos
     countdownTimer: null,
     pollTimer: null,
+    syncElapsedTimer: null,
+    syncWatcherTimer: null,
+    isSyncing: false,
     serverUrl: (location.port === '5006') ? '' : 'http://localhost:5006',
 
     init() {
-      console.log('⚡ Iniciando FichajesLiveEngine v2.0...');
+      console.log('⚡ Iniciando FichajesLiveEngine v2.1...');
       this.startConnection();
       this.startCountdown();
     },
 
     startConnection() {
       const sseEndpoint = `${this.serverUrl}/api/fichajes/stream`;
-      
+
       try {
         if (window.EventSource) {
           if (this.eventSource) {
@@ -39,17 +42,37 @@
             console.log('⚡ Conectado al bus SSE de fichajes');
           });
 
+          this.eventSource.addEventListener('sync_status', (e) => {
+            try {
+              const info = JSON.parse(e.data);
+              console.log('⚡ Sync status SSE:', info);
+              if (info.status === 'running') {
+                this.setBtnSyncing(true, 'Auditoría en curso...');
+              } else if (info.status === 'completed') {
+                this.showToast(`✅ Sincronización en vivo completada (${info.fecha || 'actualizada'}).`);
+                this.setBtnSyncing(false);
+                this.fetchLatestPayload();
+              } else if (info.status === 'error') {
+                this.showToast(`⚠️ Error en auditoría: ${info.error || 'revisar logs'}`);
+                this.setBtnSyncing(false);
+              }
+            } catch (err) {
+              console.warn('Error en SSE sync_status:', err);
+            }
+          });
+
           this.eventSource.addEventListener('update', (e) => {
             try {
               const data = JSON.parse(e.data);
               this.onDataReceived(data);
+              this.setBtnSyncing(false);
             } catch (err) {
               console.warn('Error parseando datos SSE:', err);
             }
           });
 
           this.eventSource.onerror = (err) => {
-            // Si falla el servidor SSE local, cambiamos a modo archivo/polling sin bloquear
+            // Si falla el servidor SSE local, cambiamos a modo HTTP polling sin bloquear
             this.connected = false;
             this.mode = 'polling';
             this.updateBadgeStatus('polling', '🔵 MODO LOCAL / POLLING');
@@ -72,16 +95,17 @@
 
     async fetchLatestPayload() {
       try {
-        const res = await fetch(`${this.serverUrl}/api/fichajes?t=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetch(`${this.serverUrl}/api/fichajes`, { cache: 'no-cache' }) // ETag → 304 si no hay cambios;
         if (res.ok) {
           const data = await res.json();
           this.onDataReceived(data);
           this.updateBadgeStatus('live', '🟢 CONECTADO (HTTP LOCAL)');
+          return;
         }
       } catch (err) {
         // Fallback a script tag dinámico
-        this.reloadScriptTag();
       }
+      this.reloadScriptTag();
     },
 
     reloadScriptTag() {
@@ -93,7 +117,9 @@
       s.onload = () => {
         if (window.FICHAJES_CONTRASTE_PAYLOAD) {
           this.onDataReceived(window.FICHAJES_CONTRASTE_PAYLOAD, false);
-          this.updateBadgeStatus('local', '⚪ ARCHIVO LOCAL');
+          if (this.mode !== 'sse') {
+            this.updateBadgeStatus('local', '⚪ ARCHIVO LOCAL');
+          }
         }
       };
       document.head.appendChild(s);
@@ -107,8 +133,24 @@
       this.lastUpdate = new Date();
       this.nextSyncCountdown = (payload.sync_salud && payload.sync_salud.intervalo_min ? payload.sync_salud.intervalo_min * 60 : 900);
 
+      // Guardar en localStorage para persistencia
+      if (payload.fecha_sincronizacion) {
+        localStorage.setItem('sifu_fichajes_last_sync_contraste', payload.fecha_sincronizacion);
+        const lbl = document.getElementById('fich-last-sync-label');
+        if (lbl) lbl.textContent = payload.fecha_sincronizacion;
+      }
+
       if (window.FichajesModule && typeof window.FichajesModule.refreshUI === 'function') {
         window.FichajesModule.refreshUI();
+      }
+
+      if (window.SifuEnterprisePlatform && typeof window.SifuEnterprisePlatform.invalidateConsolidatedCache === 'function') {
+        window.SifuEnterprisePlatform.invalidateConsolidatedCache();
+        if (typeof window.SifuEnterprisePlatform.loadTimeTrackingData === 'function' &&
+            typeof window.SifuEnterprisePlatform.getActiveModule === 'function' &&
+            window.SifuEnterprisePlatform.getActiveModule() === 'time_tracking') {
+          window.SifuEnterprisePlatform.loadTimeTrackingData();
+        }
       }
 
       if (showToast && prevSync && prevSync !== payload.fecha_sincronizacion) {
@@ -156,49 +198,120 @@
       toast.classList.add('visible');
       setTimeout(() => {
         toast.classList.remove('visible');
-      }, 4000);
+      }, 4500);
+    },
+
+    setBtnSyncing(active, customText) {
+      const btn = document.getElementById('fich-btn-sync');
+      const txt = document.getElementById('fich-btn-sync-text');
+
+      if (active) {
+        this.isSyncing = true;
+        if (btn) {
+          btn.classList.add('syncing');
+          btn.disabled = true;
+        }
+
+        if (this.syncElapsedTimer) clearInterval(this.syncElapsedTimer);
+        let sec = 0;
+        if (txt) txt.textContent = customText || 'Sincronizando 48 trabajadores... (0s)';
+
+        this.syncElapsedTimer = setInterval(() => {
+          sec++;
+          if (txt && this.isSyncing) {
+            txt.textContent = customText ? `${customText} (${sec}s)` : `Sincronizando 48 trabajadores... (${sec}s)`;
+          }
+        }, 1000);
+      } else {
+        this.isSyncing = false;
+        if (this.syncElapsedTimer) {
+          clearInterval(this.syncElapsedTimer);
+          this.syncElapsedTimer = null;
+        }
+        if (this.syncWatcherTimer) {
+          clearInterval(this.syncWatcherTimer);
+          this.syncWatcherTimer = null;
+        }
+        if (btn) {
+          btn.classList.remove('syncing');
+          btn.disabled = false;
+        }
+        if (txt) {
+          txt.textContent = 'Sincronizar en Vivo (gruposifuapp)';
+        }
+      }
     },
 
     async triggerManualSync() {
-      const btn = document.getElementById('fich-btn-sync');
-      const txt = document.getElementById('fich-btn-sync-text');
-      if (btn) {
-        btn.classList.add('syncing');
-        btn.disabled = true;
-      }
-      if (txt) txt.textContent = 'Sincronizando en directo...';
-
+      if (this.isSyncing) return;
+      this.setBtnSyncing(true, 'Iniciando auditoría en vivo...');
       this.showToast('🚀 Lanzando auditoría en vivo en gruposifuapp.gcalidad.com...');
 
+      let liveServerUsed = false;
+
       try {
-        // Intento 1: Servidor live 5006
-        let res = null;
+        // Intento 1: Servidor live en puerto 5006
         try {
-          res = await fetch(`${this.serverUrl}/api/fichajes/sync`, { method: 'POST' });
-        } catch (e) {
-          // Intento 2: Bridge existente en 5005
-          res = await fetch('http://127.0.0.1:5005/sync_contraste', { cache: 'no-store' });
+          const res = await fetch(`${this.serverUrl}/api/fichajes/sync`, { 
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+          });
+          if (res && (res.ok || res.status === 200 || res.status === 409)) {
+            const data = await res.json();
+            liveServerUsed = true;
+            this.showToast('⚡ Auditoría ejecutándose en segundo plano con 5 navegadores concurrentes...');
+            this.setBtnSyncing(true, 'Extrayendo marcajes Playwright...');
+
+            // Iniciar observador de salud para detectar cuándo termina
+            if (this.syncWatcherTimer) clearInterval(this.syncWatcherTimer);
+            let checks = 0;
+            this.syncWatcherTimer = setInterval(async () => {
+              checks++;
+              try {
+                const hRes = await fetch(`${this.serverUrl}/api/fichajes/health?t=${Date.now()}`);
+                if (hRes.ok) {
+                  const health = await hRes.json();
+                  if (!health.sync_en_curso) {
+                    clearInterval(this.syncWatcherTimer);
+                    this.syncWatcherTimer = null;
+                    await this.fetchLatestPayload();
+                    this.setBtnSyncing(false);
+                    this.showToast('✅ Auditoría completada con éxito. Datos actualizados en pantalla.');
+                  }
+                }
+              } catch (e) {
+                // Si falla el check puntual, esperar al siguiente
+              }
+              // Límite de seguridad: 3 minutos
+              if (checks > 60) {
+                clearInterval(this.syncWatcherTimer);
+                this.syncWatcherTimer = null;
+                await this.fetchLatestPayload();
+                this.setBtnSyncing(false);
+              }
+            }, 3000);
+            return;
+          }
+        } catch (eLive) {
+          console.warn('Servidor live 5006 no respondió al POST de sync, recurriendo a Bridge 5005:', eLive.message);
         }
 
-        if (res && res.ok) {
-          this.showToast('✅ Sincronización finalizada con éxito. Actualizando vista...');
-          setTimeout(() => {
-            this.fetchLatestPayload();
-          }, 2000);
+        // Intento 2: Bridge existente en puerto 5005
+        this.setBtnSyncing(true, 'Conectando con Bridge 5005...');
+        const bridgeRes = await fetch('http://127.0.0.1:5005/sync_contraste', { cache: 'no-store' });
+        if (bridgeRes && bridgeRes.ok) {
+          const bData = await bridgeRes.json();
+          this.showToast(`✅ Sincronizados ${bData.total_trabajadores || 48} trabajadores desde gruposifuapp.`);
+          await this.fetchLatestPayload();
+          this.setBtnSyncing(false);
         } else {
-          this.showToast('⚠️ La sincronización está ejecutándose en segundo plano.');
+          throw new Error('Respuesta no satisfactoria del servidor de sincronización.');
         }
       } catch (err) {
-        this.showToast('⚠️ Conectando con el proceso en segundo plano...');
+        console.error('Error lanzando sincronización:', err);
+        this.showToast(`⚠️ No se pudo completar la sincronización directa: ${err.message}. Comprueba que Iniciar_Supervisor_Puente.bat o Lanzar_Fichajes_Live.bat estén activos.`);
         this.reloadScriptTag();
-      } finally {
-        setTimeout(() => {
-          if (btn) {
-            btn.classList.remove('syncing');
-            btn.disabled = false;
-          }
-          if (txt) txt.textContent = 'Sincronizar en Vivo';
-        }, 5000);
+        this.setBtnSyncing(false);
       }
     }
   };

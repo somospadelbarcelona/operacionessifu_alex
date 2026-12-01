@@ -9,9 +9,12 @@ __pycache__/
 # Node
 node_modules/
 
-# Entornos virtuales
+# Entornos virtuales y secretos
 venv/
 .env
+.rbac_secret
+*.db-wal
+*.db-shm
 
 # Playwright
 .playwright/

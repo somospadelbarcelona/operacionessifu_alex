@@ -171,6 +171,20 @@
   font-weight: 800 !important;
 }
 
+.fich-cal-cell.fich-status-vacaciones {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  border-color: #7dd3fc !important;
+  font-weight: 800 !important;
+}
+
+.fich-cal-cell.fich-status-descanso {
+  background: #f8fafc !important;
+  color: #64748b !important;
+  border-color: #e2e8f0 !important;
+  font-weight: 700 !important;
+}
+
 .fich-cal-cell.fich-status-hoy-vacio {
   background: #fee2e2 !important;
   color: #b91c1c !important;
@@ -182,6 +196,51 @@
   background: #f8fafc !important;
   color: #94a3b8 !important;
   border-color: #e2e8f0 !important;
+}
+
+.fich-cal-cell.fich-status-fallo {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+  border: 1px solid #f87171 !important;
+  font-weight: 900 !important;
+}
+
+.fich-day-chip.fallo {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+  border: 1px solid #f87171 !important;
+}
+
+.fich-day-chip.incompleto {
+  background: #fef3c7 !important;
+  color: #b45309 !important;
+  border: 1px solid #fbbf24 !important;
+}
+
+.fich-quick-day-chip .day-fail-dot {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+  margin-left: 2px;
+}
+
+.fich-quick-day-chip.active .day-fail-dot {
+  background: #ffffff;
+  color: #dc2626;
+  border-color: #ffffff;
+}
+
+.fich-cal-cell.fich-status-nocontrato {
+  background: #f1f5f9 !important;
+  color: #94a3b8 !important;
+  border: 1px dashed #cbd5e1 !important;
+  opacity: 0.65;
+  cursor: not-allowed !important;
 }
 
 /* Tablero HOY Kanban */

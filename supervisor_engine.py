@@ -10,6 +10,7 @@ import os
 import sys
 import json
 import re
+import threading
 from datetime import datetime, timedelta
 import logging
 
@@ -22,6 +23,9 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MASTER_DATA_FILE = os.path.join(BASE_DIR, "master_data.js")
 SUPERVISOR_DATA_FILE = os.path.join(BASE_DIR, "supervisor_data.js")
 
+_MASTER_CACHE = {"mtime": 0.0, "services": None, "descubiertos": None}
+_MASTER_CACHE_LOCK = threading.Lock()
+
 class SupervisorVirtual:
     def __init__(self, autonomy_level=2):
         self.autonomy_level = autonomy_level  # 1: Asesor, 2: Supervisado, 3: Autónomo
@@ -32,25 +36,41 @@ class SupervisorVirtual:
         self.snapshot = {}
 
     def load_master_data(self):
-        """Carga los datos del Excel Maestro extraídos en master_data.js."""
+        """Carga los datos del Excel Maestro extraídos en master_data.js (con caché por mtime)."""
         if not os.path.exists(MASTER_DATA_FILE):
             logger.error(f"No existe {MASTER_DATA_FILE}")
             return False
 
         try:
+            mtime = os.path.getmtime(MASTER_DATA_FILE)
+            with _MASTER_CACHE_LOCK:
+                if _MASTER_CACHE["services"] is not None and _MASTER_CACHE["mtime"] == mtime:
+                    self.master_services = list(_MASTER_CACHE["services"])
+                    self.descubiertos = list(_MASTER_CACHE["descubiertos"] or [])
+                    return True
+
             with open(MASTER_DATA_FILE, "r", encoding="utf-8") as f:
                 content = f.read()
 
+            services = []
+            descubiertos = []
             # Extraer INITIAL_MASTER_DATA
             m_master = re.search(r'window\.INITIAL_MASTER_DATA\s*=\s*(\[.*?\]);', content, re.DOTALL)
             if m_master:
-                self.master_services = json.loads(m_master.group(1))
+                services = json.loads(m_master.group(1))
 
             # Extraer INITIAL_DESCUBIERTOS_DATA
             m_desc = re.search(r'window\.INITIAL_DESCUBIERTOS_DATA\s*=\s*(\[.*?\]);', content, re.DOTALL)
             if m_desc:
-                self.descubiertos = json.loads(m_desc.group(1))
+                descubiertos = json.loads(m_desc.group(1))
 
+            with _MASTER_CACHE_LOCK:
+                _MASTER_CACHE["mtime"] = mtime
+                _MASTER_CACHE["services"] = services
+                _MASTER_CACHE["descubiertos"] = descubiertos
+
+            self.master_services = list(services)
+            self.descubiertos = list(descubiertos)
             logger.info(f"Cargados {len(self.master_services)} servicios y {len(self.descubiertos)} descubiertos del Excel Maestro.")
             return True
         except Exception as e:

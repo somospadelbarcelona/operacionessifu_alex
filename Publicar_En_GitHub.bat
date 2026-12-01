@@ -12,6 +12,11 @@ echo ========================================================
 echo.
 
 echo Enviando los cambios del super motor v2 a GitHub...
+git add -A >nul 2>&1
+git diff --cached --quiet
+if %errorlevel% neq 0 (
+    git commit -m "Auto-sync SAP HO y fichajes %date% %time%" >nul 2>&1
+)
 git push origin main
 
 echo.
@@ -31,4 +36,5 @@ if %errorlevel% equ 0 (
 )
 
 echo.
-pause
+timeout /t 3 >nul
+exit /b 0

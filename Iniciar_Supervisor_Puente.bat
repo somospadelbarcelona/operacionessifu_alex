@@ -24,7 +24,7 @@ if %errorlevel% neq 0 (
     )
 )
 
-netstat -ano | findstr :5005 >nul 2>nul
+netstat -ano | findstr ":5005 " | findstr "LISTENING" >nul 2>nul
 if %errorlevel% equ 0 (
     echo [INFO] El servidor puente ya esta activo en el puerto 5005.
     echo Puedes hacer clic en "Sincronizar en Vivo" en el Dashboard.
@@ -42,5 +42,6 @@ echo.
 if %errorlevel% neq 0 (
     echo.
     echo [AVISO] El servidor puente se ha cerrado.
-    pause
+    timeout /t 3 >nul
+    exit /b 1
 )
