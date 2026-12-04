@@ -6,7 +6,16 @@
 (function () {
   'use strict';
 
-  const API_BASE = window.location.origin;
+  const API_BASE = (() => {
+    if (window.SIFU_API_BASE) return window.SIFU_API_BASE.replace(/\/$/, '');
+    const loc = window.location;
+    if ((loc.protocol === 'http:' || loc.protocol === 'https:') && !loc.hostname.endsWith('github.io')) {
+      if (loc.port === '5010' || (loc.hostname !== '127.0.0.1' && loc.hostname !== 'localhost')) {
+        return loc.origin;
+      }
+    }
+    return 'http://127.0.0.1:5010';
+  })();
   const TOKEN_KEY = 'sifu_rbac_access_token';
   let accessToken = sessionStorage.getItem(TOKEN_KEY) || '';
   let currentTab = 'dashboard';
@@ -139,10 +148,19 @@
   async function api(path, opts = {}) {
     const headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
     if (accessToken) headers['Authorization'] = `Bearer ${accessToken}`;
-    const res = await fetch(`${API_BASE}${path}`, { ...opts, headers, credentials: 'include' });
+    const fetchOpts = { ...opts, headers };
+    if (window.location.origin === API_BASE) {
+      fetchOpts.credentials = 'include';
+    }
+    let res;
+    try {
+      res = await fetch(`${API_BASE}${path}`, fetchOpts);
+    } catch (netErr) {
+      throw new Error(`No se puede conectar con el servidor SIFU (${API_BASE}). Ejecuta Abrir_App_SIFU.bat o abre http://127.0.0.1:5010/admin.`);
+    }
     const txt = await res.text();
     let json = {};
-    try { json = txt ? JSON.parse(txt) : {}; } catch (e) { json = { detail: txt }; }
+    try { json = txt ? JSON.parse(txt) : {}; } catch (e) { json = { detail: txt.includes('<html') ? `Error HTTP ${res.status} del servidor` : txt }; }
     if (!res.ok) {
       throw new Error(json.detail || `Error HTTP ${res.status}`);
     }

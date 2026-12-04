@@ -3,9 +3,9 @@
   "id_responsable": "0801",
   "division": "0801",
   "total_servicios": 704,
-  "cubiertos": 234,
-  "incidencias": 470,
-  "score_salud": 33,
+  "cubiertos": 0,
+  "incidencias": 704,
+  "score_salud": 0,
   "servicios": [
     {
       "base": "PROY014307",
@@ -17,15 +17,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (CLAUDIA NOLE NOLE, ALVARO MONSERRATE POSLIGUA ALAVA, ANTONIO MARCELI RAZA LISINTUNA, EDUARD KARAPETYAN, ANA MARIA NICUDEMOS DUVAL). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "CLAUDIA NOLE NOLE",
-        "ALVARO MONSERRATE POSLIGUA ALAVA",
-        "ANTONIO MARCELI RAZA LISINTUNA",
-        "EDUARD KARAPETYAN",
-        "ANA MARIA NICUDEMOS DUVAL"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY014307-P1) ni en P2 (PROY014307-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -59,11 +53,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (PEDRO JOSE GALERA GARCIA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "PEDRO JOSE GALERA GARCIA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (P000079-P1) ni en P2 (P000079-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -118,11 +110,9 @@
       "gestor": "Liana Garayshina",
       "id_gestor": "00065945",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (RICARDO MUÑOZ NAVARRO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "RICARDO MUÑOZ NAVARRO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (P000116-P1) ni en P2 (P000116-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "FRANCISCO JOSE AMARO RUEDA",
         "AGUSTIN BENIDIO SARTAGES",
@@ -158,11 +148,9 @@
       "gestor": "Adrià Serrano",
       "id_gestor": "00063967",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JAVIER LAGARES LOPEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JAVIER LAGARES LOPEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001107-P1) ni en P2 (PROY001107-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "IGNASI CRESPO LLAVADOR",
         "DAVID GUTIERREZ BUENO",
@@ -179,11 +167,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (HUGO OSVALDO OLIVARES RUBIO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "HUGO OSVALDO OLIVARES RUBIO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001181-P1) ni en P2 (PROY001181-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -200,11 +186,9 @@
       "gestor": "Liana Garayshina",
       "id_gestor": "00065945",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (FRANCISCO JAVIER RUBIO NAVARRO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FRANCISCO JAVIER RUBIO NAVARRO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001201-P1) ni en P2 (PROY001201-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "FRANCISCO JOSE AMARO RUEDA",
         "AGUSTIN BENIDIO SARTAGES",
@@ -221,11 +205,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (FRANCISCO JAVIER LEYTON DE GRANDI). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FRANCISCO JAVIER LEYTON DE GRANDI"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001209-P1) ni en P2 (PROY001209-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -242,11 +224,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ANTONIO PONCE MELENDEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ANTONIO PONCE MELENDEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001210-P1) ni en P2 (PROY001210-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -263,11 +243,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (MONTSERRAT DE LOS SANTOS BENITEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MONTSERRAT DE LOS SANTOS BENITEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001212-P1) ni en P2 (PROY001212-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -303,11 +281,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (PAULO RIBERA RODRIGUEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "PAULO RIBERA RODRIGUEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001219-P1) ni en P2 (PROY001219-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -324,11 +300,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (YOLANDA PODEROSO DE MOYA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "YOLANDA PODEROSO DE MOYA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001347-P1) ni en P2 (PROY001347-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -345,11 +319,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (TRINIDAD ORTIZ LOPEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "TRINIDAD ORTIZ LOPEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001350-P1) ni en P2 (PROY001350-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -366,11 +338,9 @@
       "gestor": "Liana Garayshina",
       "id_gestor": "00065945",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (BERNABE JOSE ARCO ALCALA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "BERNABE JOSE ARCO ALCALA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001356-P1) ni en P2 (PROY001356-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "FRANCISCO JOSE AMARO RUEDA",
         "AGUSTIN BENIDIO SARTAGES",
@@ -387,11 +357,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JOAN CARLES CAMINAL VENTURA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JOAN CARLES CAMINAL VENTURA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001654-P1) ni en P2 (PROY001654-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -427,11 +395,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (NURIA SOLA PUJOL). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "NURIA SOLA PUJOL"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001676-P1) ni en P2 (PROY001676-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -448,11 +414,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (SALVADOR SANCHEZ MELENDEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "SALVADOR SANCHEZ MELENDEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001790-P1) ni en P2 (PROY001790-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -507,11 +471,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MARIA ASUNCION GARCIA ARANZABAL). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MARIA ASUNCION GARCIA ARANZABAL"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY004205-P1) ni en P2 (PROY004205-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -623,11 +585,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (NAIMA EL HIFD). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "NAIMA EL HIFD"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY005558-P1) ni en P2 (PROY005558-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -644,11 +604,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (TRINIDAD ORTIZ LOPEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "TRINIDAD ORTIZ LOPEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY005631-P1) ni en P2 (PROY005631-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -665,11 +623,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (CECILIA QUINTANA FERNANDEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "CECILIA QUINTANA FERNANDEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY005712-P1) ni en P2 (PROY005712-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -705,13 +661,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (FEDERICO PANIAGUA VEGA, ROSARIO RODRIGUEZ GARCIA, CESAR MANSILLA GARCIA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FEDERICO PANIAGUA VEGA",
-        "ROSARIO RODRIGUEZ GARCIA",
-        "CESAR MANSILLA GARCIA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY005778-P1) ni en P2 (PROY005778-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -747,11 +699,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (EVELYN ROXANA GARCIA FIGUEROA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "EVELYN ROXANA GARCIA FIGUEROA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY005913-P1) ni en P2 (PROY005913-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -768,11 +718,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (EDWIN ESCARLIN ALAVA TRIVIÑO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "EDWIN ESCARLIN ALAVA TRIVIÑO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY006343-P1) ni en P2 (PROY006343-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -789,11 +737,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (BEATRIZ GARCIA ALBARCA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "BEATRIZ GARCIA ALBARCA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY006411-P1) ni en P2 (PROY006411-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -810,14 +756,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MARIA DEL CARMEN TORRES GUIRAO, ALFREDO VALENTIN EGEA, ANA ISABEL DE JODAR GASSOL, CRISTINA CONESA BLASCO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MARIA DEL CARMEN TORRES GUIRAO",
-        "ALFREDO VALENTIN EGEA",
-        "ANA ISABEL DE JODAR GASSOL",
-        "CRISTINA CONESA BLASCO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY006912-P1) ni en P2 (PROY006912-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -834,11 +775,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (DANIEL MERINO AMAYA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "DANIEL MERINO AMAYA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY006984-P1) ni en P2 (PROY006984-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -855,11 +794,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JULIAN CASTILLO MARTINEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JULIAN CASTILLO MARTINEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY007285-P1) ni en P2 (PROY007285-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -952,11 +889,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MONTSERRAT DE LOS SANTOS BENITEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MONTSERRAT DE LOS SANTOS BENITEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY007384-P1) ni en P2 (PROY007384-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -992,12 +927,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ROGER DE ZUAZNABAR ALTIMIRA, MANUEL LOPEZ ORTEGA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ROGER DE ZUAZNABAR ALTIMIRA",
-        "MANUEL LOPEZ ORTEGA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY008050-P1) ni en P2 (PROY008050-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -1033,12 +965,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ASSUMPCIO BOTEY SEBASTIA, ARNALD VINYALS NEGRE). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ASSUMPCIO BOTEY SEBASTIA",
-        "ARNALD VINYALS NEGRE"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY008082-P1) ni en P2 (PROY008082-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -1055,11 +984,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JUAN BLAZQUEZ FUSARO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JUAN BLAZQUEZ FUSARO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY008373-P1) ni en P2 (PROY008373-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -1095,11 +1022,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JUANA MARIA VERA LUCAS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JUANA MARIA VERA LUCAS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY008594-P1) ni en P2 (PROY008594-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -1135,11 +1060,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MARIA ASUNCION GARCIA ARANZABAL). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MARIA ASUNCION GARCIA ARANZABAL"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY008649-P1) ni en P2 (PROY008649-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -1156,11 +1079,9 @@
       "gestor": "Adrià Serrano",
       "id_gestor": "00063967",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JAVIER LAGARES LOPEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JAVIER LAGARES LOPEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY009749-P1) ni en P2 (PROY009749-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "IGNASI CRESPO LLAVADOR",
         "DAVID GUTIERREZ BUENO",
@@ -1177,12 +1098,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ANA ISABEL DE JODAR GASSOL, ANTONIO RAMON MANCEBO SEGOVIA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ANA ISABEL DE JODAR GASSOL",
-        "ANTONIO RAMON MANCEBO SEGOVIA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY009752-P1) ni en P2 (PROY009752-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -1199,11 +1117,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JORDI CANO MUÑOZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JORDI CANO MUÑOZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY009802-P1) ni en P2 (PROY009802-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -1220,11 +1136,9 @@
       "gestor": "Liana Garayshina",
       "id_gestor": "00065945",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JOSE LIÑAN RUIZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JOSE LIÑAN RUIZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY010017-P1) ni en P2 (PROY010017-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "FRANCISCO JOSE AMARO RUEDA",
         "AGUSTIN BENIDIO SARTAGES",
@@ -1241,11 +1155,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (GINES EDUARDO MENDOZA HERRERA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "GINES EDUARDO MENDOZA HERRERA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY010046-P1) ni en P2 (PROY010046-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -1281,11 +1193,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (FREDDY JULIAN GONZALEZ SILVA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FREDDY JULIAN GONZALEZ SILVA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY010078-P1) ni en P2 (PROY010078-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -1321,11 +1231,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JESUS GONZALEZ RUIZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JESUS GONZALEZ RUIZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY010953-P1) ni en P2 (PROY010953-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -1342,11 +1250,9 @@
       "gestor": "Adrià Serrano",
       "id_gestor": "00063967",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (IGNASI CRESPO LLAVADOR). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "IGNASI CRESPO LLAVADOR"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY011472-P1) ni en P2 (PROY011472-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "IGNASI CRESPO LLAVADOR",
         "DAVID GUTIERREZ BUENO",
@@ -1420,13 +1326,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (LAMIAA AJAKOUK BEN SERGHINE, YOLANDA OLIVARES DOMINGUEZ, MONTSERRAT BAENA GRIMA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "LAMIAA AJAKOUK BEN SERGHINE",
-        "YOLANDA OLIVARES DOMINGUEZ",
-        "MONTSERRAT BAENA GRIMA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY011521-P1) ni en P2 (PROY011521-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -1443,12 +1345,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (FLOCELO PUIG GASULL, JULIO EDGARD NAVARRO SANCHEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FLOCELO PUIG GASULL",
-        "JULIO EDGARD NAVARRO SANCHEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY011628-P1) ni en P2 (PROY011628-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -1465,11 +1364,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (SARA RAMIREZ GARCIA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "SARA RAMIREZ GARCIA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY011723-P1) ni en P2 (PROY011723-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -1505,14 +1402,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MONTSERRAT HERNANDEZ BERMEJO, ALBERTO QUESADA HERNANDEZ, VERONICA NUÑEZ CARREGAL, DENISSE ARLETTY ANCAYA ZUÑIGA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MONTSERRAT HERNANDEZ BERMEJO",
-        "ALBERTO QUESADA HERNANDEZ",
-        "VERONICA NUÑEZ CARREGAL",
-        "DENISSE ARLETTY ANCAYA ZUÑIGA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY012048-P1) ni en P2 (PROY012048-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -1548,12 +1440,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (FERNANDO SANCHEZ VALENCIA, CARLOS SOLER PASTOR). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FERNANDO SANCHEZ VALENCIA",
-        "CARLOS SOLER PASTOR"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY012436-P1) ni en P2 (PROY012436-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -1570,12 +1459,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (RAQUEL BELMONTE EXPOSITO, DELIA AURORA CARDONA GOMEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "RAQUEL BELMONTE EXPOSITO",
-        "DELIA AURORA CARDONA GOMEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY012586-P1) ni en P2 (PROY012586-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -1592,11 +1478,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (NATALIA GAVRILENKO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "NATALIA GAVRILENKO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY012631-P1) ni en P2 (PROY012631-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -1613,11 +1497,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (AROA RAMOS MONTERO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "AROA RAMOS MONTERO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY012801-P1) ni en P2 (PROY012801-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -1634,11 +1516,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (PASTOR SUAREZ MARIN). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "PASTOR SUAREZ MARIN"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY012804-P1) ni en P2 (PROY012804-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -1674,17 +1554,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (SANDRA COSTA LOPEZ, ELISABET TRIANA RODRIGUEZ, ISABEL MARIA LOPEZ GUIRAO, VANESSA PEREZ MARTIN, MARIA CARMEN MARIN LOPEZ, JENNIFFER PEREZ PEREZ, GEMMA FERMIÑAN FLORES). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "SANDRA COSTA LOPEZ",
-        "ELISABET TRIANA RODRIGUEZ",
-        "ISABEL MARIA LOPEZ GUIRAO",
-        "VANESSA PEREZ MARTIN",
-        "MARIA CARMEN MARIN LOPEZ",
-        "JENNIFFER PEREZ PEREZ",
-        "GEMMA FERMIÑAN FLORES"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY013129-P1) ni en P2 (PROY013129-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -1701,12 +1573,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ITZIAR SAMPER VOLTA, CARLOS ALFREDO MEDRANO MARTINEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ITZIAR SAMPER VOLTA",
-        "CARLOS ALFREDO MEDRANO MARTINEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY013403-P1) ni en P2 (PROY013403-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -1723,14 +1592,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MONICA CALLADO GARCIA, CARLOS ALFREDO MEDRANO MARTINEZ, SIDI AHMED BOUHADI, SOUMAYA EL ASSAS RBATI). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MONICA CALLADO GARCIA",
-        "CARLOS ALFREDO MEDRANO MARTINEZ",
-        "SIDI AHMED BOUHADI",
-        "SOUMAYA EL ASSAS RBATI"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY014012-P1) ni en P2 (PROY014012-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -1785,11 +1649,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (IVAN SIMARRO BLANCO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "IVAN SIMARRO BLANCO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY014376-P1) ni en P2 (PROY014376-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -1806,11 +1668,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ANTONIO MORAGUES SIGNES). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ANTONIO MORAGUES SIGNES"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY014687-P1) ni en P2 (PROY014687-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -1827,11 +1687,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (IVAN FRIAS ROSALES). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "IVAN FRIAS ROSALES"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY015850-P1) ni en P2 (PROY015850-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -1848,11 +1706,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MARIA ASUNCION GARCIA ARANZABAL). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MARIA ASUNCION GARCIA ARANZABAL"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY015868-P1) ni en P2 (PROY015868-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -1869,11 +1725,9 @@
       "gestor": "Adrià Serrano",
       "id_gestor": "00063967",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (PERE OLLER MARTOS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "PERE OLLER MARTOS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY016101-P1) ni en P2 (PROY016101-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "IGNASI CRESPO LLAVADOR",
         "DAVID GUTIERREZ BUENO",
@@ -1890,11 +1744,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (SARA RAMIREZ GARCIA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "SARA RAMIREZ GARCIA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY016292-P1) ni en P2 (PROY016292-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -1930,12 +1782,9 @@
       "gestor": "Liana Garayshina",
       "id_gestor": "00065945",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (EDUARDO VALVERDE NAVARRO, TOMAS ANTONIO VILLANUEVA VELASCO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "EDUARDO VALVERDE NAVARRO",
-        "TOMAS ANTONIO VILLANUEVA VELASCO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY016823-P1) ni en P2 (PROY016823-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "FRANCISCO JOSE AMARO RUEDA",
         "AGUSTIN BENIDIO SARTAGES",
@@ -1952,11 +1801,9 @@
       "gestor": "Adrià Serrano",
       "id_gestor": "00063967",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (DIDAC LLORCA CONDE). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "DIDAC LLORCA CONDE"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY016862-P1) ni en P2 (PROY016862-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "IGNASI CRESPO LLAVADOR",
         "DAVID GUTIERREZ BUENO",
@@ -1973,18 +1820,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (FLAVIA MARTINEZ, CARLA ANDREA PINTO RODRIGUEZ, MARIA DOLORES PARRA RIVAS, CARLA PLA MUÑOZ, ROXANA PATRICIA CERNA BONIFAZ, JUAN JOSE VASCONCELLOS ANDRES, QAISAR MUNIR, LUZ GIMENEZ TURCO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FLAVIA MARTINEZ",
-        "CARLA ANDREA PINTO RODRIGUEZ",
-        "MARIA DOLORES PARRA RIVAS",
-        "CARLA PLA MUÑOZ",
-        "ROXANA PATRICIA CERNA BONIFAZ",
-        "JUAN JOSE VASCONCELLOS ANDRES",
-        "QAISAR MUNIR",
-        "LUZ GIMENEZ TURCO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY017070-P1) ni en P2 (PROY017070-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -2001,11 +1839,9 @@
       "gestor": "Liana Garayshina",
       "id_gestor": "00065945",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (YOLANDA PODEROSO DE MOYA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "YOLANDA PODEROSO DE MOYA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY017256-P1) ni en P2 (PROY017256-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "FRANCISCO JOSE AMARO RUEDA",
         "AGUSTIN BENIDIO SARTAGES",
@@ -2041,11 +1877,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (CECILIA QUINTANA FERNANDEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "CECILIA QUINTANA FERNANDEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY017628-P1) ni en P2 (PROY017628-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -2081,11 +1915,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JUDITH ALEJO LOPEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JUDITH ALEJO LOPEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY017894-P1) ni en P2 (PROY017894-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -2121,12 +1953,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MONICA SAORIN COLLADO, ELISABET ALTOZANO SOJO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MONICA SAORIN COLLADO",
-        "ELISABET ALTOZANO SOJO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY018100-P1) ni en P2 (PROY018100-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -2143,15 +1972,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JOSEP ORIOL VENDRELL CARBO, JOSE MARTINEZ SARABIA, ANGEL PINTO ROJAS, ABDELKADER CHANFOUE AHROUCH, ANA ISABEL DE JODAR GASSOL). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JOSEP ORIOL VENDRELL CARBO",
-        "JOSE MARTINEZ SARABIA",
-        "ANGEL PINTO ROJAS",
-        "ABDELKADER CHANFOUE AHROUCH",
-        "ANA ISABEL DE JODAR GASSOL"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY018278-P1) ni en P2 (PROY018278-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -2168,11 +1991,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MANUEL LOPEZ ORTEGA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MANUEL LOPEZ ORTEGA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY018305-P1) ni en P2 (PROY018305-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -2208,11 +2029,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MUHAMMAD RASHID BEGUM). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MUHAMMAD RASHID BEGUM"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY018537-P1) ni en P2 (PROY018537-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -2267,11 +2086,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (DAVID CARDONA GIL). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "DAVID CARDONA GIL"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (P000067-P1) ni en P2 (P000067-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -2288,11 +2105,9 @@
       "gestor": "Liana Garayshina",
       "id_gestor": "00065945",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (VICTOR FABIAN CHERREZ CHANGO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "VICTOR FABIAN CHERREZ CHANGO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (P000094-P1) ni en P2 (P000094-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "FRANCISCO JOSE AMARO RUEDA",
         "AGUSTIN BENIDIO SARTAGES",
@@ -2309,11 +2124,9 @@
       "gestor": "Liana Garayshina",
       "id_gestor": "00065945",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ANTONI CAMPRUBI RECHES). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ANTONI CAMPRUBI RECHES"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY005180-P1) ni en P2 (PROY005180-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "FRANCISCO JOSE AMARO RUEDA",
         "AGUSTIN BENIDIO SARTAGES",
@@ -2330,11 +2143,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JUAN MANUEL PLATA ACOSTA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JUAN MANUEL PLATA ACOSTA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY005696-P1) ni en P2 (PROY005696-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -2351,11 +2162,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MOHAMED KABBOURI). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MOHAMED KABBOURI"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY007343-P1) ni en P2 (PROY007343-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -2372,11 +2181,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (EULALIA REY MARTIN). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "EULALIA REY MARTIN"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY008589-P1) ni en P2 (PROY008589-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -2393,12 +2200,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ANA SANCHEZ BARRANCO, MARIA DOLORES CORTES VILLENA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ANA SANCHEZ BARRANCO",
-        "MARIA DOLORES CORTES VILLENA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY008644-P1) ni en P2 (PROY008644-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -2434,11 +2238,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (M ANGELES SANCHEZ GOMEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "M ANGELES SANCHEZ GOMEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY011557-P1) ni en P2 (PROY011557-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -2474,11 +2276,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (LAURA BONILLA GRANADOS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "LAURA BONILLA GRANADOS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY012920-P1) ni en P2 (PROY012920-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -2495,12 +2295,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (NICULAI SORIN ALUCAI, ANNA LAURA SERRANO HURTADO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "NICULAI SORIN ALUCAI",
-        "ANNA LAURA SERRANO HURTADO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY013450-P1) ni en P2 (PROY013450-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -2517,12 +2314,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (LUIS MIGUEL NAVARRO VELASCO, NURIA GARCIA LOPEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "LUIS MIGUEL NAVARRO VELASCO",
-        "NURIA GARCIA LOPEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY013759-P1) ni en P2 (PROY013759-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -2539,12 +2333,9 @@
       "gestor": "Adrià Serrano",
       "id_gestor": "00063967",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JOSE MARIA BASCUÑANA BELMONTE, AURELIO PUJOL COCA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JOSE MARIA BASCUÑANA BELMONTE",
-        "AURELIO PUJOL COCA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY013827-P1) ni en P2 (PROY013827-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "IGNASI CRESPO LLAVADOR",
         "DAVID GUTIERREZ BUENO",
@@ -2561,11 +2352,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JOSE TAVIRA BERNAL). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JOSE TAVIRA BERNAL"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY018350-P1) ni en P2 (PROY018350-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -2601,11 +2390,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (MELANY SANCHEZ ENAJAS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MELANY SANCHEZ ENAJAS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY018521-P1) ni en P2 (PROY018521-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -2622,11 +2409,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JUAN YEGUAS RODRIGUEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JUAN YEGUAS RODRIGUEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (P000060-P1) ni en P2 (P000060-P2-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -2662,17 +2447,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "DIRECTO",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía DIRECTO (SERGIO TOMAS SIGUENZA, SORAYA VIVIANA NICKLAS CANTOS, RAUL PEREZ POLO, ANA ISABEL DE JODAR GASSOL, MARTA CARDELUS VIÑAS, MANUEL LOPEZ ORTEGA, MARIA EVELYN CABALLERO DE AVALOS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "SERGIO TOMAS SIGUENZA",
-        "SORAYA VIVIANA NICKLAS CANTOS",
-        "RAUL PEREZ POLO",
-        "ANA ISABEL DE JODAR GASSOL",
-        "MARTA CARDELUS VIÑAS",
-        "MANUEL LOPEZ ORTEGA",
-        "MARIA EVELYN CABALLERO DE AVALOS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PGOC018081A) ni en P2 (PGOC018081A-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -2689,15 +2466,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "DIRECTO",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía DIRECTO (ROMAN MARTINEZ CARRILLO, MONICA LAFUENTE MARTINEZ, GLORIA EDITH FRANCO RUIZ, JESUS AYLAGAS ALCARAZ, MARIA LUISA LEZCANO DIAZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ROMAN MARTINEZ CARRILLO",
-        "MONICA LAFUENTE MARTINEZ",
-        "GLORIA EDITH FRANCO RUIZ",
-        "JESUS AYLAGAS ALCARAZ",
-        "MARIA LUISA LEZCANO DIAZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PGOC018081L) ni en P2 (PGOC018081L-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -2733,11 +2504,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "DIRECTO",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía DIRECTO (MARIA ASUNCION GARCIA ARANZABAL). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MARIA ASUNCION GARCIA ARANZABAL"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PIEC018081) ni en P2 (PIEC018081-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -3056,11 +2825,9 @@
       "gestor": "Adrià Serrano",
       "id_gestor": "00063967",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JAVIER LAGARES LOPEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JAVIER LAGARES LOPEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY009749-P2-C001) ni en P2 (PROY009749-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "IGNASI CRESPO LLAVADOR",
         "DAVID GUTIERREZ BUENO",
@@ -3115,11 +2882,9 @@
       "gestor": "Adrià Serrano",
       "id_gestor": "00063967",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (IGNASI CRESPO LLAVADOR). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "IGNASI CRESPO LLAVADOR"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY011472-P2-C001) ni en P2 (PROY011472-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "IGNASI CRESPO LLAVADOR",
         "DAVID GUTIERREZ BUENO",
@@ -3250,11 +3015,9 @@
       "gestor": "Adrià Serrano",
       "id_gestor": "00063967",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (PERE OLLER MARTOS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "PERE OLLER MARTOS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY016101-P2-C001) ni en P2 (PROY016101-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "IGNASI CRESPO LLAVADOR",
         "DAVID GUTIERREZ BUENO",
@@ -3271,11 +3034,9 @@
       "gestor": "Adrià Serrano",
       "id_gestor": "00063967",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (DIDAC LLORCA CONDE). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "DIDAC LLORCA CONDE"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY016862-P2-C001) ni en P2 (PROY016862-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "IGNASI CRESPO LLAVADOR",
         "DAVID GUTIERREZ BUENO",
@@ -3349,11 +3110,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (SHIRLEY DIANA SOLIS INTRIAGO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "SHIRLEY DIANA SOLIS INTRIAGO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY013403-P2-C001) ni en P2 (PROY013403-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -3522,12 +3281,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (DORIS IMADE, MANUEL TUSEVO MONZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "DORIS IMADE",
-        "MANUEL TUSEVO MONZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY005558-P2-C001) ni en P2 (PROY005558-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -3601,11 +3357,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (MONTSERRAT DE LOS SANTOS BENITEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MONTSERRAT DE LOS SANTOS BENITEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001212-P2-C001) ni en P2 (PROY001212-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -3660,11 +3414,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (AROA RAMOS MONTERO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "AROA RAMOS MONTERO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY012801-P2-C001) ni en P2 (PROY012801-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -3871,11 +3623,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JUAN MANUEL PLATA ACOSTA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JUAN MANUEL PLATA ACOSTA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY005696-P2-C001) ni en P2 (PROY005696-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -3892,11 +3642,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (ANTONIO FERNANDEZ BRIA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ANTONIO FERNANDEZ BRIA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY008589-P2-C001) ni en P2 (PROY008589-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -3932,12 +3680,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (MERCEDES ESPINAR GINES, LORENA PEREA QUINTERO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MERCEDES ESPINAR GINES",
-        "LORENA PEREA QUINTERO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY014012-P2-C001) ni en P2 (PROY014012-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -3973,11 +3718,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (LAURA BONILLA GRANADOS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "LAURA BONILLA GRANADOS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY012920-P2-C001) ni en P2 (PROY012920-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -3994,12 +3737,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (LUIS MIGUEL NAVARRO VELASCO, NURIA GARCIA LOPEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "LUIS MIGUEL NAVARRO VELASCO",
-        "NURIA GARCIA LOPEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY013759-P2-C001) ni en P2 (PROY013759-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -4016,11 +3756,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (MELANY SANCHEZ ENAJAS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MELANY SANCHEZ ENAJAS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY018521-P2-C001) ni en P2 (PROY018521-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -4056,15 +3794,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (ANTONIA GARCIA SERVAN, MERCEDES GONZALEZ LLAMAS, JUANA AREVALO CORTES, ANTONIA CANO MORENO, MARIA JESUS MARTINEZ CARRASCAL). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ANTONIA GARCIA SERVAN",
-        "MERCEDES GONZALEZ LLAMAS",
-        "JUANA AREVALO CORTES",
-        "ANTONIA CANO MORENO",
-        "MARIA JESUS MARTINEZ CARRASCAL"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY014307-P2-C018) ni en P2 (PROY014307-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -4081,21 +3813,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JONATHAN SENA MEDINA, MARIA CARMEN LEMA GRAIÑO, JOHN JAIRO BUITRAGO MOLINA, SONNIA MARIA RECALDE FRANCO, MARLEN WALTERINE DIAZ ORTEGA, ALEXANDRA KRISTINE GARCIA BRUNO, LAIA LERMA CRUZ, ALICIA PARRILLA MARTINEZ, MARIA DOLORES RIOS PINEDA, CARMEN RUIZ GARCIA, EDISON ALEXANDER SUAREZ DELGADO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JONATHAN SENA MEDINA",
-        "MARIA CARMEN LEMA GRAIÑO",
-        "JOHN JAIRO BUITRAGO MOLINA",
-        "SONNIA MARIA RECALDE FRANCO",
-        "MARLEN WALTERINE DIAZ ORTEGA",
-        "ALEXANDRA KRISTINE GARCIA BRUNO",
-        "LAIA LERMA CRUZ",
-        "ALICIA PARRILLA MARTINEZ",
-        "MARIA DOLORES RIOS PINEDA",
-        "CARMEN RUIZ GARCIA",
-        "EDISON ALEXANDER SUAREZ DELGADO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY015730-P2-C018) ni en P2 (PROY015730-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -4112,15 +3832,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (CLAUDIA NOLE NOLE, ALVARO MONSERRATE POSLIGUA ALAVA, ANTONIO MARCELI RAZA LISINTUNA, EDUARD KARAPETYAN, ANA MARIA NICUDEMOS DUVAL). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "CLAUDIA NOLE NOLE",
-        "ALVARO MONSERRATE POSLIGUA ALAVA",
-        "ANTONIO MARCELI RAZA LISINTUNA",
-        "EDUARD KARAPETYAN",
-        "ANA MARIA NICUDEMOS DUVAL"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY014307-P2-C001) ni en P2 (PROY014307-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -4213,11 +3927,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (HUGO OSVALDO OLIVARES RUBIO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "HUGO OSVALDO OLIVARES RUBIO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001181-P2-C001) ni en P2 (PROY001181-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -4348,11 +4060,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (INES ALBA CARBALLO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "INES ALBA CARBALLO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY019083-P2-C001) ni en P2 (PROY019083-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -4388,11 +4098,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (LARA MARTI GUTIERREZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "LARA MARTI GUTIERREZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY012048-P2-C001) ni en P2 (PROY012048-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -4409,12 +4117,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (FERNANDO SANCHEZ VALENCIA, CARLOS SOLER PASTOR). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FERNANDO SANCHEZ VALENCIA",
-        "CARLOS SOLER PASTOR"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY012436-P2-C001) ni en P2 (PROY012436-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -4431,11 +4136,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (FRANCISCO JAVIER LEYTON DE GRANDI). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FRANCISCO JAVIER LEYTON DE GRANDI"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001209-P2-C001) ni en P2 (PROY001209-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -4471,12 +4174,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (MARTA CARDELUS VIÑAS, DANIEL EXPOSITO LIZANA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MARTA CARDELUS VIÑAS",
-        "DANIEL EXPOSITO LIZANA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY018350-P2-C018) ni en P2 (PROY018350-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -4493,11 +4193,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JUDITH ALEJO LOPEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JUDITH ALEJO LOPEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY017894-P2-C001) ni en P2 (PROY017894-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -4514,11 +4212,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (ALEJANDRO ILLANES VILLAVERDE). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ALEJANDRO ILLANES VILLAVERDE"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY018278-P2-C001) ni en P2 (PROY018278-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -4554,12 +4250,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (RAQUEL BELMONTE EXPOSITO, DELIA AURORA CARDONA GOMEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "RAQUEL BELMONTE EXPOSITO",
-        "DELIA AURORA CARDONA GOMEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY012586-P2-C001) ni en P2 (PROY012586-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -4576,11 +4269,9 @@
       "gestor": "Liana Garayshina",
       "id_gestor": "00065945",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (BERNABE JOSE ARCO ALCALA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "BERNABE JOSE ARCO ALCALA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001356-P2-C001) ni en P2 (PROY001356-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "FRANCISCO JOSE AMARO RUEDA",
         "AGUSTIN BENIDIO SARTAGES",
@@ -4616,12 +4307,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (MARTA CARDELUS VIÑAS, MARIA EVELYN CABALLERO DE AVALOS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MARTA CARDELUS VIÑAS",
-        "MARIA EVELYN CABALLERO DE AVALOS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY018828-P2-C018) ni en P2 (PROY018828-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -4638,14 +4326,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (DAVID QUIÑONES RUIZ, GABRIEL DIPORT LOPEZ, VEACESLAV SOBRANETCHI CIBRIC, CARLOS IBAÑEZ ALARCON). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "DAVID QUIÑONES RUIZ",
-        "GABRIEL DIPORT LOPEZ",
-        "VEACESLAV SOBRANETCHI CIBRIC",
-        "CARLOS IBAÑEZ ALARCON"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY007285-P2-C018) ni en P2 (PROY007285-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -4662,11 +4345,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JULIAN CASTILLO MARTINEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JULIAN CASTILLO MARTINEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY007285-P2-C001) ni en P2 (PROY007285-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -4683,11 +4364,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "DIRECTO",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía DIRECTO (FRANCISCO JAVIER MONTORO MARIN). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FRANCISCO JAVIER MONTORO MARIN"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PIEC001081) ni en P2 (PIEC001081-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -4704,11 +4383,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "DIRECTO",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía DIRECTO (SEBASTIAN BERMEJO LOPEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "SEBASTIAN BERMEJO LOPEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PIEC002081) ni en P2 (PIEC002081-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -4763,11 +4440,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (CESAR JULIO MARTINEZ PIZA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "CESAR JULIO MARTINEZ PIZA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (P000080-P2-C018) ni en P2 (P000080-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -4860,11 +4535,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (DAPHE MATEO BORRULL). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "DAPHE MATEO BORRULL"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY018100-P2-C001) ni en P2 (PROY018100-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -4957,11 +4630,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "DIRECTO",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía DIRECTO (BERTA RAVENTOS SUBIRANA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "BERTA RAVENTOS SUBIRANA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PGOC001081A) ni en P2 (PGOC001081A-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -4997,15 +4668,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (ESTHER BAFALLUY TRULL, VIRGINIA MINAYA SASTRE, FABRICIO RODRIGUEZ SAMPAIO KIPERMAN, RICHARD FONT MAHAD MINARRO, ANDY LEONARDO GARCIA GONZALES). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ESTHER BAFALLUY TRULL",
-        "VIRGINIA MINAYA SASTRE",
-        "FABRICIO RODRIGUEZ SAMPAIO KIPERMAN",
-        "RICHARD FONT MAHAD MINARRO",
-        "ANDY LEONARDO GARCIA GONZALES"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY008082-P2-C001) ni en P2 (PROY008082-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -5782,11 +5447,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (IVONNE LILIAN GASTAÑADUI ALVAREZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "IVONNE LILIAN GASTAÑADUI ALVAREZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO00471-P1-C018) ni en P2 (SVO00471-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -5822,11 +5485,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (SEBASTIAN BERMEJO LOPEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "SEBASTIAN BERMEJO LOPEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY019356-P1-C002) ni en P2 (PROY019356-P2-C001-C002).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -5843,15 +5504,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (CARLOS MONNE BRAÑA, MIGUEL CRISTOBAL VACA DIAZ, JOSE MANUEL ESPIÑEIRA GARCIA, MARIA ISABEL SANCHEZ MIGUEL, CARMEN SANTIAGO SANTIAGO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "CARLOS MONNE BRAÑA",
-        "MIGUEL CRISTOBAL VACA DIAZ",
-        "JOSE MANUEL ESPIÑEIRA GARCIA",
-        "MARIA ISABEL SANCHEZ MIGUEL",
-        "CARMEN SANTIAGO SANTIAGO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY019357-P1-C002) ni en P2 (PROY019357-P2-C001-C002).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -5868,11 +5523,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JORGE ALBERO TUREGANO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JORGE ALBERO TUREGANO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY019358-P1-C002) ni en P2 (PROY019358-P2-C001-C002).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -5889,12 +5542,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JOSE MANUEL LABRADOR VELASCO, JUAN CARLOS PETISCO MARTIN). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JOSE MANUEL LABRADOR VELASCO",
-        "JUAN CARLOS PETISCO MARTIN"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY012624-P2-C018) ni en P2 (PROY012624-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -5949,12 +5599,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (RAFAEL VARGAS CRUZ, DANIEL EXPOSITO LIZANA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "RAFAEL VARGAS CRUZ",
-        "DANIEL EXPOSITO LIZANA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY019357-P2-C018) ni en P2 (PROY019357-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -5990,11 +5637,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JORGE ALBERO TUREGANO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JORGE ALBERO TUREGANO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY019358-P2-C018) ni en P2 (PROY019358-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -6068,11 +5713,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (CARMEN SANTIAGO SANTIAGO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "CARMEN SANTIAGO SANTIAGO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY019355-P1-C002) ni en P2 (PROY019355-P2-C001-C002).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -6184,13 +5827,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (ELIAS GONZALEZ GARCIA, MARIA LUISA FUENTES CANO, NAIRA AVILA MARTINEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ELIAS GONZALEZ GARCIA",
-        "MARIA LUISA FUENTES CANO",
-        "NAIRA AVILA MARTINEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY017070-P2-C001) ni en P2 (PROY017070-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -6226,11 +5865,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JUAN CARLOS AVILA DONAIRE). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JUAN CARLOS AVILA DONAIRE"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY019355-P2-C001) ni en P2 (PROY019355-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -6266,11 +5903,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (OSCAR RODRIGUEZ NAVARRO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "OSCAR RODRIGUEZ NAVARRO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001181-P2-C018) ni en P2 (PROY001181-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -6496,11 +6131,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (MONICA LOPEZ SANCHA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MONICA LOPEZ SANCHA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY018305-P2-C001) ni en P2 (PROY018305-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -6593,11 +6226,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MONICA CALLADO GARCIA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MONICA CALLADO GARCIA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO00770-P1-C018) ni en P2 (SVO00770-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -6652,11 +6283,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (NURIA GARCIA LOPEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "NURIA GARCIA LOPEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY006343-P2-C001) ni en P2 (PROY006343-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -6825,11 +6454,9 @@
       "gestor": "Adrià Serrano",
       "id_gestor": "00063967",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (DANIEL GARCIA ROMERO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "DANIEL GARCIA ROMERO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO00951-P2-C018) ni en P2 (SVO00951-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "IGNASI CRESPO LLAVADOR",
         "DAVID GUTIERREZ BUENO",
@@ -6846,11 +6473,9 @@
       "gestor": "Adrià Serrano",
       "id_gestor": "00063967",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (PERE OLLER MARTOS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "PERE OLLER MARTOS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO00952-P2-C001) ni en P2 (SVO00952-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "IGNASI CRESPO LLAVADOR",
         "DAVID GUTIERREZ BUENO",
@@ -6886,11 +6511,9 @@
       "gestor": "Adrià Serrano",
       "id_gestor": "00063967",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (PERE OLLER MARTOS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "PERE OLLER MARTOS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO00957-P2-C001) ni en P2 (SVO00957-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "IGNASI CRESPO LLAVADOR",
         "DAVID GUTIERREZ BUENO",
@@ -6964,11 +6587,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ANNA LAURA SERRANO HURTADO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ANNA LAURA SERRANO HURTADO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO00999-P1-C018) ni en P2 (SVO00999-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -6985,11 +6606,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (DAVID CARDONA GIL). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "DAVID CARDONA GIL"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (P000067-P2-C001) ni en P2 (P000067-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -7025,11 +6644,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JUANA CORTES AMADOR). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JUANA CORTES AMADOR"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO01045-P1-C018) ni en P2 (SVO01045-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -7084,26 +6701,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ENCARNACION LUJAN SERRANO, MARIA VICTORIA GUZMAN ARIAS, MARIA DOLORES FERNANDEZ MUÑOZ, DAMARIS NICOLETA BOLDAN, CHRISTIAN PEREZ GARCIA, MARIA CARMEN LLANOS HERNANDEZ, SAYRA EULALIA GAVILANEZ VILLAREAL, ESTHER MORENO LLEVAT, MERITXELL GALINDO PRIETO, MARIA DOLORES GONZALEZ JOUBLIN, HANAN DARYAY, ROSARIO VIZCAINO DELIS, IGOR IGLESIAS GIMON, ADRIA SERRANO MENDOZA, ISSAIAS PEÑALOZA VAIZAGA, ALAN TELLO JURADO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ENCARNACION LUJAN SERRANO",
-        "MARIA VICTORIA GUZMAN ARIAS",
-        "MARIA DOLORES FERNANDEZ MUÑOZ",
-        "DAMARIS NICOLETA BOLDAN",
-        "CHRISTIAN PEREZ GARCIA",
-        "MARIA CARMEN LLANOS HERNANDEZ",
-        "SAYRA EULALIA GAVILANEZ VILLAREAL",
-        "ESTHER MORENO LLEVAT",
-        "MERITXELL GALINDO PRIETO",
-        "MARIA DOLORES GONZALEZ JOUBLIN",
-        "HANAN DARYAY",
-        "ROSARIO VIZCAINO DELIS",
-        "IGOR IGLESIAS GIMON",
-        "ADRIA SERRANO MENDOZA",
-        "ISSAIAS PEÑALOZA VAIZAGA",
-        "ALAN TELLO JURADO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO01379-P1-C018) ni en P2 (SVO01379-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -7177,11 +6777,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (EDNA PEREIRA RAMOS CABRAL). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "EDNA PEREIRA RAMOS CABRAL"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY019359-P2-C001) ni en P2 (PROY019359-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -7198,11 +6796,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JUAN CARLOS HERNANDEZ SOLER). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JUAN CARLOS HERNANDEZ SOLER"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO01518-P2-C001) ni en P2 (SVO01518-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -7219,13 +6815,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (MARIA SOLEDAD PALOMA ALBA, SUSANA ALVAREZ LAJARA, JESSICA CAROLINA GALINDO ROMERO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MARIA SOLEDAD PALOMA ALBA",
-        "SUSANA ALVAREZ LAJARA",
-        "JESSICA CAROLINA GALINDO ROMERO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO01379-P2-C001) ni en P2 (SVO01379-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -7280,11 +6872,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (CARLOS GARCIA GIMENEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "CARLOS GARCIA GIMENEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO01576-P1-C018) ni en P2 (SVO01576-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -7320,13 +6910,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MARI PAZ DELGADO LUNA, RINELDA JULIA RODRIGUEZ MERUVIA, WISTON ALOMIA NUÑEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MARI PAZ DELGADO LUNA",
-        "RINELDA JULIA RODRIGUEZ MERUVIA",
-        "WISTON ALOMIA NUÑEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO01692-P1-C018) ni en P2 (SVO01692-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -7590,12 +7176,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (FLOCELO PUIG GASULL, JULIO EDGARD NAVARRO SANCHEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FLOCELO PUIG GASULL",
-        "JULIO EDGARD NAVARRO SANCHEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY011628-P2-C001) ni en P2 (PROY011628-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -7631,11 +7214,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JOAN CARLES CAMINAL VENTURA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JOAN CARLES CAMINAL VENTURA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY001654-P2-C001) ni en P2 (PROY001654-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -7652,11 +7233,9 @@
       "gestor": "Liana Garayshina",
       "id_gestor": "00065945",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (VICTOR FABIAN CHERREZ CHANGO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "VICTOR FABIAN CHERREZ CHANGO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (P000094-P2-C001) ni en P2 (P000094-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "FRANCISCO JOSE AMARO RUEDA",
         "AGUSTIN BENIDIO SARTAGES",
@@ -7692,11 +7271,9 @@
       "gestor": "Liana Garayshina",
       "id_gestor": "00065945",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (RICARDO MUÑOZ NAVARRO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "RICARDO MUÑOZ NAVARRO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (P000116-P2-C001) ni en P2 (P000116-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "FRANCISCO JOSE AMARO RUEDA",
         "AGUSTIN BENIDIO SARTAGES",
@@ -7713,11 +7290,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (FRANCISCO JAVIER MONTORO MARIN). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FRANCISCO JAVIER MONTORO MARIN"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO02892-P2-C001) ni en P2 (SVO02892-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -7810,12 +7385,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (YOLANDA BERENGUER VILADECANS, MARIA CARMEN LARRONDO GUCENAS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "YOLANDA BERENGUER VILADECANS",
-        "MARIA CARMEN LARRONDO GUCENAS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO03027-P2-C001) ni en P2 (SVO03027-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -7832,11 +7404,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (PEDRO LUIS CARCELES MEGIAS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "PEDRO LUIS CARCELES MEGIAS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO03028-P2-C001) ni en P2 (SVO03028-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -7853,14 +7423,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (PILAR SANCHEZ GONZALEZ, MIREIA ANDRES MORELL, MARIA ISABEL GARRIDO DOS SANTOS, YEMINA ANTONIA GUERRA ROMERO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "PILAR SANCHEZ GONZALEZ",
-        "MIREIA ANDRES MORELL",
-        "MARIA ISABEL GARRIDO DOS SANTOS",
-        "YEMINA ANTONIA GUERRA ROMERO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO03229-P1-C018) ni en P2 (SVO03229-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -7877,13 +7442,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (DORILA LUCI BUSTAMANTE ROJAS, VICTORIANO CASCO CAÑETE, MARIA DE LA PURIFICACION VILLEN MIRANDA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "DORILA LUCI BUSTAMANTE ROJAS",
-        "VICTORIANO CASCO CAÑETE",
-        "MARIA DE LA PURIFICACION VILLEN MIRANDA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO03230-P1-C018) ni en P2 (SVO03230-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -7900,14 +7461,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MIREIA ANDRES MORELL, MARIA ISABEL GARRIDO DOS SANTOS, YEMINA ANTONIA GUERRA ROMERO, ROBERTO FEIJOO ORMAECHEA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MIREIA ANDRES MORELL",
-        "MARIA ISABEL GARRIDO DOS SANTOS",
-        "YEMINA ANTONIA GUERRA ROMERO",
-        "ROBERTO FEIJOO ORMAECHEA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO03231-P1-C018) ni en P2 (SVO03231-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -7962,11 +7518,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ANGEL DIAZ REYES). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ANGEL DIAZ REYES"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO03353-P1-C018) ni en P2 (SVO03353-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -7983,11 +7537,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ANNA LAURA SERRANO HURTADO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ANNA LAURA SERRANO HURTADO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO03640-P1-C018) ni en P2 (SVO03640-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -8080,11 +7632,9 @@
       "gestor": "Liana Garayshina",
       "id_gestor": "00065945",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (AVELINO PINTADO BLANCO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "AVELINO PINTADO BLANCO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO03641-P2-C001) ni en P2 (SVO03641-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "FRANCISCO JOSE AMARO RUEDA",
         "AGUSTIN BENIDIO SARTAGES",
@@ -8101,11 +7651,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (BERENGUER TRIAS PAREDES). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "BERENGUER TRIAS PAREDES"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO03075-P2-C001) ni en P2 (SVO03075-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -8198,17 +7746,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MAURA CRISTINA LUNA ANGULO, MONTSERRAT RODRIGUEZ SABATER, CRISTINA DARLIN VEGA GONALEZ, ROBIEL LEON JAIME, ERIKA NAVARRO MONTERO, ANA MARFIL ALONSO, JUANA MARIA VERA LUCAS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MAURA CRISTINA LUNA ANGULO",
-        "MONTSERRAT RODRIGUEZ SABATER",
-        "CRISTINA DARLIN VEGA GONALEZ",
-        "ROBIEL LEON JAIME",
-        "ERIKA NAVARRO MONTERO",
-        "ANA MARFIL ALONSO",
-        "JUANA MARIA VERA LUCAS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO04102-P1-C018) ni en P2 (SVO04102-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -8225,14 +7765,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (ELSA SEGURA MORA, LEYTON ANDRES MARIN VERGARA, ISABEL CAÑO GUZMAN, MARIA CARMEN GONZALEZ DURAN). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ELSA SEGURA MORA",
-        "LEYTON ANDRES MARIN VERGARA",
-        "ISABEL CAÑO GUZMAN",
-        "MARIA CARMEN GONZALEZ DURAN"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO04102-P2-C001) ni en P2 (SVO04102-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -8401,11 +7936,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (RAQUEL TORRES MATEO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "RAQUEL TORRES MATEO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PIEC001081-P2-C018) ni en P2 (PIEC001081-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -8460,11 +7993,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (MARIA OKOMO ENGO ALENE). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MARIA OKOMO ENGO ALENE"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO04631-P2-C018) ni en P2 (SVO04631-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -8481,12 +8012,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (ROBERTO ARRIBA IGLESIAS, JUANA GLORIA DIAZ BERMUDEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ROBERTO ARRIBA IGLESIAS",
-        "JUANA GLORIA DIAZ BERMUDEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO04868-P2-C001) ni en P2 (SVO04868-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -8579,11 +8107,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (MILAGROSA NSUE NDONG). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MILAGROSA NSUE NDONG"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO05000-P2-C001) ni en P2 (SVO05000-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -8695,11 +8221,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (FRANCISCO JAVIER MONTORO MARIN). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FRANCISCO JAVIER MONTORO MARIN"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO05297-P2-C001) ni en P2 (SVO05297-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -8735,11 +8259,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (DANIEL DURAN CASTAÑO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "DANIEL DURAN CASTAÑO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO05455-P1-C018) ni en P2 (SVO05455-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -8908,11 +8430,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (ALEIX ZAMORANO MUNTE). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ALEIX ZAMORANO MUNTE"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO05614-P2-C001) ni en P2 (SVO05614-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -9138,11 +8658,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ELENA GARCIA ORTIZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ELENA GARCIA ORTIZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO05722-P1-C018) ni en P2 (SVO05722-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -9406,11 +8924,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (MERCEDES ESPINAR GINES). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MERCEDES ESPINAR GINES"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO05099-P2-C001) ni en P2 (SVO05099-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -9427,11 +8943,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (RAUL PEREZ POLO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "RAUL PEREZ POLO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO06005-P1-C018) ni en P2 (SVO06005-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -9600,11 +9114,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ELENA GARCIA ORTIZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ELENA GARCIA ORTIZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO06139-P1-C018) ni en P2 (SVO06139-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -9621,11 +9133,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ELENA GARCIA ORTIZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ELENA GARCIA ORTIZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO06140-P1-C018) ni en P2 (SVO06140-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -9642,12 +9152,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ISSAIAS PEÑALOZA VAIZAGA, ALAN TELLO JURADO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ISSAIAS PEÑALOZA VAIZAGA",
-        "ALAN TELLO JURADO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO06141-P1-C018) ni en P2 (SVO06141-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -9664,12 +9171,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ISSAIAS PEÑALOZA VAIZAGA, ALAN TELLO JURADO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ISSAIAS PEÑALOZA VAIZAGA",
-        "ALAN TELLO JURADO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO06142-P1-C018) ni en P2 (SVO06142-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -9800,11 +9304,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JORGE ALBERTO ROMERO AHUMADA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JORGE ALBERTO ROMERO AHUMADA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO06183-P1-C018) ni en P2 (SVO06183-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -9973,11 +9475,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (TOMAS ASENSIO HOYOS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "TOMAS ASENSIO HOYOS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO06205-P1-C018) ni en P2 (SVO06205-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -10108,11 +9608,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (EDNA PEREIRA RAMOS CABRAL). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "EDNA PEREIRA RAMOS CABRAL"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO06264-P2-C001) ni en P2 (SVO06264-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -10148,12 +9646,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (LUCIA PRIETO GONZALEZ, ANDREU NICOLAU I MARTI). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "LUCIA PRIETO GONZALEZ",
-        "ANDREU NICOLAU I MARTI"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO06768-P1-C018) ni en P2 (SVO06768-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -10189,13 +9684,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (VANESSA VILLAR GONZALVO, MARTIN JESUS ZIEGLER SILVA, NOEMI GARCIA PUIG). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "VANESSA VILLAR GONZALVO",
-        "MARTIN JESUS ZIEGLER SILVA",
-        "NOEMI GARCIA PUIG"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO06850-P1-C018) ni en P2 (SVO06850-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -10212,11 +9703,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (PAULO RIBERA RODRIGUEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "PAULO RIBERA RODRIGUEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO06921-P1-C018) ni en P2 (SVO06921-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -10271,11 +9760,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MONTSERRAT GASSO LEAL). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MONTSERRAT GASSO LEAL"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO06979-P1-C018) ni en P2 (SVO06979-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -10311,11 +9798,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (FREDDY JULIAN GONZALEZ SILVA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FREDDY JULIAN GONZALEZ SILVA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO07069-P1-C018) ni en P2 (SVO07069-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -10408,12 +9893,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (ALFONSO ESCOBAR SAVOV, CARLOS PASCUAL CONTRERAS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ALFONSO ESCOBAR SAVOV",
-        "CARLOS PASCUAL CONTRERAS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO06850-P2-C001) ni en P2 (SVO06850-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -10563,11 +10045,9 @@
       "gestor": "Alba Valverde",
       "id_gestor": "00027631",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (EVA GALLARDO MARQUEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "EVA GALLARDO MARQUEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO07219-P2-C001) ni en P2 (SVO07219-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE GARRIDO DE RUEDA",
         "FRANCISCO JAVIER ORTIZ JIMENEZ",
@@ -10641,12 +10121,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ERNESTO SERRANO CAZORLA, LUZ DIVINA LUNA PINO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ERNESTO SERRANO CAZORLA",
-        "LUZ DIVINA LUNA PINO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO07670-P1-C018) ni en P2 (SVO07670-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -10701,11 +10178,9 @@
       "gestor": "Alba Valverde",
       "id_gestor": "00027631",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (OUMAR BA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "OUMAR BA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO07801-P1-C018) ni en P2 (SVO07801-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE GARRIDO DE RUEDA",
         "FRANCISCO JAVIER ORTIZ JIMENEZ",
@@ -10722,11 +10197,9 @@
       "gestor": "Alba Valverde",
       "id_gestor": "00027631",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (OUMAR BA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "OUMAR BA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO07805-P1-C018) ni en P2 (SVO07805-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE GARRIDO DE RUEDA",
         "FRANCISCO JAVIER ORTIZ JIMENEZ",
@@ -10743,11 +10216,9 @@
       "gestor": "Alba Valverde",
       "id_gestor": "00027631",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (CRISTIAN RUBIO MORENO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "CRISTIAN RUBIO MORENO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO07809-P1-C018) ni en P2 (SVO07809-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE GARRIDO DE RUEDA",
         "FRANCISCO JAVIER ORTIZ JIMENEZ",
@@ -10783,11 +10254,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ERNESTO PEREZ VILARRUBIAS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ERNESTO PEREZ VILARRUBIAS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO07831-P1-C018) ni en P2 (SVO07831-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -10956,11 +10425,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (AITOR RIUS VERA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "AITOR RIUS VERA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO08195-P1-C018) ni en P2 (SVO08195-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -11034,11 +10501,9 @@
       "gestor": "Adrià Serrano",
       "id_gestor": "00063967",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (HERNAN MATIAS PREGUERMAN RODRIGUEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "HERNAN MATIAS PREGUERMAN RODRIGUEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO08229-P1-C018) ni en P2 (SVO08229-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "IGNASI CRESPO LLAVADOR",
         "DAVID GUTIERREZ BUENO",
@@ -11131,11 +10596,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JAMILA BENISS FEDDA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JAMILA BENISS FEDDA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO08426-P1-C018) ni en P2 (SVO08426-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -11152,11 +10615,9 @@
       "gestor": "Adrià Serrano",
       "id_gestor": "00063967",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JOSE LUIS LAFALLA ORGAMBIDEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JOSE LUIS LAFALLA ORGAMBIDEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO08229-P2-C001) ni en P2 (SVO08229-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "IGNASI CRESPO LLAVADOR",
         "DAVID GUTIERREZ BUENO",
@@ -11211,11 +10672,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MALIKA EL ABBOUDI NOUINOU). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MALIKA EL ABBOUDI NOUINOU"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO08603-P1-C018) ni en P2 (SVO08603-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -11251,11 +10710,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (AIDA GARCIA MUÑOZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "AIDA GARCIA MUÑOZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO08665-P1-C018) ni en P2 (SVO08665-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -11367,11 +10824,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (FREDDY JULIAN GONZALEZ SILVA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FREDDY JULIAN GONZALEZ SILVA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO09045-P1-C018) ni en P2 (SVO09045-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -11445,11 +10900,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (PEDRO MELCHOR MARTINEZ GARCIA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "PEDRO MELCHOR MARTINEZ GARCIA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PROY006912-P2-C001) ni en P2 (PROY006912-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -11561,12 +11014,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (MONTSERRAT TORRES INFANTES, FERNANDO VERA BARCELO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MONTSERRAT TORRES INFANTES",
-        "FERNANDO VERA BARCELO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO09550-P1-C018) ni en P2 (SVO09550-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -11678,11 +11128,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (GERARDO ALONZO MENDOZA DIEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "GERARDO ALONZO MENDOZA DIEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO09676-P1-C018) ni en P2 (SVO09676-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -11889,18 +11337,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ANA MARIA CARBONERO NAVARRETE, RAUL RUIZ AVALOS, HUGO GIMENEZ CASANOVAS, ESTEFANIA MARTINEZ VALLADARES, SUSANA PEDREGOSA FAJARDO, JOSE ARMANDO GONZALEZ RODRIGUEZ, MARIA DOLORES CUEVAS MATA, AHMED TOUIMI DYDOUH). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ANA MARIA CARBONERO NAVARRETE",
-        "RAUL RUIZ AVALOS",
-        "HUGO GIMENEZ CASANOVAS",
-        "ESTEFANIA MARTINEZ VALLADARES",
-        "SUSANA PEDREGOSA FAJARDO",
-        "JOSE ARMANDO GONZALEZ RODRIGUEZ",
-        "MARIA DOLORES CUEVAS MATA",
-        "AHMED TOUIMI DYDOUH"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO10433-P1-C001) ni en P2 (SVO10433-P2-C001-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -11917,11 +11356,9 @@
       "gestor": "Alba Valverde",
       "id_gestor": "00027631",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (MARIA CANDIDA CIRIA GARCIA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MARIA CANDIDA CIRIA GARCIA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO10027-P2-C018) ni en P2 (SVO10027-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE GARRIDO DE RUEDA",
         "FRANCISCO JAVIER ORTIZ JIMENEZ",
@@ -12014,11 +11451,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (ELENA GARCIA ORTIZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ELENA GARCIA ORTIZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO10656-P1-C018) ni en P2 (SVO10656-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -12035,11 +11470,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JOAQUIN VALLES BISBAL). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JOAQUIN VALLES BISBAL"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO10688-P1-C018) ni en P2 (SVO10688-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -12208,11 +11641,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (CESAR AUGUSTO LOAIZA BARRETO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "CESAR AUGUSTO LOAIZA BARRETO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO12036-P1-C018) ni en P2 (SVO12036-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -12248,11 +11679,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (CRISTINA SALGADO SANCHEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "CRISTINA SALGADO SANCHEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO08168-P2-C001) ni en P2 (SVO08168-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -12440,11 +11869,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (SANDRA ROIG CALVO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "SANDRA ROIG CALVO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO12448-P1-C018) ni en P2 (SVO12448-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -12537,11 +11964,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JESSICA PASCUAL MEDINA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "JESSICA PASCUAL MEDINA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO12627-P1-C018) ni en P2 (SVO12627-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -12596,12 +12021,9 @@
       "gestor": "Jose Garcia",
       "id_gestor": "00010085",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (FRANCISCO JAVIER COSTA FONT, GOHAR YERITSYAN MARTIROSYAN). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FRANCISCO JAVIER COSTA FONT",
-        "GOHAR YERITSYAN MARTIROSYAN"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO12598-P2-C018) ni en P2 (SVO12598-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JORGE ALBERO TUREGANO",
         "JAVIER ARELLANO PEREZ",
@@ -12618,11 +12040,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (LOURDES LOPEZ GARCIA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "LOURDES LOPEZ GARCIA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO12667-P1-C018) ni en P2 (SVO12667-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -12696,11 +12116,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (NURIA GARCIA LOPEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "NURIA GARCIA LOPEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO08186-P2-C001) ni en P2 (SVO08186-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -12736,11 +12154,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (CECILIA QUINTANA FERNANDEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "CECILIA QUINTANA FERNANDEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO13501-P1-C018) ni en P2 (SVO13501-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -12795,11 +12211,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (FRANCIS VERONICA DEL ROSARIO DE LA ROSA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FRANCIS VERONICA DEL ROSARIO DE LA ROSA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO13643-P1-C018) ni en P2 (SVO13643-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -12835,11 +12249,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (FRANCIS VERONICA DEL ROSARIO DE LA ROSA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "FRANCIS VERONICA DEL ROSARIO DE LA ROSA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO13749-P1-C018) ni en P2 (SVO13749-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -12856,11 +12268,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (MIREIA CARRETON SORIANO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MIREIA CARRETON SORIANO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO10038-P2-C018) ni en P2 (SVO10038-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -12877,11 +12287,9 @@
       "gestor": "Adrià Serrano",
       "id_gestor": "00063967",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (TEODORO VILALTA VALERO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "TEODORO VILALTA VALERO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO14026-P1-C018) ni en P2 (SVO14026-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "IGNASI CRESPO LLAVADOR",
         "DAVID GUTIERREZ BUENO",
@@ -13126,11 +12534,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (CARLOS ALFREDO MEDRANO MARTINEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "CARLOS ALFREDO MEDRANO MARTINEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO14668-P1-C018) ni en P2 (SVO14668-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -13242,22 +12648,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (ADELA MAÑAS GONZALEZ, MONTSERRAT MANCHON FARRERAS, MARIA JOSE GRAGERA FERNANDEZ, SARA NAHON PINTO, M CARMEN ROMERO CASANOVAS, DANIEL HERRERA SOMAVILLA, CARLOS POU ARIAS, DAVID MIRO SAUMELL, JORDI ALBERT SENDRA VENTURA, DANIEL GOMEZ PUNCERNAU, CATALINA LOPEZ MARIN, ESTER ANDREU NAVARRO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ADELA MAÑAS GONZALEZ",
-        "MONTSERRAT MANCHON FARRERAS",
-        "MARIA JOSE GRAGERA FERNANDEZ",
-        "SARA NAHON PINTO",
-        "M CARMEN ROMERO CASANOVAS",
-        "DANIEL HERRERA SOMAVILLA",
-        "CARLOS POU ARIAS",
-        "DAVID MIRO SAUMELL",
-        "JORDI ALBERT SENDRA VENTURA",
-        "DANIEL GOMEZ PUNCERNAU",
-        "CATALINA LOPEZ MARIN",
-        "ESTER ANDREU NAVARRO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO10034-P2-C018) ni en P2 (SVO10034-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -13369,12 +12762,9 @@
       "gestor": "Julio Ortiz",
       "id_gestor": "00001370",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (ANTONIO PRIOR CARMONA, MARIA JOSE LOPEZ APARICIO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "ANTONIO PRIOR CARMONA",
-        "MARIA JOSE LOPEZ APARICIO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO10006-P2-C018) ni en P2 (SVO10006-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JOSE ANTONIO BARREIRO BARREIRO",
         "JOSE MARIA FOLCH RISQUEZ",
@@ -13467,12 +12857,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (DIDAC BALFAGON TORO, ISAAC CASTILLO GUIRADO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "DIDAC BALFAGON TORO",
-        "ISAAC CASTILLO GUIRADO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO14954-P2-C018) ni en P2 (SVO14954-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -13489,11 +12876,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "DIRECTO",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía DIRECTO (DAVID OLMO GARCIA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "DAVID OLMO GARCIA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (PGOC01908A) ni en P2 (PGOC01908A-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
@@ -13567,11 +12952,9 @@
       "gestor": "Albert Sanchez",
       "id_gestor": "00015251",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (LORENA PEREA QUINTERO). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "LORENA PEREA QUINTERO"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO14668-P1-C001) ni en P2 (SVO14668-P2-C001-C001).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "MIRTA RAQUEL ARRETCHE FERNANDEZ",
         "SEBASTIAN BERMEJO LOPEZ",
@@ -13626,11 +13009,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (SORAYA VIVIANA NICKLAS CANTOS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "SORAYA VIVIANA NICKLAS CANTOS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO15128-P1-C018) ni en P2 (SVO15128-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -13666,11 +13047,9 @@
       "gestor": "Albert Sanchez",
       "id_gestor": "00015251",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (LOURDES LOPEZ GARCIA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "LOURDES LOPEZ GARCIA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO15196-P1-C018) ni en P2 (SVO15196-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "MIRTA RAQUEL ARRETCHE FERNANDEZ",
         "SEBASTIAN BERMEJO LOPEZ",
@@ -13706,11 +13085,9 @@
       "gestor": "Albert Sanchez",
       "id_gestor": "00015251",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (NURIA GARCIA LOPEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "NURIA GARCIA LOPEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO14748-P2-C001) ni en P2 (SVO14748-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "MIRTA RAQUEL ARRETCHE FERNANDEZ",
         "SEBASTIAN BERMEJO LOPEZ",
@@ -13784,11 +13161,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (YAKO YOLIF GARCIA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "YAKO YOLIF GARCIA"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO15128-P2-C001) ni en P2 (SVO15128-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -13805,11 +13180,9 @@
       "gestor": "Jordi Gimenez",
       "id_gestor": "00060598",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (MONTSERRAT DE LOS SANTOS BENITEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "MONTSERRAT DE LOS SANTOS BENITEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO14738-P2-C001) ni en P2 (SVO14738-P2-C001-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ASSUMPCIO BOTEY SEBASTIA",
         "MANUELA DOMINGUEZ CORTES",
@@ -13845,11 +13218,9 @@
       "gestor": "Albert Sanchez",
       "id_gestor": "00015251",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (M ANGELES SANCHEZ GOMEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "M ANGELES SANCHEZ GOMEZ"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO15338-P1-C018) ni en P2 (SVO15338-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "MIRTA RAQUEL ARRETCHE FERNANDEZ",
         "SEBASTIAN BERMEJO LOPEZ",
@@ -13885,11 +13256,9 @@
       "gestor": "Julio Ortiz",
       "id_gestor": "00001370",
       "sociedad_activa": "EPID (P2)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (LILIANA NEAGU). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "LILIANA NEAGU"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO15362-P2-C018) ni en P2 (SVO15362-P2-C018-P2).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "JOSE ANTONIO BARREIRO BARREIRO",
         "JOSE MARIA FOLCH RISQUEZ",
@@ -13925,12 +13294,9 @@
       "gestor": "Sonia Cañete",
       "id_gestor": "00066957",
       "sociedad_activa": "SIFU (P1)",
-      "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (LUCIA PRIETO GONZALEZ, MARIA VICTORIA GUZMAN ARIAS). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
-      "empleados_cuadrante": [
-        "LUCIA PRIETO GONZALEZ",
-        "MARIA VICTORIA GUZMAN ARIAS"
-      ],
+      "estado": "DESCUBIERTO_REAL",
+      "motivo": "DESCUBIERTO REAL: No hay empleados imputados ni en P1 (SVO15409-P1-C018) ni en P2 (SVO15409-P2-C001-C018).",
+      "empleados_cuadrante": [],
       "empleados_bitacora": [
         "ROMAN MARTINEZ CARRILLO",
         "EDUARD KARAPETYAN",
