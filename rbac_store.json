@@ -1,0 +1,586 @@
+{
+  "version": 2,
+  "updated_at": "2026-12-04T20:02:12",
+  "modules": [
+    {
+      "code": "war_room",
+      "num_label": "",
+      "name": "Centro de Control (War Room)",
+      "icon": "🏛️",
+      "is_active": 1,
+      "sort_order": 10
+    },
+    {
+      "code": "censo_gestores",
+      "num_label": "",
+      "name": "Censo por Gestor",
+      "icon": "👥",
+      "is_active": 1,
+      "sort_order": 20
+    },
+    {
+      "code": "operations",
+      "num_label": "1",
+      "name": "Cartera Operativa",
+      "icon": "💼",
+      "is_active": 1,
+      "sort_order": 30
+    },
+    {
+      "code": "sap_ho",
+      "num_label": "2",
+      "name": "SAP S/4HANA Suite",
+      "icon": "🛰️",
+      "is_active": 1,
+      "sort_order": 40
+    },
+    {
+      "code": "cmh",
+      "num_label": "3",
+      "name": "Control Mensual (CMH)",
+      "icon": "📊",
+      "is_active": 1,
+      "sort_order": 50
+    },
+    {
+      "code": "time_tracking",
+      "num_label": "4",
+      "name": "Control Horario & CTI",
+      "icon": "⏱️",
+      "is_active": 1,
+      "sort_order": 60
+    },
+    {
+      "code": "brigada_bcn",
+      "num_label": "5",
+      "name": "Brigada BCN",
+      "icon": "🛠️",
+      "is_active": 1,
+      "sort_order": 70
+    },
+    {
+      "code": "admin",
+      "num_label": "⚙️",
+      "name": "Administración (Backoffice)",
+      "icon": "⚙️",
+      "is_active": 1,
+      "sort_order": 99
+    }
+  ],
+  "permissions": [
+    {
+      "id": "perm_a69e7f3f532f",
+      "code": "admin:sessions:manage",
+      "module_code": "admin",
+      "action": "delete",
+      "description": "Consultar y revocar sesiones activas"
+    },
+    {
+      "id": "perm_b05b63d6e11e",
+      "code": "admin:users:manage",
+      "module_code": "admin",
+      "action": "edit",
+      "description": "Gestionar usuarios, credenciales y bloqueos"
+    },
+    {
+      "id": "perm_3b5e9840af9f",
+      "code": "admin:roles:manage",
+      "module_code": "admin",
+      "action": "edit",
+      "description": "Crear y modificar roles y matriz de permisos"
+    },
+    {
+      "id": "perm_9a8cbb710bf0",
+      "code": "admin:scopes:manage",
+      "module_code": "admin",
+      "action": "edit",
+      "description": "Asignar alcances HO SAP, clientes y equipos"
+    },
+    {
+      "id": "perm_fc384d929c70",
+      "code": "admin:config:manage",
+      "module_code": "admin",
+      "action": "edit",
+      "description": "Modificar configuración general y tarifas P&L"
+    },
+    {
+      "id": "perm_c9bbc79ba194",
+      "code": "admin:panel:view",
+      "module_code": "admin",
+      "action": "view",
+      "description": "Acceder al Backoffice de Administración (/admin)"
+    },
+    {
+      "id": "perm_5a34dc26cb52",
+      "code": "admin:audit:view",
+      "module_code": "admin",
+      "action": "view",
+      "description": "Consultar registro forense de auditoría"
+    },
+    {
+      "id": "perm_84cc47ef3455",
+      "code": "brigada_bcn:approve",
+      "module_code": "brigada_bcn",
+      "action": "approve",
+      "description": "Validar/aprobar partes de Brigada BCN"
+    },
+    {
+      "id": "perm_42cc0d61fb29",
+      "code": "brigada_bcn:create",
+      "module_code": "brigada_bcn",
+      "action": "create",
+      "description": "Crear partes, trabajos e incidencias de Brigada BCN"
+    },
+    {
+      "id": "perm_b97fe6d9d7e8",
+      "code": "brigada_bcn:delete",
+      "module_code": "brigada_bcn",
+      "action": "delete",
+      "description": "Eliminar partes de Brigada BCN"
+    },
+    {
+      "id": "perm_af7accba63c3",
+      "code": "brigada_bcn:edit",
+      "module_code": "brigada_bcn",
+      "action": "edit",
+      "description": "Editar partes y seguimiento de Brigada BCN"
+    },
+    {
+      "id": "perm_3d0189c94b19",
+      "code": "brigada_bcn:view",
+      "module_code": "brigada_bcn",
+      "action": "view",
+      "description": "Ver Módulo 5 - Brigada BCN"
+    },
+    {
+      "id": "perm_76c463e5b7bb",
+      "code": "censo_gestores:view",
+      "module_code": "censo_gestores",
+      "action": "view",
+      "description": "Ver Censo de Plantilla por Gestor"
+    },
+    {
+      "id": "perm_2c7ec2cbe1d0",
+      "code": "cmh:edit",
+      "module_code": "cmh",
+      "action": "edit",
+      "description": "Editar conciliaciones CMH"
+    },
+    {
+      "id": "perm_76fff8648e3a",
+      "code": "cmh:export",
+      "module_code": "cmh",
+      "action": "export",
+      "description": "Exportar CMH"
+    },
+    {
+      "id": "perm_786e5288d09c",
+      "code": "cmh:view",
+      "module_code": "cmh",
+      "action": "view",
+      "description": "Ver Control Mensual de Horas (CMH)"
+    },
+    {
+      "id": "perm_df11cb3a7753",
+      "code": "operations:approve",
+      "module_code": "operations",
+      "action": "approve",
+      "description": "Aprobar coberturas y acciones de otros gestores"
+    },
+    {
+      "id": "perm_f23ba7f70f05",
+      "code": "operations:create",
+      "module_code": "operations",
+      "action": "create",
+      "description": "Crear registros operativos y coberturas en Cartera"
+    },
+    {
+      "id": "perm_d7f0e15ec07c",
+      "code": "operations:delete",
+      "module_code": "operations",
+      "action": "delete",
+      "description": "Eliminar registros en Cartera Operativa"
+    },
+    {
+      "id": "perm_2d6f140e5c9d",
+      "code": "operations:edit",
+      "module_code": "operations",
+      "action": "edit",
+      "description": "Editar servicios y coberturas en Cartera"
+    },
+    {
+      "id": "perm_a38541973751",
+      "code": "operations:export",
+      "module_code": "operations",
+      "action": "export",
+      "description": "Exportar Cartera Operativa"
+    },
+    {
+      "id": "perm_c5fccd18bf6a",
+      "code": "operations:view",
+      "module_code": "operations",
+      "action": "view",
+      "description": "Ver Cartera Operativa (trabajadores, clientes y proyectos)"
+    },
+    {
+      "id": "perm_8abb35ce3989",
+      "code": "sap_ho:approve",
+      "module_code": "sap_ho",
+      "action": "approve",
+      "description": "Aprobar pre-cierres y vacaciones en SAP HO"
+    },
+    {
+      "id": "perm_0704354242e0",
+      "code": "sap_ho:create",
+      "module_code": "sap_ho",
+      "action": "create",
+      "description": "Ejecutar sincronizaciones y órdenes SAP HO"
+    },
+    {
+      "id": "perm_d89832d348b9",
+      "code": "sap_ho:edit",
+      "module_code": "sap_ho",
+      "action": "edit",
+      "description": "Modificar y revertir órdenes SAP HO"
+    },
+    {
+      "id": "perm_04ac63676514",
+      "code": "sap_ho:view",
+      "module_code": "sap_ho",
+      "action": "view",
+      "description": "Ver Suite SAP S/4HANA HO"
+    },
+    {
+      "id": "perm_e843b2f4dac4",
+      "code": "time_tracking:approve",
+      "module_code": "time_tracking",
+      "action": "approve",
+      "description": "Aprobar regularizaciones horarias del equipo"
+    },
+    {
+      "id": "perm_8e9422f6c097",
+      "code": "time_tracking:create",
+      "module_code": "time_tracking",
+      "action": "create",
+      "description": "Registrar regularizaciones horarias"
+    },
+    {
+      "id": "perm_de8368bfa064",
+      "code": "time_tracking:delete",
+      "module_code": "time_tracking",
+      "action": "delete",
+      "description": "Eliminar regularizaciones"
+    },
+    {
+      "id": "perm_44e79ecaf07d",
+      "code": "time_tracking:edit",
+      "module_code": "time_tracking",
+      "action": "edit",
+      "description": "Editar fichajes y justificaciones"
+    },
+    {
+      "id": "perm_f047c626b8f4",
+      "code": "time_tracking:export",
+      "module_code": "time_tracking",
+      "action": "export",
+      "description": "Exportar Control Horario"
+    },
+    {
+      "id": "perm_edf0e2d00286",
+      "code": "time_tracking:view",
+      "module_code": "time_tracking",
+      "action": "view",
+      "description": "Ver Control Horario y Fichajes"
+    },
+    {
+      "id": "perm_935edfa1e9ba",
+      "code": "war_room:export",
+      "module_code": "war_room",
+      "action": "export",
+      "description": "Exportar informes del War Room"
+    },
+    {
+      "id": "perm_0b1b55f6702a",
+      "code": "war_room:view",
+      "module_code": "war_room",
+      "action": "view",
+      "description": "Ver Centro de Control Operativo"
+    }
+  ],
+  "roles": [
+    {
+      "id": "role_admin",
+      "code": "ADMIN",
+      "name": "Administrador",
+      "description": "Acceso total a todos los módulos, trabajadores, clientes, proyectos, configuración y Backoffice Admin.",
+      "default_scope_type": "ALL",
+      "is_system": 1,
+      "priority": 100,
+      "permission_ids": [
+        "perm_04ac63676514",
+        "perm_0704354242e0",
+        "perm_0b1b55f6702a",
+        "perm_2c7ec2cbe1d0",
+        "perm_2d6f140e5c9d",
+        "perm_3b5e9840af9f",
+        "perm_3d0189c94b19",
+        "perm_42cc0d61fb29",
+        "perm_44e79ecaf07d",
+        "perm_5a34dc26cb52",
+        "perm_76c463e5b7bb",
+        "perm_76fff8648e3a",
+        "perm_786e5288d09c",
+        "perm_84cc47ef3455",
+        "perm_8abb35ce3989",
+        "perm_8e9422f6c097",
+        "perm_935edfa1e9ba",
+        "perm_9a8cbb710bf0",
+        "perm_a38541973751",
+        "perm_a69e7f3f532f",
+        "perm_af7accba63c3",
+        "perm_b05b63d6e11e",
+        "perm_b97fe6d9d7e8",
+        "perm_c5fccd18bf6a",
+        "perm_c9bbc79ba194",
+        "perm_d7f0e15ec07c",
+        "perm_d89832d348b9",
+        "perm_de8368bfa064",
+        "perm_df11cb3a7753",
+        "perm_e843b2f4dac4",
+        "perm_edf0e2d00286",
+        "perm_f047c626b8f4",
+        "perm_f23ba7f70f05",
+        "perm_fc384d929c70"
+      ],
+      "permission_codes": [
+        "sap_ho:view",
+        "sap_ho:create",
+        "war_room:view",
+        "cmh:edit",
+        "operations:edit",
+        "admin:roles:manage",
+        "brigada_bcn:view",
+        "brigada_bcn:create",
+        "time_tracking:edit",
+        "admin:audit:view",
+        "censo_gestores:view",
+        "cmh:export",
+        "cmh:view",
+        "brigada_bcn:approve",
+        "sap_ho:approve",
+        "time_tracking:create",
+        "war_room:export",
+        "admin:scopes:manage",
+        "operations:export",
+        "admin:sessions:manage",
+        "brigada_bcn:edit",
+        "admin:users:manage",
+        "brigada_bcn:delete",
+        "operations:view",
+        "admin:panel:view",
+        "operations:delete",
+        "sap_ho:edit",
+        "time_tracking:delete",
+        "operations:approve",
+        "time_tracking:approve",
+        "time_tracking:view",
+        "time_tracking:export",
+        "operations:create",
+        "admin:config:manage"
+      ]
+    },
+    {
+      "id": "role_coordinator",
+      "code": "COORDINATOR",
+      "name": "Coordinador",
+      "description": "Supervisa su cartera y las de los gestores asignados; puede aprobar acciones operativas sin permisos de administrador.",
+      "default_scope_type": "TEAM_GESTORES",
+      "is_system": 1,
+      "priority": 80,
+      "permission_ids": [
+        "perm_0b1b55f6702a",
+        "perm_2d6f140e5c9d",
+        "perm_3d0189c94b19",
+        "perm_42cc0d61fb29",
+        "perm_44e79ecaf07d",
+        "perm_76fff8648e3a",
+        "perm_786e5288d09c",
+        "perm_84cc47ef3455",
+        "perm_8e9422f6c097",
+        "perm_a38541973751",
+        "perm_af7accba63c3",
+        "perm_c5fccd18bf6a",
+        "perm_df11cb3a7753",
+        "perm_e843b2f4dac4",
+        "perm_edf0e2d00286",
+        "perm_f047c626b8f4",
+        "perm_f23ba7f70f05"
+      ],
+      "permission_codes": [
+        "war_room:view",
+        "operations:edit",
+        "brigada_bcn:view",
+        "brigada_bcn:create",
+        "time_tracking:edit",
+        "cmh:export",
+        "cmh:view",
+        "brigada_bcn:approve",
+        "time_tracking:create",
+        "operations:export",
+        "brigada_bcn:edit",
+        "operations:view",
+        "operations:approve",
+        "time_tracking:approve",
+        "time_tracking:view",
+        "time_tracking:export",
+        "operations:create"
+      ]
+    },
+    {
+      "id": "role_service_manager",
+      "code": "SERVICE_MANAGER",
+      "name": "Gestor de Servicios",
+      "description": "Acceso limitado a trabajadores, clientes y proyectos asignados a su nombre en HO SAP (M1, M4 y M5).",
+      "default_scope_type": "SAP_GESTOR",
+      "is_system": 1,
+      "priority": 60,
+      "permission_ids": [
+        "perm_2d6f140e5c9d",
+        "perm_3d0189c94b19",
+        "perm_42cc0d61fb29",
+        "perm_44e79ecaf07d",
+        "perm_8e9422f6c097",
+        "perm_a38541973751",
+        "perm_af7accba63c3",
+        "perm_c5fccd18bf6a",
+        "perm_edf0e2d00286",
+        "perm_f047c626b8f4",
+        "perm_f23ba7f70f05"
+      ],
+      "permission_codes": [
+        "operations:edit",
+        "brigada_bcn:view",
+        "brigada_bcn:create",
+        "time_tracking:edit",
+        "time_tracking:create",
+        "operations:export",
+        "brigada_bcn:edit",
+        "operations:view",
+        "time_tracking:view",
+        "time_tracking:export",
+        "operations:create"
+      ]
+    },
+    {
+      "id": "role_basic_manager",
+      "code": "BASIC_MANAGER",
+      "name": "Gestor Básico",
+      "description": "Acceso operativo simplificado a sus clientes asignados y trabajadores vinculados (M1 y M5). Sin Control Horario.",
+      "default_scope_type": "ASSIGNED_CLIENTS",
+      "is_system": 1,
+      "priority": 40,
+      "permission_ids": [
+        "perm_2d6f140e5c9d",
+        "perm_3d0189c94b19",
+        "perm_42cc0d61fb29",
+        "perm_af7accba63c3",
+        "perm_c5fccd18bf6a"
+      ],
+      "permission_codes": [
+        "operations:edit",
+        "brigada_bcn:view",
+        "brigada_bcn:create",
+        "brigada_bcn:edit",
+        "operations:view"
+      ]
+    },
+    {
+      "id": "role_supervisor",
+      "code": "SUPERVISOR",
+      "name": "Supervisor",
+      "description": "Acceso exclusivo para supervisión operativa en Módulo 5 - Brigada BCN.",
+      "default_scope_type": "BRIGADA_ONLY",
+      "is_system": 1,
+      "priority": 20,
+      "permission_ids": [
+        "perm_3d0189c94b19",
+        "perm_42cc0d61fb29",
+        "perm_af7accba63c3"
+      ],
+      "permission_codes": [
+        "brigada_bcn:view",
+        "brigada_bcn:create",
+        "brigada_bcn:edit"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "usr_admin_root",
+      "email": "admin@gruposifu.com",
+      "username": "admin",
+      "full_name": "Alejandro Coscolin",
+      "sap_gestor_id": "00062620",
+      "sap_match_name": "alejandro coscolin",
+      "role_ids": [
+        "role_admin"
+      ],
+      "role_codes": [
+        "ADMIN"
+      ],
+      "scopes": [],
+      "is_active": 1,
+      "must_change_password": 0,
+      "password_sha256": "",
+      "last_login_at": "2026-12-04T20:01:24",
+      "created_at": "2026-12-01T11:12:00",
+      "updated_at": "2026-12-04T20:01:24",
+      "legacy_pin_sha256": "b8dc2c143be8994682b08461f46487e05874e59dd9ab65cf973e3a3c67a763aa"
+    },
+    {
+      "id": "usr_ae1752f0e292",
+      "email": "scañete@gruposifu.com",
+      "username": "scañete",
+      "full_name": "Sonia Cañete",
+      "sap_gestor_id": "00066957",
+      "sap_match_name": "sonia canete",
+      "role_ids": [
+        "role_supervisor"
+      ],
+      "role_codes": [
+        "SUPERVISOR"
+      ],
+      "scopes": [],
+      "is_active": 1,
+      "must_change_password": 0,
+      "password_sha256": "",
+      "last_login_at": null,
+      "created_at": "2026-12-01T12:00:42",
+      "updated_at": "2026-12-01T12:00:42"
+    },
+    {
+      "id": "usr_0358e0f20c9d",
+      "email": "gserra@gruposifu.com",
+      "username": "gserra",
+      "full_name": "Gerard Serra",
+      "sap_gestor_id": "",
+      "sap_match_name": "gerard serra",
+      "role_ids": [
+        "role_admin"
+      ],
+      "role_codes": [
+        "ADMIN"
+      ],
+      "scopes": [],
+      "is_active": 1,
+      "must_change_password": 0,
+      "password_sha256": "060e33205a731400c2eb92bc12cf921a4e44cf1851d216f144337dd6ec5350a7",
+      "last_login_at": null,
+      "created_at": "2026-12-04T20:02:12",
+      "updated_at": "2026-12-04T20:02:12",
+      "password_updated_at": "2026-12-04T20:02:12"
+    }
+  ],
+  "brigada_parts": [],
+  "audit_log": []
+}
