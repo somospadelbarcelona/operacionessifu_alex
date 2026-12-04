@@ -20,6 +20,8 @@
   })();
 
   const TOKEN_KEY = 'sifu_rbac_access_token';
+  const OFFLINE_SESSION_KEY = 'sifu_rbac_offline_session';
+  let _cachedStaticStore = null;
 
   const state = {
     accessToken: sessionStorage.getItem(TOKEN_KEY) || '',
@@ -69,6 +71,7 @@
     state.canAccessAdmin = false;
     state.authenticated = false;
     sessionStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem(OFFLINE_SESSION_KEY);
     sessionStorage.removeItem('sifu_auth_granted');
   }
 
@@ -131,10 +134,22 @@
       ...options,
       headers,
     };
-    if (window.location.origin === API_BASE) {
+    const isCrossOriginLocal = window.location.origin !== API_BASE;
+    if (!isCrossOriginLocal) {
       fetchOpts.credentials = 'include';
     }
-    const res = await fetch(url, fetchOpts);
+    let timeoutId = null;
+    if (isCrossOriginLocal && !fetchOpts.signal && typeof AbortController !== 'undefined') {
+      const ctrl = new AbortController();
+      fetchOpts.signal = ctrl.signal;
+      timeoutId = setTimeout(() => ctrl.abort(), 1600);
+    }
+    let res;
+    try {
+      res = await fetch(url, fetchOpts);
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
+    }
 
     if (res.status === 401 && !_retried && !path.includes('/auth/login') && !path.includes('/auth/refresh')) {
       const refreshed = await tryRefreshSession();
@@ -158,6 +173,7 @@
   }
 
   async function tryRefreshSession() {
+    if (window.location.origin !== API_BASE) return false;
     try {
       const res = await fetch(`${API_BASE}/api/v2/auth/refresh`, {
         method: 'POST',
@@ -172,6 +188,146 @@
     }
   }
 
+  function normIdentifier(val) {
+    return String(val || '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+  }
+
+  async function loadStaticRbacStore() {
+    if (_cachedStaticStore) return _cachedStaticStore;
+    const res = await fetch(`./rbac_store.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('No se pudo cargar el directorio de cuentas web.');
+    _cachedStaticStore = await res.json();
+    return _cachedStaticStore;
+  }
+
+  function buildOfflineAuthPayload(store, user) {
+    const allRoles = Array.isArray(store.roles) ? store.roles : [];
+    const allModules = Array.isArray(store.modules) ? store.modules : [];
+    const userRoleIds = new Set(user.role_ids || []);
+    const userRoleCodes = new Set(user.role_codes || []);
+
+    const roles = allRoles.filter(r => userRoleIds.has(r.id) || userRoleCodes.has(r.code));
+    const roleCodes = roles.length
+      ? roles.map(r => r.code)
+      : (Array.isArray(user.role_codes) && user.role_codes.length ? user.role_codes : ['VIEWER']);
+
+    const isAdmin = roleCodes.includes('ADMIN');
+    const permSet = new Set();
+    if (isAdmin) {
+      permSet.add('*');
+    } else {
+      roles.forEach(r => (r.permission_codes || []).forEach(p => permSet.add(p)));
+    }
+
+    const activeModules = allModules.filter(m => m.is_active !== 0);
+    const modules = isAdmin
+      ? activeModules
+      : activeModules.filter(m => {
+          if (m.code === 'admin') return Array.from(permSet).some(p => p.startsWith('admin:'));
+          return Array.from(permSet).some(p => p.startsWith(`${m.code}:`));
+        });
+
+    const primaryRole = roles.slice().sort((a, b) => (b.priority || 0) - (a.priority || 0))[0] || {};
+    const scopeType = isAdmin ? 'ALL' : (primaryRole.default_scope_type || 'SAP_GESTOR');
+    const scopeLabels = {
+      ALL: 'Acceso Global (Toda la Delegación)',
+      SAP_GESTOR: `Cartera HO SAP (${user.full_name || user.sap_gestor_id || 'Gestor'})`,
+      ASSIGNED_CLIENTS: 'Clientes Asignados',
+      TEAM_GESTORES: 'Equipo de Gestores',
+      BRIGADA_ONLY: 'Módulo 5 · Brigada BCN',
+    };
+
+    const canAccessAdmin = isAdmin || Array.from(permSet).some(p => p.startsWith('admin:'));
+
+    return {
+      user: {
+        id: user.id,
+        email: user.email,
+        full_name: user.full_name || user.username || user.email,
+        sap_gestor_id: user.sap_gestor_id || '',
+        must_change_password: false,
+      },
+      roles: roles.map(r => ({
+        id: r.id,
+        code: r.code,
+        name: r.name,
+        default_scope_type: r.default_scope_type,
+      })),
+      role_codes: roleCodes,
+      permissions: Array.from(permSet),
+      modules: modules.map(m => ({ code: m.code, name: m.name })),
+      scope: {
+        scope_type: scopeType,
+        is_unrestricted: isAdmin || scopeType === 'ALL',
+        display_label: scopeLabels[scopeType] || 'Acceso Autorizado',
+        sap_gestor_id: user.sap_gestor_id || '',
+        scopes: user.scopes || [],
+      },
+      can_access_admin: canAccessAdmin,
+      offline_mode: true,
+    };
+  }
+
+  async function authenticateOfflineWithStore(identifier, password) {
+    const store = await loadStaticRbacStore();
+    const users = Array.isArray(store.users) ? store.users : [];
+    const target = normIdentifier(identifier);
+    const hashed = await sha256Hex(password);
+
+    // Si viene sin identificador (modo PIN rápido), buscar cualquier usuario activo con ese PIN/clave
+    if (!target) {
+      const matched = users.find(u => {
+        if (u.is_active === 0) return false;
+        if (u.password_sha256 && u.password_sha256 === hashed) return true;
+        if (u.legacy_pin_sha256 && u.legacy_pin_sha256 === hashed) return true;
+        if (u.id === 'usr_admin_root' && hashed === LEGACY_PIN_SHA256) return true;
+        return false;
+      });
+      if (!matched) {
+        return { ok: false, error: 'PIN incorrecto.' };
+      }
+      const payload = buildOfflineAuthPayload(store, matched);
+      sessionStorage.setItem(OFFLINE_SESSION_KEY, JSON.stringify(payload));
+      return { ok: true, payload };
+    }
+
+    const user = users.find(u => {
+      const emailNorm = normIdentifier(u.email);
+      const emailLocal = emailNorm.includes('@') ? emailNorm.split('@')[0] : emailNorm;
+      const userNorm = normIdentifier(u.username);
+      const nameNorm = normIdentifier(u.full_name);
+      return target === emailNorm || target === emailLocal || target === userNorm || target === nameNorm;
+    });
+
+    if (!user) {
+      return { ok: false, error: 'Usuario o contraseña incorrectos.' };
+    }
+    if (user.is_active === 0) {
+      return { ok: false, error: 'Esta cuenta está desactivada.' };
+    }
+
+    const validHashes = [user.password_sha256, user.legacy_pin_sha256].filter(Boolean);
+    if (user.id === 'usr_admin_root') validHashes.push(LEGACY_PIN_SHA256);
+
+    if (validHashes.length === 0) {
+      return {
+        ok: false,
+        error: 'Esta cuenta aún no tiene clave sincronizada para acceso web. El administrador debe actualizar su clave en el Panel Admin.',
+      };
+    }
+
+    if (!validHashes.includes(hashed)) {
+      return { ok: false, error: 'Usuario o contraseña incorrectos.' };
+    }
+
+    const payload = buildOfflineAuthPayload(store, user);
+    sessionStorage.setItem(OFFLINE_SESSION_KEY, JSON.stringify(payload));
+    return { ok: true, payload };
+  }
+
   async function bootstrapSession() {
     if (state.accessToken) {
       try {
@@ -180,7 +336,7 @@
         onAuthenticated();
         return true;
       } catch (e) {
-        // Intentar refresh cookie
+        // Intentar refresh cookie o sesión web
       }
     }
     const refreshed = await tryRefreshSession();
@@ -188,6 +344,17 @@
       onAuthenticated();
       return true;
     }
+    try {
+      const savedOffline = sessionStorage.getItem(OFFLINE_SESSION_KEY);
+      if (savedOffline) {
+        const parsed = JSON.parse(savedOffline);
+        if (parsed && parsed.user) {
+          applyAuthPayload(parsed);
+          onAuthenticated();
+          return true;
+        }
+      }
+    } catch (e) {}
     showLoginOverlay();
     return false;
   }
@@ -373,12 +540,15 @@
     tabUserBtn.onclick = () => setTab('user');
     setTimeout(() => document.getElementById('rbac-quick-pin')?.focus(), 50);
 
-    // 1. Acceso rápido por PIN (intenta backend primero; si el servidor local está apagado, valida el PIN clásico)
+    // 1. Acceso rápido por PIN (intenta backend primero; si está en internet/móvil, valida contra rbac_store.json)
     document.getElementById('rbac-pin-form').addEventListener('submit', async (ev) => {
       ev.preventDefault();
       const pinVal = document.getElementById('rbac-quick-pin').value.trim();
       const errEl = document.getElementById('rbac-pin-error');
+      const btn = document.getElementById('rbac-pin-submit');
       errEl.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Entrando...';
       try {
         const data = await apiFetch('/api/v2/auth/login', {
           method: 'POST',
@@ -388,22 +558,34 @@
         onAuthenticated();
         return;
       } catch (err) {
-        // Si el servidor no responde (Failed to fetch) o abrió index.html directo, permitir PIN clásico
         const isNetworkErr = !err.status;
         if (isNetworkErr) {
-          const hashed = await sha256Hex(pinVal);
-          if (hashed === LEGACY_PIN_SHA256) {
-            enterOfflineAdminFallback();
-            return;
+          try {
+            const offlineRes = await authenticateOfflineWithStore('', pinVal);
+            if (offlineRes.ok) {
+              applyAuthPayload(offlineRes.payload);
+              onAuthenticated();
+              return;
+            }
+            errEl.textContent = offlineRes.error || 'PIN incorrecto.';
+          } catch (storeErr) {
+            const hashed = await sha256Hex(pinVal);
+            if (hashed === LEGACY_PIN_SHA256) {
+              enterOfflineAdminFallback();
+              return;
+            }
+            errEl.textContent = 'PIN incorrecto.';
           }
-          errEl.textContent = 'PIN incorrecto (servidor local apagado).';
         } else {
           errEl.textContent = err.message || 'PIN incorrecto.';
         }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ENTRAR';
       }
     });
 
-    // 2. Acceso por Usuario + Clave/PIN
+    // 2. Acceso por Usuario + Clave/PIN (funciona tanto con servidor local como en Internet/Móvil vía rbac_store.json)
     document.getElementById('rbac-login-form').addEventListener('submit', async (ev) => {
       ev.preventDefault();
       const errEl = document.getElementById('rbac-login-error');
@@ -414,18 +596,29 @@
       try {
         const email = document.getElementById('rbac-email').value.trim();
         const password = document.getElementById('rbac-password').value;
-        const data = await apiFetch('/api/v2/auth/login', {
-          method: 'POST',
-          body: JSON.stringify({ email, password }),
-        });
-        applyAuthPayload(data);
-        onAuthenticated();
-      } catch (err) {
-        if (!err.status) {
-          errEl.textContent = 'Servidor local apagado. Abre "Abrir_App_SIFU.bat" o entra con tu PIN Rápido.';
-        } else {
-          errEl.textContent = err.message || 'Usuario o clave incorrectos.';
+        try {
+          const data = await apiFetch('/api/v2/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({ email, password }),
+          });
+          applyAuthPayload(data);
+          onAuthenticated();
+          return;
+        } catch (err) {
+          if (!err.status) {
+            const offlineRes = await authenticateOfflineWithStore(email, password);
+            if (offlineRes.ok) {
+              applyAuthPayload(offlineRes.payload);
+              onAuthenticated();
+              return;
+            }
+            errEl.textContent = offlineRes.error || 'Usuario o clave incorrectos.';
+          } else {
+            errEl.textContent = err.message || 'Usuario o clave incorrectos.';
+          }
         }
+      } catch (outerErr) {
+        errEl.textContent = outerErr.message || 'No se pudo iniciar sesión.';
       } finally {
         btn.disabled = false;
         btn.textContent = 'INICIAR SESIÓN';
