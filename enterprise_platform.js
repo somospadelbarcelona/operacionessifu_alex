@@ -1480,9 +1480,49 @@
       }
     },
 
+    getActiveHeaderUser() {
+      const rbac = window.SifuRBAC;
+      if (rbac && typeof rbac.isAuthenticated === 'function' && rbac.isAuthenticated()) {
+        const user = typeof rbac.getUser === 'function' ? rbac.getUser() : null;
+        const roles = typeof rbac.getRoles === 'function' ? rbac.getRoles() : [];
+        const scope = typeof rbac.getScope === 'function' ? rbac.getScope() : null;
+        const fullName = (user && (user.full_name || user.email)) || 'Usuario SIFU';
+        const parts = String(fullName).trim().split(/\s+/).filter(Boolean);
+        const initials = parts.length >= 2
+          ? (parts[0][0] + parts[1][0]).toUpperCase()
+          : String(fullName).slice(0, 2).toUpperCase();
+        const roleName = (roles[0] && roles[0].name) || (scope && scope.display_label) || 'Usuario';
+        return {
+          initials: initials || 'US',
+          name: fullName,
+          role: roleName,
+          tooltip: `${fullName} · ${roleName}${user && user.email ? ` (${user.email})` : ''}`,
+        };
+      }
+      return {
+        initials: '--',
+        name: 'Iniciando sesión...',
+        role: 'SIFU Enterprise',
+        tooltip: 'Sesión pendiente de autenticación',
+      };
+    },
+
+    syncHeaderUser() {
+      const info = this.getActiveHeaderUser();
+      const chip = document.getElementById('ent-header-user-chip');
+      const avatarEl = document.getElementById('ent-header-user-avatar');
+      const nameEl = document.getElementById('ent-header-user-name');
+      const roleEl = document.getElementById('ent-header-user-role');
+      if (chip) chip.title = info.tooltip;
+      if (avatarEl) avatarEl.textContent = info.initials;
+      if (nameEl) nameEl.textContent = info.name;
+      if (roleEl) roleEl.textContent = info.role;
+    },
+
     renderMasterLayout() {
       const root = document.getElementById('sifu-enterprise-root');
       if (!root) return;
+      const headerUser = this.getActiveHeaderUser();
 
       root.innerHTML = `
         <!-- TOP EXECUTIVE HEADER -->
@@ -1540,11 +1580,11 @@
               <span id="ent-sync-btn-text">SINCRONIZAR</span>
             </button>
 
-            <div class="ent-user-chip" title="Sesión ejecutiva activa">
-              <div class="ent-user-avatar">AC</div>
+            <div class="ent-user-chip" id="ent-header-user-chip" title="${escHtml(headerUser.tooltip)}">
+              <div class="ent-user-avatar" id="ent-header-user-avatar">${escHtml(headerUser.initials)}</div>
               <div class="ent-user-details">
-                <div class="ent-user-name">Alejandro Coscolin</div>
-                <div class="ent-user-role">Jefatura OP BCN &amp; Girona</div>
+                <div class="ent-user-name" id="ent-header-user-name">${escHtml(headerUser.name)}</div>
+                <div class="ent-user-role" id="ent-header-user-role">${escHtml(headerUser.role)}</div>
               </div>
             </div>
           </div>

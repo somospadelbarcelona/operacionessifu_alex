@@ -100,6 +100,25 @@
         </div>
       `;
     }
+
+    // Actualizar también el chip de usuario en la cabecera superior derecha
+    const fullName = state.user.full_name || state.user.email || 'Usuario SIFU';
+    const roleNameTop = (state.roles[0] && state.roles[0].name) || state.roleCodes[0] || 'Usuario';
+    const nameParts = String(fullName).trim().split(/\s+/).filter(Boolean);
+    const initials = nameParts.length >= 2
+      ? (nameParts[0][0] + nameParts[1][0]).toUpperCase()
+      : String(fullName).slice(0, 2).toUpperCase();
+    const hdrChip = document.getElementById('ent-header-user-chip') || document.querySelector('.ent-user-chip');
+    const hdrAvatar = document.getElementById('ent-header-user-avatar') || document.querySelector('.ent-user-avatar');
+    const hdrName = document.getElementById('ent-header-user-name') || document.querySelector('.ent-user-name');
+    const hdrRole = document.getElementById('ent-header-user-role') || document.querySelector('.ent-user-role');
+    if (hdrChip) hdrChip.title = `${fullName} · ${roleNameTop}${state.user.email ? ` (${state.user.email})` : ''}`;
+    if (hdrAvatar) hdrAvatar.textContent = initials || 'US';
+    if (hdrName) hdrName.textContent = fullName;
+    if (hdrRole) hdrRole.textContent = roleNameTop;
+    if (window.SifuEnterprisePlatform && typeof window.SifuEnterprisePlatform.syncHeaderUser === 'function') {
+      window.SifuEnterprisePlatform.syncHeaderUser();
+    }
   }
 
   async function apiFetch(path, options = {}, _retried = false) {
@@ -182,6 +201,9 @@
   function refreshEnterpriseShell() {
     if (window.SifuEnterprisePlatform) {
       try {
+        if (typeof window.SifuEnterprisePlatform.syncHeaderUser === 'function') {
+          window.SifuEnterprisePlatform.syncHeaderUser();
+        }
         const navContainer = document.querySelector('.ent-sidebar-nav');
         if (navContainer && typeof window.SifuEnterprisePlatform.renderSidebarItems === 'function') {
           navContainer.innerHTML = window.SifuEnterprisePlatform.renderSidebarItems();
