@@ -6,15 +6,15 @@ color 0F
 
 cd /d "%~dp0"
 
-set "REPO_URL=https://acoscolin@github.com/acoscolin/operacionessifu_alex.git"
-set "WEB_URL=https://acoscolin.github.io/operacionessifu_alex/"
-set "GIT_USER=acoscolin"
+set "REPO_URL=https://github.com/somospadelbarcelona/operacionessifu_alex.git"
+set "WEB_URL=https://somospadelbarcelona.github.io/operacionessifu_alex/"
+set "GIT_USER=somospadelbarcelona"
 set "GIT_EMAIL=somospadelbarcelona@gmail.com"
 set "BRANCH=main"
 
 echo ====================================================================
 echo   SUBIR CAMBIOS AUTOMATICAMENTE A GITHUB
-echo   Repositorio : https://github.com/acoscolin/operacionessifu_alex
+echo   Repositorio : https://github.com/somospadelbarcelona/operacionessifu_alex
 echo   Cuenta      : %GIT_EMAIL%
 echo   Web         : %WEB_URL%
 echo ====================================================================
