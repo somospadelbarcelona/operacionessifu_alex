@@ -7890,7 +7890,7 @@
                   "descanso": false
                 }
               ],
-              "horas_trabajadas": 12.74,
+              "horas_trabajadas": 12.76,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "retraso_min": null,
@@ -7995,7 +7995,7 @@
           },
           "resumen": {
             "dias_trabajados": 21,
-            "horas_totales": 155.98,
+            "horas_totales": 156.0,
             "incidencias": 0
           }
         },
@@ -27208,7 +27208,7 @@
                   "origen": "APP"
                 }
               ],
-              "horas_trabajadas": 12.43,
+              "horas_trabajadas": 12.45,
               "estado": "EN_CURSO"
             },
             "03": {
@@ -27454,7 +27454,7 @@
           },
           "resumen": {
             "dias_trabajados": 18,
-            "horas_totales": 156.22,
+            "horas_totales": 156.24,
             "incidencias": 0
           }
         }
