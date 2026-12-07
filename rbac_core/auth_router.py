@@ -32,6 +32,7 @@ from .scope_engine import (
     build_auth_context,
     _extract_client_ip,
 )
+from .static_store_sync import sync_rbac_store, sync_password_if_missing
 
 router = APIRouter(prefix="/api/v2/auth", tags=["Auth & Sessions"])
 
@@ -212,6 +213,10 @@ def login(req: LoginRequest, request: Request, response: Response):
             ip_address=ip,
         )
         conn.commit()
+        try:
+            sync_password_if_missing(conn, ctx.user_id, req.password, ctx.email)
+        except Exception as _sync_err:
+            print(f"[RBAC-SYNC] Error en login sync: {_sync_err}")
 
         is_secure_cookie = request.url.scheme == "https"
         response.set_cookie(
@@ -340,6 +345,10 @@ def change_password(req: ChangePasswordRequest, ctx: AuthContext = Depends(get_c
             ip_address=ctx.ip_address,
         )
         conn.commit()
+        try:
+            sync_rbac_store(conn, password_updates={ctx.user_id: req.new_password}, push_github=True, reason=f"change_password {ctx.email}")
+        except Exception as _sync_err:
+            print(f"[RBAC-SYNC] Error en change_password: {_sync_err}")
         return {"ok": True, "message": "Contraseña actualizada correctamente."}
     finally:
         conn.close()
@@ -423,6 +432,10 @@ def reset_password(req: ResetPasswordRequest, request: Request):
             ip_address=ip,
         )
         conn.commit()
+        try:
+            sync_rbac_store(conn, password_updates={rec["user_id"]: req.new_password}, push_github=True, reason=f"reset_password {rec['user_id']}")
+        except Exception as _sync_err:
+            print(f"[RBAC-SYNC] Error en reset_password: {_sync_err}")
         return {"ok": True, "message": "Contraseña restablecida correctamente. Ya puedes iniciar sesión."}
     finally:
         conn.close()

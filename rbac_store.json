@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-04T20:02:12",
+  "updated_at": "2026-12-07T13:35:50",
   "modules": [
     {
       "code": "war_room",
@@ -69,32 +69,11 @@
   ],
   "permissions": [
     {
-      "id": "perm_a69e7f3f532f",
-      "code": "admin:sessions:manage",
+      "id": "perm_5a34dc26cb52",
+      "code": "admin:audit:view",
       "module_code": "admin",
-      "action": "delete",
-      "description": "Consultar y revocar sesiones activas"
-    },
-    {
-      "id": "perm_b05b63d6e11e",
-      "code": "admin:users:manage",
-      "module_code": "admin",
-      "action": "edit",
-      "description": "Gestionar usuarios, credenciales y bloqueos"
-    },
-    {
-      "id": "perm_3b5e9840af9f",
-      "code": "admin:roles:manage",
-      "module_code": "admin",
-      "action": "edit",
-      "description": "Crear y modificar roles y matriz de permisos"
-    },
-    {
-      "id": "perm_9a8cbb710bf0",
-      "code": "admin:scopes:manage",
-      "module_code": "admin",
-      "action": "edit",
-      "description": "Asignar alcances HO SAP, clientes y equipos"
+      "action": "view",
+      "description": "Consultar registro forense de auditoría"
     },
     {
       "id": "perm_fc384d929c70",
@@ -111,11 +90,32 @@
       "description": "Acceder al Backoffice de Administración (/admin)"
     },
     {
-      "id": "perm_5a34dc26cb52",
-      "code": "admin:audit:view",
+      "id": "perm_3b5e9840af9f",
+      "code": "admin:roles:manage",
       "module_code": "admin",
-      "action": "view",
-      "description": "Consultar registro forense de auditoría"
+      "action": "edit",
+      "description": "Crear y modificar roles y matriz de permisos"
+    },
+    {
+      "id": "perm_9a8cbb710bf0",
+      "code": "admin:scopes:manage",
+      "module_code": "admin",
+      "action": "edit",
+      "description": "Asignar alcances HO SAP, clientes y equipos"
+    },
+    {
+      "id": "perm_a69e7f3f532f",
+      "code": "admin:sessions:manage",
+      "module_code": "admin",
+      "action": "delete",
+      "description": "Consultar y revocar sesiones activas"
+    },
+    {
+      "id": "perm_b05b63d6e11e",
+      "code": "admin:users:manage",
+      "module_code": "admin",
+      "action": "edit",
+      "description": "Gestionar usuarios, credenciales y bloqueos"
     },
     {
       "id": "perm_84cc47ef3455",
@@ -532,9 +532,9 @@
       "is_active": 1,
       "must_change_password": 0,
       "password_sha256": "",
-      "last_login_at": "2026-12-04T20:01:24",
+      "last_login_at": "2026-12-07T13:19:01",
       "created_at": "2026-12-01T11:12:00",
-      "updated_at": "2026-12-04T20:01:24",
+      "updated_at": "2026-12-07T13:19:01",
       "legacy_pin_sha256": "b8dc2c143be8994682b08461f46487e05874e59dd9ab65cf973e3a3c67a763aa"
     },
     {
@@ -554,9 +554,9 @@
       "is_active": 1,
       "must_change_password": 0,
       "password_sha256": "",
-      "last_login_at": null,
+      "last_login_at": "2026-12-07T12:20:02",
       "created_at": "2026-12-01T12:00:42",
-      "updated_at": "2026-12-01T12:00:42"
+      "updated_at": "2026-12-07T12:20:02"
     },
     {
       "id": "usr_0358e0f20c9d",
@@ -575,10 +575,52 @@
       "is_active": 1,
       "must_change_password": 0,
       "password_sha256": "060e33205a731400c2eb92bc12cf921a4e44cf1851d216f144337dd6ec5350a7",
-      "last_login_at": null,
+      "last_login_at": "2026-12-07T13:22:12",
       "created_at": "2026-12-04T20:02:12",
-      "updated_at": "2026-12-04T20:02:12",
+      "updated_at": "2026-12-07T13:22:12",
       "password_updated_at": "2026-12-04T20:02:12"
+    },
+    {
+      "id": "usr_00742119b70d",
+      "email": "lramos@gruposifu.com",
+      "username": "lramos",
+      "full_name": "Luis Ramos",
+      "sap_gestor_id": "00063187",
+      "sap_match_name": "luis angel ramos cueto",
+      "role_ids": [
+        "role_service_manager"
+      ],
+      "role_codes": [
+        "SERVICE_MANAGER"
+      ],
+      "scopes": [],
+      "is_active": 1,
+      "must_change_password": 0,
+      "password_sha256": "",
+      "last_login_at": "2026-12-07T13:15:25",
+      "created_at": "2026-12-07T11:55:52",
+      "updated_at": "2026-12-07T13:15:25"
+    },
+    {
+      "id": "usr_8c935624354d",
+      "email": "lgaray@gruposifu.com",
+      "username": "lgaray",
+      "full_name": "Liana Garay",
+      "sap_gestor_id": "00065945",
+      "sap_match_name": "liana garayshina",
+      "role_ids": [
+        "role_service_manager"
+      ],
+      "role_codes": [
+        "SERVICE_MANAGER"
+      ],
+      "scopes": [],
+      "is_active": 1,
+      "must_change_password": 0,
+      "password_sha256": "",
+      "last_login_at": "2026-12-07T13:17:50",
+      "created_at": "2026-12-07T13:17:31",
+      "updated_at": "2026-12-07T13:17:50"
     }
   ],
   "brigada_parts": [],

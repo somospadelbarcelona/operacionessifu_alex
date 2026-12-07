@@ -19,6 +19,7 @@ from .security import (
     log_audit_forensic,
 )
 from .scope_engine import AuthContext, get_conn, require_permission
+from .static_store_sync import sync_rbac_store
 
 router = APIRouter(prefix="/api/v2/admin", tags=["Backoffice Admin"])
 
@@ -187,6 +188,10 @@ def create_user(
             after_obj={"email": email, "full_name": req.full_name, "sap_gestor_id": req.sap_gestor_id, "role_ids": req.role_ids},
         )
         conn.commit()
+        try:
+            sync_rbac_store(conn, password_updates={uid: raw_pass}, push_github=True, reason=f"create_user {email}")
+        except Exception as _sync_err:
+            print(f"[RBAC-SYNC] Error en create_user: {_sync_err}")
         return {
             "ok": True,
             "id": uid,
@@ -268,6 +273,10 @@ def update_user(
             after_obj=after,
         )
         conn.commit()
+        try:
+            sync_rbac_store(conn, push_github=True, reason=f"update_user {existing['email']}")
+        except Exception as _sync_err:
+            print(f"[RBAC-SYNC] Error en update_user: {_sync_err}")
         return {"ok": True}
     finally:
         conn.close()
@@ -307,6 +316,10 @@ def reset_user_temp_password(
             ip_address=ctx.ip_address,
         )
         conn.commit()
+        try:
+            sync_rbac_store(conn, password_updates={user_id: temp_pass}, push_github=True, reason=f"reset_password {user['email']}")
+        except Exception as _sync_err:
+            print(f"[RBAC-SYNC] Error en reset_temp_password: {_sync_err}")
         return {"ok": True, "temp_password": temp_pass, "email": user["email"]}
     finally:
         conn.close()
@@ -374,6 +387,10 @@ def create_role(
             after_obj=req.model_dump(),
         )
         conn.commit()
+        try:
+            sync_rbac_store(conn, push_github=True, reason=f"create_role {code}")
+        except Exception as _sync_err:
+            print(f"[RBAC-SYNC] Error en create_role: {_sync_err}")
         return {"ok": True, "id": rid, "code": code}
     finally:
         conn.close()
@@ -412,6 +429,10 @@ def update_role(
             ip_address=ctx.ip_address,
         )
         conn.commit()
+        try:
+            sync_rbac_store(conn, push_github=True, reason=f"update_role {existing['code']}")
+        except Exception as _sync_err:
+            print(f"[RBAC-SYNC] Error en update_role: {_sync_err}")
         return {"ok": True}
     finally:
         conn.close()
@@ -454,6 +475,10 @@ def update_role_permissions(
             after_obj=req.permission_ids,
         )
         conn.commit()
+        try:
+            sync_rbac_store(conn, push_github=True, reason=f"update_role_permissions {role['code']}")
+        except Exception as _sync_err:
+            print(f"[RBAC-SYNC] Error en update_role_permissions: {_sync_err}")
         return {"ok": True}
     finally:
         conn.close()
@@ -484,6 +509,10 @@ def delete_role(
             ip_address=ctx.ip_address,
         )
         conn.commit()
+        try:
+            sync_rbac_store(conn, push_github=True, reason=f"delete_role {role['code']}")
+        except Exception as _sync_err:
+            print(f"[RBAC-SYNC] Error en delete_role: {_sync_err}")
         return {"ok": True}
     finally:
         conn.close()
@@ -523,6 +552,10 @@ def toggle_module(
             ip_address=ctx.ip_address,
         )
         conn.commit()
+        try:
+            sync_rbac_store(conn, push_github=True, reason=f"toggle_module {module_code}")
+        except Exception as _sync_err:
+            print(f"[RBAC-SYNC] Error en toggle_module: {_sync_err}")
         return {"ok": True}
     finally:
         conn.close()
@@ -724,6 +757,10 @@ def add_user_scope(
             ip_address=ctx.ip_address,
         )
         conn.commit()
+        try:
+            sync_rbac_store(conn, push_github=True, reason=f"add_scope {user_id}")
+        except Exception as _sync_err:
+            print(f"[RBAC-SYNC] Error en add_scope: {_sync_err}")
         return {"ok": True, "id": sid}
     finally:
         conn.close()
@@ -752,6 +789,10 @@ def delete_user_scope(
             ip_address=ctx.ip_address,
         )
         conn.commit()
+        try:
+            sync_rbac_store(conn, push_github=True, reason=f"delete_scope {row['user_id']}")
+        except Exception as _sync_err:
+            print(f"[RBAC-SYNC] Error en delete_scope: {_sync_err}")
         return {"ok": True}
     finally:
         conn.close()
