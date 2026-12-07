@@ -676,7 +676,7 @@
     "gcalidadMatch": true,
     "dniGcalidad": "47601345Q",
     "diasFichadosGcalidad": 23,
-    "horasFichadasGcalidad": 158.79,
+    "horasFichadasGcalidad": 160.06,
     "estadoHoyGcalidad": "EN_CURSO",
     "semaforoGcalidad": "ok",
     "ultimoFichajeGcalidad": {
@@ -3723,7 +3723,7 @@
     "dniGcalidad": "26315923J",
     "diasFichadosGcalidad": 21,
     "horasFichadasGcalidad": 177.31,
-    "estadoHoyGcalidad": "PLANIFICADO",
+    "estadoHoyGcalidad": "NO_FICHADO",
     "semaforoGcalidad": "nook",
     "ultimoFichajeGcalidad": {
       "fecha": "30/11/2026",
@@ -3994,7 +3994,7 @@
     "gcalidadMatch": true,
     "dniGcalidad": "48077770L",
     "diasFichadosGcalidad": 25,
-    "horasFichadasGcalidad": 131.74,
+    "horasFichadasGcalidad": 133.02,
     "estadoHoyGcalidad": "EN_CURSO",
     "semaforoGcalidad": "ok",
     "ultimoFichajeGcalidad": {
@@ -4688,7 +4688,7 @@
     "gcalidadMatch": true,
     "dniGcalidad": "49284182N",
     "diasFichadosGcalidad": 18,
-    "horasFichadasGcalidad": 123.67,
+    "horasFichadasGcalidad": 124.94,
     "estadoHoyGcalidad": "EN_CURSO",
     "semaforoGcalidad": "ok",
     "ultimoFichajeGcalidad": {
@@ -7005,7 +7005,7 @@
     "dniGcalidad": "38151360H",
     "diasFichadosGcalidad": 21,
     "horasFichadasGcalidad": 125.67,
-    "estadoHoyGcalidad": "PLANIFICADO",
+    "estadoHoyGcalidad": "NO_FICHADO",
     "semaforoGcalidad": "nook",
     "ultimoFichajeGcalidad": {
       "fecha": "30/11/2026",
@@ -7107,7 +7107,7 @@
     "dniGcalidad": "72552241Y",
     "diasFichadosGcalidad": 21,
     "horasFichadasGcalidad": 167.8,
-    "estadoHoyGcalidad": "PLANIFICADO",
+    "estadoHoyGcalidad": "NO_FICHADO",
     "semaforoGcalidad": "nook",
     "ultimoFichajeGcalidad": {
       "fecha": "30/11/2026",
@@ -8004,7 +8004,7 @@
     "gcalidadMatch": true,
     "dniGcalidad": "Y4581154M",
     "diasFichadosGcalidad": 25,
-    "horasFichadasGcalidad": 100.39,
+    "horasFichadasGcalidad": 101.66,
     "estadoHoyGcalidad": "EN_CURSO",
     "semaforoGcalidad": "ok",
     "ultimoFichajeGcalidad": {
@@ -11053,7 +11053,7 @@
     "gcalidadMatch": true,
     "dniGcalidad": "43417325H",
     "diasFichadosGcalidad": 20,
-    "horasFichadasGcalidad": 83.1,
+    "horasFichadasGcalidad": 84.37,
     "estadoHoyGcalidad": "EN_CURSO",
     "semaforoGcalidad": "ok",
     "ultimoFichajeGcalidad": {
@@ -17390,7 +17390,7 @@
     "dniGcalidad": "47796438T",
     "diasFichadosGcalidad": 12,
     "horasFichadasGcalidad": 54.94,
-    "estadoHoyGcalidad": "PLANIFICADO",
+    "estadoHoyGcalidad": "NO_FICHADO",
     "semaforoGcalidad": "nook",
     "ultimoFichajeGcalidad": {
       "fecha": "26/11/2026",
@@ -18557,7 +18557,7 @@
     "gcalidadMatch": true,
     "dniGcalidad": "46232998P",
     "diasFichadosGcalidad": 18,
-    "horasFichadasGcalidad": 19.16,
+    "horasFichadasGcalidad": 20.44,
     "estadoHoyGcalidad": "EN_CURSO",
     "semaforoGcalidad": "ok",
     "ultimoFichajeGcalidad": {
