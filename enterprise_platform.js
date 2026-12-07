@@ -1306,22 +1306,26 @@
 
       // Filtrado RBAC estricto para Control Horario y Centro de Control (cada gestor ve SOLO lo suyo)
       let finalWorkers = workers;
-      if (rbacUser && !rbacUnrestricted) {
+      const _rbac = window.SifuRBAC;
+      const _rbacUser = (_rbac && _rbac.isAuthenticated && _rbac.isAuthenticated() && _rbac.getUser) ? _rbac.getUser() : null;
+      const _rbacUnrestricted = Boolean(!_rbacUser || (_rbac.isUnrestricted && _rbac.isUnrestricted()));
+      if (_rbacUser && !_rbacUnrestricted) {
         const normR = (v) => String(v || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/,/g, ' ').replace(/\s+/g, ' ').trim();
-        const sc = (rbac && typeof rbac.getScope === 'function') ? rbac.getScope() : null;
+        const sc = (_rbac && typeof _rbac.getScope === 'function') ? _rbac.getScope() : null;
+        const _hoPayload = window.HO_CARTERAS_PAYLOAD || {};
         const allowedIds = new Set();
         const allowedNames = new Set();
         const allowedClients = new Set();
 
-        if (rbacUser.sap_gestor_id) allowedIds.add(String(rbacUser.sap_gestor_id).trim());
-        if (rbacUser.full_name) allowedNames.add(normR(rbacUser.full_name));
-        if (rbacUser.sap_match_name) allowedNames.add(normR(rbacUser.sap_match_name));
+        if (_rbacUser.sap_gestor_id) allowedIds.add(String(_rbacUser.sap_gestor_id).trim());
+        if (_rbacUser.full_name) allowedNames.add(normR(_rbacUser.full_name));
+        if (_rbacUser.sap_match_name) allowedNames.add(normR(_rbacUser.sap_match_name));
         if (sc && Array.isArray(sc.allowed_gestor_ids)) sc.allowed_gestor_ids.forEach(x => { if (x) allowedIds.add(String(x).trim()); });
         if (sc && Array.isArray(sc.allowed_gestor_names)) sc.allowed_gestor_names.forEach(x => { if (x) allowedNames.add(normR(x)); });
         if (sc && Array.isArray(sc.allowed_clients)) sc.allowed_clients.forEach(x => { if (x) allowedClients.add(normR(x)); });
 
         // Enriquecer con nombres de gestor y clientes/proyectos propios desde HO_CARTERAS_PAYLOAD
-        const hoProjs = Array.isArray(hoPayload.proyectos) ? hoPayload.proyectos : [];
+        const hoProjs = Array.isArray(_hoPayload.proyectos) ? _hoPayload.proyectos : [];
         const allowedProjIds = new Set();
         hoProjs.forEach(p => {
           if (!p) return;

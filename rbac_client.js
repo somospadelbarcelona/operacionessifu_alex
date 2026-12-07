@@ -393,14 +393,34 @@
       showForceChangePasswordModal();
       return;
     }
+    // Si el usuario acaba de hacer login desde la pantalla sin sesión, los *_data.js
+    // llegaron vacíos antes de tener cookie; recargar 1 sola vez ya autenticado para cargar toda su cartera.
+    const checkAndReloadIfMissingData = () => {
+      if (!window.HO_CARTERAS_PAYLOAD) {
+        try {
+          const lastTs = Number(sessionStorage.getItem('sifu_post_login_reload_ts') || '0');
+          if (Date.now() - lastTs > 8000) {
+            sessionStorage.setItem('sifu_post_login_reload_ts', String(Date.now()));
+            window.location.reload();
+            return true;
+          }
+        } catch (_) {}
+      }
+      return false;
+    };
+    if (document.readyState === 'complete') {
+      if (checkAndReloadIfMissingData()) return;
+    } else {
+      window.addEventListener('load', () => { checkAndReloadIfMissingData(); }, { once: true });
+    }
+
     const overlay = document.getElementById('auth-overlay');
     if (overlay) {
       overlay.style.opacity = '0';
-      setTimeout(() => { overlay.style.display = 'none'; }, 300);
+      setTimeout(() => { overlay.style.display = 'none'; }, 180);
     }
     syncLegacySecurityBridge();
-    // Esperar un tick por si enterprise_platform.js aún está montando
-    setTimeout(refreshEnterpriseShell, 120);
+    setTimeout(refreshEnterpriseShell, 60);
   }
 
   const LEGACY_PIN_SHA256 = 'b8dc2c143be8994682b08461f46487e05874e59dd9ab65cf973e3a3c67a763aa';

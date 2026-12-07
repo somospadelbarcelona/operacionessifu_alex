@@ -36,6 +36,7 @@ from typing import Optional, List, Dict, Any
 import numpy as np
 from fastapi import FastAPI, Query, HTTPException, Request, Depends
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import StreamingResponse, JSONResponse, FileResponse, Response
 from pydantic import BaseModel
 
@@ -85,6 +86,12 @@ app = FastAPI(
     title="SIFU Unified Brain API",
     version="2.0.0",
     description="Cerebro operativo unificado para BCN (0801) y Girona (1701)",
+)
+
+app.add_middleware(
+    GZipMiddleware,
+    minimum_size=1024,
+    compresslevel=4,
 )
 
 app.add_middleware(
@@ -3013,13 +3020,13 @@ _RESTRICTED_DATA_FILES = {
 
 @app.get("/", include_in_schema=False)
 def serve_index():
-    return FileResponse(os.path.join(BASE_DIR, "index.html"))
+    return FileResponse(os.path.join(BASE_DIR, "index.html"), headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/admin", include_in_schema=False)
 @app.get("/admin/", include_in_schema=False)
 def serve_admin_portal():
-    return FileResponse(os.path.join(BASE_DIR, "admin.html"))
+    return FileResponse(os.path.join(BASE_DIR, "admin.html"), headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/{asset_path:path}", include_in_schema=False)
@@ -3038,14 +3045,21 @@ def serve_safe_asset(asset_path: str, request: Request):
     # Protección de ficheros masivos *_data.js: accesibles para cualquier usuario autenticado
     # (todos los roles ven los módulos completos filtrados a su cartera HO vinculada)
     basename = os.path.basename(full_path).lower()
-    if basename in _RESTRICTED_DATA_FILES:
+    is_restricted = basename in _RESTRICTED_DATA_FILES
+    if is_restricted:
         ctx = get_optional_user(request)
         if not ctx:
             return Response(
                 content="/* Datos restringidos: requiere sesión autenticada */\n",
                 media_type="application/javascript",
+                headers={"Cache-Control": "no-store"},
             )
-    return FileResponse(full_path)
+    has_version = "v" in request.query_params
+    if has_version:
+        cache_hdr = "private, max-age=3600" if is_restricted else "public, max-age=86400"
+    else:
+        cache_hdr = "private, max-age=300" if is_restricted else "no-cache"
+    return FileResponse(full_path, headers={"Cache-Control": cache_hdr})
 
 
 if __name__ == "__main__":
