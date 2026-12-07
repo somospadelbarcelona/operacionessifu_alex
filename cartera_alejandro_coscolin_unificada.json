@@ -38,10 +38,10 @@
       "isBajaIT": false,
       "isVacaciones": false,
       "de_vacaciones": false,
-      "estado_hoy": "COMPLETO",
+      "estado_hoy": "DESCANSO",
       "estado_semaforo": "baja",
       "diagnostico": "🩺 BAJA MÉDICA IT JUSTIFICADA (Incapacidad Temporal en SAP)",
-      "diagnostico_hoy": "🟢 Turno completado con marcajes CTI de entrada y salida",
+      "diagnostico_hoy": "☕ Día de descanso programado en cuadrante",
       "ultimo_fichaje": {
         "fecha": "27/11/2026",
         "hora": "13:44:58",
@@ -1694,10 +1694,10 @@
       "isBajaIT": false,
       "isVacaciones": false,
       "de_vacaciones": false,
-      "estado_hoy": "COMPLETO",
+      "estado_hoy": "DESCANSO",
       "estado_semaforo": "ok",
       "diagnostico": "🟢 Ficha con regularidad (5 días, 8 marcajes)",
-      "diagnostico_hoy": "🟢 Turno completado con marcajes CTI de entrada y salida",
+      "diagnostico_hoy": "☕ Día de descanso programado en cuadrante",
       "ultimo_fichaje": {
         "fecha": "06/11/2026",
         "hora": "14:38:25",
@@ -2640,10 +2640,10 @@
       "isBajaIT": false,
       "isVacaciones": false,
       "de_vacaciones": false,
-      "estado_hoy": "COMPLETO",
+      "estado_hoy": "DESCANSO",
       "estado_semaforo": "ok",
       "diagnostico": "🟢 Ficha con regularidad (5 días, 10 marcajes)",
-      "diagnostico_hoy": "🟢 Turno completado con marcajes CTI de entrada y salida",
+      "diagnostico_hoy": "☕ Día de descanso programado en cuadrante",
       "ultimo_fichaje": {
         "fecha": "30/11/2026",
         "hora": "06:31:43",
@@ -4628,10 +4628,10 @@
       "isBajaIT": false,
       "isVacaciones": true,
       "de_vacaciones": true,
-      "estado_hoy": "COMPLETO",
+      "estado_hoy": "VACACIONES",
       "estado_semaforo": "ok",
       "diagnostico": "🟢 Ficha con regularidad (5 días, 10 marcajes)",
-      "diagnostico_hoy": "🟢 Turno completado con marcajes CTI de entrada y salida",
+      "diagnostico_hoy": "🏖️ En periodo de vacaciones / permiso",
       "ultimo_fichaje": {
         "fecha": "26/11/2026",
         "hora": "09:37:52",
@@ -7290,10 +7290,10 @@
       "isBajaIT": false,
       "isVacaciones": true,
       "de_vacaciones": true,
-      "estado_hoy": "EN_CURSO",
+      "estado_hoy": "VACACIONES",
       "estado_semaforo": "ok",
       "diagnostico": "🟢 Ficha con regularidad (5 días, 9 marcajes)",
-      "diagnostico_hoy": "🔵 En turno activo (fichaje de entrada registrado en CTI)",
+      "diagnostico_hoy": "🏖️ En periodo de vacaciones / permiso",
       "ultimo_fichaje": {
         "fecha": "30/11/2026",
         "hora": "05:56:31",
@@ -7890,8 +7890,8 @@
                   "descanso": false
                 }
               ],
-              "horas_trabajadas": 13.91,
-              "estado": "EN_CURSO",
+              "horas_trabajadas": 15.76,
+              "estado": "INCOMPLETO_SIN_SALIDA",
               "turno_previsto": null,
               "retraso_min": null,
               "horas_calculadas": 0,
@@ -7995,7 +7995,7 @@
           },
           "resumen": {
             "dias_trabajados": 21,
-            "horas_totales": 157.15,
+            "horas_totales": 159.0,
             "incidencias": 0
           }
         },
@@ -11450,10 +11450,10 @@
       "isBajaIT": false,
       "isVacaciones": true,
       "de_vacaciones": true,
-      "estado_hoy": "COMPLETO",
+      "estado_hoy": "VACACIONES",
       "estado_semaforo": "nook",
       "diagnostico": "🟡 Fichaje parcial (4 días con marcaje)",
-      "diagnostico_hoy": "🟢 Turno completado con marcajes CTI de entrada y salida",
+      "diagnostico_hoy": "🏖️ En periodo de vacaciones / permiso",
       "ultimo_fichaje": {
         "fecha": "26/11/2026",
         "hora": "07:04:17",
@@ -12033,7 +12033,7 @@
                   "descanso": false
                 }
               ],
-              "horas_trabajadas": 0,
+              "horas_trabajadas": 16.56,
               "estado": "INCOMPLETO_SIN_SALIDA",
               "turno_previsto": null,
               "retraso_min": null,
@@ -12092,7 +12092,7 @@
           },
           "resumen": {
             "dias_trabajados": 18,
-            "horas_totales": 114.57,
+            "horas_totales": 131.13,
             "incidencias": 0
           }
         },
@@ -15072,10 +15072,10 @@
       "isBajaIT": false,
       "isVacaciones": false,
       "de_vacaciones": false,
-      "estado_hoy": "COMPLETO",
+      "estado_hoy": "DESCANSO",
       "estado_semaforo": "ok",
       "diagnostico": "🟢 Ficha con regularidad (5 días, 10 marcajes)",
-      "diagnostico_hoy": "🟢 Turno completado con marcajes CTI de entrada y salida",
+      "diagnostico_hoy": "☕ Día de descanso programado en cuadrante",
       "ultimo_fichaje": {
         "fecha": "30/11/2026",
         "hora": "15:53:37",
@@ -16945,10 +16945,10 @@
       "isBajaIT": false,
       "isVacaciones": false,
       "de_vacaciones": false,
-      "estado_hoy": "COMPLETO",
+      "estado_hoy": "DESCANSO",
       "estado_semaforo": "ok",
       "diagnostico": "🟢 Ficha con regularidad (7 días, 23 marcajes)",
-      "diagnostico_hoy": "🟢 Turno completado con marcajes CTI de entrada y salida",
+      "diagnostico_hoy": "☕ Día de descanso programado en cuadrante",
       "ultimo_fichaje": {
         "fecha": "30/11/2026",
         "hora": "05:25:35",
@@ -22476,10 +22476,10 @@
       "isBajaIT": false,
       "isVacaciones": false,
       "de_vacaciones": false,
-      "estado_hoy": "COMPLETO",
+      "estado_hoy": "DESCANSO",
       "estado_semaforo": "noficha",
       "diagnostico": "🔴 Sin marcajes en November 2026",
-      "diagnostico_hoy": "🟢 Turno completado con marcajes CTI de entrada y salida",
+      "diagnostico_hoy": "☕ Día de descanso programado en cuadrante",
       "ultimo_fichaje": {
         "fecha": "30/11/2026",
         "hora": "05:41:39",
@@ -24638,8 +24638,8 @@
       "territorio": "BARCELONA",
       "es_barcelona": true,
       "es_girona": false,
-      "estado_hoy": "COMPLETO",
-      "diagnostico_hoy": "🟢 Turno completado con marcajes CTI de entrada y salida",
+      "estado_hoy": "NO_FICHADO",
+      "diagnostico_hoy": "🚨 Sin llamada de presencia CTI en el turno programado",
       "tipo_contrato": "Fijo",
       "fichajes": [
         {
@@ -27178,7 +27178,7 @@
                   "origen": "APP"
                 }
               ],
-              "horas_trabajadas": 0,
+              "horas_trabajadas": 15.29,
               "estado": "INCOMPLETO_SIN_SALIDA"
             },
             "05": {
@@ -27193,7 +27193,7 @@
                   "origen": "APP"
                 }
               ],
-              "horas_trabajadas": 0,
+              "horas_trabajadas": 8.57,
               "estado": "INCOMPLETO_SIN_SALIDA"
             },
             "04": {
@@ -27208,8 +27208,8 @@
                   "origen": "APP"
                 }
               ],
-              "horas_trabajadas": 13.6,
-              "estado": "EN_CURSO"
+              "horas_trabajadas": 15.45,
+              "estado": "INCOMPLETO_SIN_SALIDA"
             },
             "03": {
               "marcajes": [
@@ -27454,7 +27454,7 @@
           },
           "resumen": {
             "dias_trabajados": 18,
-            "horas_totales": 157.39,
+            "horas_totales": 183.1,
             "incidencias": 0
           }
         }
@@ -27464,8 +27464,8 @@
       "territorio": "BARCELONA",
       "es_barcelona": true,
       "es_girona": false,
-      "estado_hoy": "EN_CURSO",
-      "diagnostico_hoy": "🔵 En turno activo (fichaje de entrada registrado en CTI)",
+      "estado_hoy": "NO_FICHADO",
+      "diagnostico_hoy": "🚨 Sin llamada de presencia CTI en el turno programado",
       "tipo_contrato": "Fijo",
       "fichajes": [
         {
@@ -27777,6 +27777,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "08:00 a 14:00 (L-V)",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "08:00 a 14:00 (L-V)",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "08:00 a 14:00 (L-V)",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "SIN_MARCAJE",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "08:00 a 14:00 (L-V)",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -27803,7 +27827,7 @@
       "gestor_nombre": "ALEJANDRO COSCOLIN PEREGRÍN",
       "gestor_corto": "Alejandro Coscolin",
       "manager": "ALEJANDRO COSCOLIN PEREGRÍN",
-      "estado_hoy": "NO_FICHADO",
+      "estado_hoy": "PLANIFICADO",
       "isBaja": false,
       "isBajaIT": false,
       "isVacaciones": false,
@@ -27846,6 +27870,30 @@
             },
             "04": {
               "estado": "SIN_MARCAJE",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "16:30 a 19:00 (L-V)",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "16:30 a 19:00 (L-V)",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "16:30 a 19:00 (L-V)",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "PLANIFICADO",
               "marcajes": [],
               "horaEntrada": "--:--",
               "horaSalida": "--:--",
@@ -27919,6 +27967,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "SIN_MARCAJE",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "08:00 a 14:00 (L-V)",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "08:00 a 14:00 (L-V)",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "08:00 a 14:00 (L-V)",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "SIN_MARCAJE",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -27999,6 +28071,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "07:30 a 15:00 (L-V)",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "07:30 a 15:00 (L-V)",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "07:30 a 15:00 (L-V)",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "SIN_MARCAJE",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "07:30 a 15:00 (L-V)",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -28067,6 +28163,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "DESCANSO",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -28147,6 +28267,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Según cuadrante Girona",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -28215,6 +28359,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "DESCANSO",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -28295,6 +28463,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Según cuadrante Girona",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -28363,6 +28555,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "SIN_MARCAJE",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "L-V según cuadrante",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "L-V según cuadrante",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "L-V según cuadrante",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "SIN_MARCAJE",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -28443,6 +28659,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "L-V según cuadrante",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "L-V según cuadrante",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "L-V según cuadrante",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "SIN_MARCAJE",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "L-V según cuadrante",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -28511,6 +28751,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "SIN_MARCAJE",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "L-V según cuadrante",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "L-V según cuadrante",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "L-V según cuadrante",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "SIN_MARCAJE",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -28591,6 +28855,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "L-V según cuadrante",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "L-V según cuadrante",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "L-V según cuadrante",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "SIN_MARCAJE",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "L-V según cuadrante",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -28659,6 +28947,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "DESCANSO",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -28739,6 +29051,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Según cuadrante Girona",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -28807,6 +29143,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "BAJA_IT",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -28887,6 +29247,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Rotativo Albergues",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -28955,6 +29339,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "DESCANSO",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -29035,6 +29443,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Rotativo Albergues",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -29103,6 +29535,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "DESCANSO",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -29183,6 +29639,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Rotativo Albergues",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -29251,6 +29731,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "DESCANSO",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -29331,6 +29835,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Rotativo Albergues",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -29399,6 +29927,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "DESCANSO",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -29479,6 +30031,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Rotativo Albergues",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Albergues",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -29547,6 +30123,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Cuadrante",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Cuadrante",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Cuadrante",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "BAJA_IT",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -29627,6 +30227,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Rotativo Cuadrante",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Cuadrante",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Cuadrante",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Cuadrante",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -29695,6 +30319,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Cuadrante",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Cuadrante",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Cuadrante",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "BAJA_IT",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -29775,6 +30423,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Rotativo Cuadrante",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Cuadrante",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Cuadrante",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Rotativo Cuadrante",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -29843,6 +30515,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "DESCANSO",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -29923,6 +30619,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Temporada / Cuadrante",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Temporada / Cuadrante",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Temporada / Cuadrante",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Temporada / Cuadrante",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -29991,6 +30711,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "BAJA_IT",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -30071,6 +30815,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Según cuadrante Girona",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -30139,6 +30907,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "DESCANSO",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -30219,6 +31011,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Según cuadrante Girona",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -30287,6 +31103,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "BAJA_IT",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "BAJA_IT",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -30367,6 +31207,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Según cuadrante Girona",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -30435,6 +31299,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "DESCANSO",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -30515,6 +31403,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Según cuadrante Girona",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -30583,6 +31495,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "DESCANSO",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -30663,6 +31599,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Según cuadrante Girona",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -30731,6 +31691,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "DESCANSO",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -30811,6 +31795,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Según cuadrante Girona",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -30879,6 +31887,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "DESCANSO",
               "marcajes": [],
               "horaEntrada": "--:--",
@@ -30959,6 +31991,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "Según cuadrante Girona",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "Según cuadrante Girona",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -31033,6 +32089,30 @@
               "horaSalida": "--:--",
               "turno_previsto": "09:30 a 11:30 (L-V)",
               "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "09:30 a 11:30 (L-V)",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "09:30 a 11:30 (L-V)",
+              "horas_trabajadas": 0
+            },
+            "07": {
+              "estado": "SIN_MARCAJE",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "09:30 a 11:30 (L-V)",
+              "horas_trabajadas": 0
             }
           },
           "resumen": {
@@ -31101,6 +32181,30 @@
               "horas_trabajadas": 0
             },
             "04": {
+              "estado": "SIN_MARCAJE",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "09:00 a 14:00 (L-V)",
+              "horas_trabajadas": 0
+            },
+            "05": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "09:00 a 14:00 (L-V)",
+              "horas_trabajadas": 0
+            },
+            "06": {
+              "estado": "DESCANSO",
+              "marcajes": [],
+              "horaEntrada": "--:--",
+              "horaSalida": "--:--",
+              "turno_previsto": "09:00 a 14:00 (L-V)",
+              "horas_trabajadas": 0
+            },
+            "07": {
               "estado": "SIN_MARCAJE",
               "marcajes": [],
               "horaEntrada": "--:--",

@@ -532,19 +532,146 @@ def toggle_module(
 # ALCANCES HO SAP (SCOPES) Y CATÁLOGO VIVO
 # ==============================================================================
 
+def _norm_gestor_key(name: str) -> str:
+    import unicodedata, re
+    s = unicodedata.normalize("NFD", str(name or "").strip().upper())
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    if "," in s:
+        parts = [p.strip() for p in s.split(",", 1)]
+        if len(parts) == 2 and parts[1]:
+            s = f"{parts[1]} {parts[0]}"
+    s = re.sub(r"[^A-Z0-9 ]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _pretty_gestor_name(name: str) -> str:
+    s = str(name or "").strip()
+    if "," in s:
+        parts = [p.strip() for p in s.split(",", 1)]
+        if len(parts) == 2 and parts[1]:
+            s = f"{parts[1]} {parts[0]}"
+    if s.isupper():
+        return s.title()
+    return s
+
+
+def _collect_all_ho_gestores(conn) -> list:
+    """Combina los gestores de SQLite (workers + services) con los caches reales de SAP HO (ho_carteras_cache, cmh, bajas)."""
+    import json, os
+
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    by_id: dict = {}
+    by_norm: dict = {}
+
+    def register(gid: str, name: str, wcount: int = 0, pcount: int = 0):
+        gid_c = str(gid or "").strip()
+        name_c = str(name or "").strip()
+        if not name_c or name_c.upper() in ("SIN GESTOR", "N/A", "-", "NONE", "DESCONOCIDO"):
+            return
+        nk = _norm_gestor_key(name_c)
+        if not nk or len(nk) < 3:
+            return
+        # Buscar si ya existe por ID o por prefijo de nombre normalizado (ej. "JORDI GIMENEZ" vs "JORDI GIMENEZ FERRER")
+        existing = None
+        if gid_c and gid_c in by_id:
+            existing = by_id[gid_c]
+        if existing is None and nk in by_norm:
+            existing = by_norm[nk]
+        if existing is None:
+            tokens_n = nk.split()
+            for k_prev, rec in by_norm.items():
+                tokens_p = k_prev.split()
+                if len(tokens_n) >= 2 and len(tokens_p) >= 2 and tokens_n[0] == tokens_p[0] and tokens_n[1][:5] == tokens_p[1][:5]:
+                    existing = rec
+                    break
+        if existing is not None:
+            if not existing["gestor_id"] and gid_c:
+                existing["gestor_id"] = gid_c
+            existing["workers_count"] = max(existing["workers_count"], int(wcount or 0))
+            existing["projects_count"] = max(existing.get("projects_count", 0), int(pcount or 0))
+            # Preferir nombre con tilde/corto legible si viene de workers
+            if wcount > 0 and not name_c.isupper():
+                existing["gestor"] = name_c
+            if gid_c:
+                by_id[gid_c] = existing
+            by_norm[nk] = existing
+            return
+
+        rec = {
+            "gestor_id": gid_c,
+            "gestor": _pretty_gestor_name(name_c),
+            "workers_count": int(wcount or 0),
+            "projects_count": int(pcount or 0),
+        }
+        if gid_c:
+            by_id[gid_c] = rec
+        by_norm[nk] = rec
+
+    # 1. SQLite workers
+    for r in conn.execute(
+        """SELECT gestor_id, gestor, COUNT(*) AS workers_count
+           FROM workers WHERE COALESCE(gestor,'') != ''
+           GROUP BY gestor_id, gestor ORDER BY workers_count DESC"""
+    ).fetchall():
+        register(r["gestor_id"], r["gestor"], wcount=r["workers_count"])
+
+    # 2. SQLite services
+    for r in conn.execute(
+        """SELECT id_gestor, gestor, COUNT(*) AS projects_count
+           FROM services WHERE COALESCE(gestor,'') != ''
+           GROUP BY id_gestor, gestor ORDER BY projects_count DESC"""
+    ).fetchall():
+        register(r["id_gestor"], r["gestor"], pcount=r["projects_count"])
+
+    # 3. Caches reales de SAP HO (incluye SIFU + BCL/Brocoli + todos los responsables de proyecto)
+    for fn in ("ho_carteras_cache.json", "cmh_bcn_dataset.json", "bajas_empresa_sifu.json", "girona_data.json"):
+        fp = os.path.join(base_dir, fn)
+        if not os.path.isfile(fp):
+            continue
+        try:
+            with open(fp, "r", encoding="utf-8") as fh:
+                obj = json.load(fh)
+        except Exception:
+            continue
+
+        def _walk(x, depth=0):
+            if depth > 6:
+                return
+            if isinstance(x, dict):
+                g = x.get("gestor") or x.get("nombre_gestor") or x.get("responsable") or x.get("gestor_nombre")
+                gid = x.get("gestor_id") or x.get("id_gestor") or x.get("id_responsable") or ""
+                if isinstance(g, str) and g.strip():
+                    register(gid, g)
+                for v in x.values():
+                    if isinstance(v, (dict, list)):
+                        _walk(v, depth + 1)
+            elif isinstance(x, list):
+                for it in x[:6000]:
+                    if isinstance(it, (dict, list)):
+                        _walk(it, depth + 1)
+
+        _walk(obj)
+
+    # Deduplicar resultados únicos por objeto
+    unique = []
+    seen_objs = set()
+    for rec in list(by_norm.values()):
+        oid = id(rec)
+        if oid in seen_objs:
+            continue
+        seen_objs.add(oid)
+        unique.append(rec)
+
+    unique.sort(key=lambda r: (-r["workers_count"], -r.get("projects_count", 0), _norm_gestor_key(r["gestor"])))
+    return unique
+
+
 @router.get("/ho-catalog")
 def get_ho_catalog(ctx: AuthContext = Depends(require_permission("admin:scopes:manage"))):
-    """Devuelve la lista real de gestores, clientes y proyectos de HO SAP para asignar en /admin."""
+    """Devuelve la lista real y completa de gestores, clientes y proyectos de HO SAP para asignar en /admin."""
     conn = get_conn()
     try:
-        gestores = [
-            dict(r)
-            for r in conn.execute(
-                """SELECT gestor_id, gestor, COUNT(*) AS workers_count
-                   FROM workers WHERE COALESCE(gestor,'') != ''
-                   GROUP BY gestor_id, gestor ORDER BY workers_count DESC"""
-            ).fetchall()
-        ]
+        gestores = _collect_all_ho_gestores(conn)
         clientes = [
             r[0]
             for r in conn.execute(

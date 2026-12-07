@@ -881,7 +881,7 @@
           <label>Vincular a su ficha de Gestor HO SAP (opcional)</label>
           <select name="sap_gestor_select">
             <option value="">— No vincular ahora —</option>
-            ${cacheHoCatalog.gestores.map(g => `<option value="${esc(g.gestor_id || '')}|${esc(g.gestor || '')}">${esc(g.gestor)} (${esc(g.gestor_id || 'sin ID')} · ${g.workers_count} operarios)</option>`).join('')}
+            ${cacheHoCatalog.gestores.map(g => `<option value="${esc(g.gestor_id || '')}|${esc(g.gestor || '')}">${esc(g.gestor)} (${esc(g.gestor_id || 'sin ID')}${g.workers_count > 0 ? ` · ${g.workers_count} operarios` : ' · SAP HO'})</option>`).join('')}
           </select>
           <div class="help">Recomendado si el usuario es Gestor de Servicios o Coordinador.</div>
         </div>
@@ -1044,7 +1044,7 @@
           <label>Selecciona el gestor a su cargo</label>
           <select name="scope_value" required>
             <option value="">— Elige un gestor de HO SAP —</option>
-            ${cacheHoCatalog.gestores.map(g => `<option value="${esc(g.gestor_id || g.gestor)}">${esc(g.gestor)} (${esc(g.gestor_id || 'sin ID')} · ${g.workers_count} op.)</option>`).join('')}
+            ${cacheHoCatalog.gestores.map(g => `<option value="${esc(g.gestor_id || g.gestor)}">${esc(g.gestor)} (${esc(g.gestor_id || 'sin ID')}${g.workers_count > 0 ? ` · ${g.workers_count} op.` : ' · SAP HO'})</option>`).join('')}
           </select>
         `;
       } else if (type === 'PROJECT' && cacheHoCatalog.proyectos.length) {
