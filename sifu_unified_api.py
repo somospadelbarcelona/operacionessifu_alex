@@ -52,6 +52,8 @@ from rbac_core.security import log_audit_forensic
 from rbac_core.auth_router import router as auth_router
 from rbac_core.admin_router import router as admin_router
 from rbac_core.data_router import router as data_router
+from brigadas_db import init_brigadas_db
+from brigadas_router import router as brigadas_router
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "sifu_enterprise.db")
@@ -302,6 +304,7 @@ configure_db_factory(get_db)
 app.include_router(auth_router)
 app.include_router(admin_router)
 app.include_router(data_router)
+app.include_router(brigadas_router)
 
 
 def broadcast_sse(event_type: str, payload: Dict[str, Any]):
@@ -787,6 +790,7 @@ class TeamsBriefingRequest(BaseModel):
 @app.on_event("startup")
 def on_startup():
     init_db()
+    init_brigadas_db(DB_PATH)
     sync_datasets_to_sqlite()
 
 

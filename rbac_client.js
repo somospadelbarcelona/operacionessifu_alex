@@ -1023,6 +1023,8 @@
     canAccessModule: (moduleId) => {
       if (!state.authenticated) return false;
       if (state.roleCodes.includes('ADMIN')) return true;
+      // Módulo 5 - Brigada BCN habilitado para TODOS los usuarios autenticados con vista completa
+      if (moduleId === 'brigada_bcn') return true;
       return state.modules.some(m => m.code === moduleId);
     },
     renderAccessDenied,
