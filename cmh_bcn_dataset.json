@@ -676,7 +676,7 @@
     "gcalidadMatch": true,
     "dniGcalidad": "47601345Q",
     "diasFichadosGcalidad": 23,
-    "horasFichadasGcalidad": 160.9,
+    "horasFichadasGcalidad": 161.06,
     "estadoHoyGcalidad": "EN_CURSO",
     "semaforoGcalidad": "ok",
     "ultimoFichajeGcalidad": {
@@ -3994,7 +3994,7 @@
     "gcalidadMatch": true,
     "dniGcalidad": "48077770L",
     "diasFichadosGcalidad": 25,
-    "horasFichadasGcalidad": 133.86,
+    "horasFichadasGcalidad": 134.02,
     "estadoHoyGcalidad": "EN_CURSO",
     "semaforoGcalidad": "ok",
     "ultimoFichajeGcalidad": {
@@ -4688,7 +4688,7 @@
     "gcalidadMatch": true,
     "dniGcalidad": "49284182N",
     "diasFichadosGcalidad": 18,
-    "horasFichadasGcalidad": 125.78,
+    "horasFichadasGcalidad": 125.95,
     "estadoHoyGcalidad": "EN_CURSO",
     "semaforoGcalidad": "ok",
     "ultimoFichajeGcalidad": {
@@ -4875,7 +4875,7 @@
     "dniGcalidad": "48178332W",
     "diasFichadosGcalidad": 20,
     "horasFichadasGcalidad": 163.13,
-    "estadoHoyGcalidad": "PLANIFICADO",
+    "estadoHoyGcalidad": "NO_FICHADO",
     "semaforoGcalidad": "nook",
     "ultimoFichajeGcalidad": {
       "fecha": "30/11/2026",
@@ -6218,7 +6218,7 @@
     "dniGcalidad": "44991635R",
     "diasFichadosGcalidad": 20,
     "horasFichadasGcalidad": 162.48,
-    "estadoHoyGcalidad": "PLANIFICADO",
+    "estadoHoyGcalidad": "NO_FICHADO",
     "semaforoGcalidad": "nook",
     "ultimoFichajeGcalidad": {
       "fecha": "30/11/2026",
@@ -8004,7 +8004,7 @@
     "gcalidadMatch": true,
     "dniGcalidad": "Y4581154M",
     "diasFichadosGcalidad": 25,
-    "horasFichadasGcalidad": 102.5,
+    "horasFichadasGcalidad": 102.67,
     "estadoHoyGcalidad": "EN_CURSO",
     "semaforoGcalidad": "ok",
     "ultimoFichajeGcalidad": {
@@ -10377,7 +10377,7 @@
     "manager": "LIANA GARAYSHINA",
     "gestor_id": "00065945",
     "tipoServicio": "LIMPIEZA",
-    "centroServicio": "Bolsa de Personal / Sin Imputación",
+    "centroServicio": "DREAM BARNA FLAT S.L.",
     "isBajaIT": false,
     "isVacaciones": false,
     "suplente": "",
@@ -11053,7 +11053,7 @@
     "gcalidadMatch": true,
     "dniGcalidad": "43417325H",
     "diasFichadosGcalidad": 20,
-    "horasFichadasGcalidad": 85.21,
+    "horasFichadasGcalidad": 85.38,
     "estadoHoyGcalidad": "EN_CURSO",
     "semaforoGcalidad": "ok",
     "ultimoFichajeGcalidad": {
@@ -14598,13 +14598,13 @@
     "tipoServicio": "AUXILIARES",
     "centroServicio": "VEOLIA ESPAÑA S.L.U.",
     "isBajaIT": false,
-    "isVacaciones": false,
+    "isVacaciones": true,
     "suplente": "",
     "gcalidadMatch": true,
     "dniGcalidad": "46647564E",
     "diasFichadosGcalidad": 0,
     "horasFichadasGcalidad": 0.0,
-    "estadoHoyGcalidad": "NO_FICHADO",
+    "estadoHoyGcalidad": "VACACIONES",
     "semaforoGcalidad": "nook",
     "ultimoFichajeGcalidad": null,
     "gestor_corto": "Julio Ortiz"
@@ -18557,7 +18557,7 @@
     "gcalidadMatch": true,
     "dniGcalidad": "46232998P",
     "diasFichadosGcalidad": 18,
-    "horasFichadasGcalidad": 21.28,
+    "horasFichadasGcalidad": 21.44,
     "estadoHoyGcalidad": "EN_CURSO",
     "semaforoGcalidad": "ok",
     "ultimoFichajeGcalidad": {

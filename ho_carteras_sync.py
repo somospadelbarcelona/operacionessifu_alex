@@ -154,6 +154,18 @@ KNOWN_GESTORES_BCN = [
         "empresa_grupo": "SIFU",
         "empresa_badge": "🏢 SIFU",
     },
+    {
+        "id": "00063187",
+        "id_responsable_empleado": "00063187",
+        "id_responsable_proyecto": "53276097",
+        "nombre": "LUIS ANGEL RAMOS CUETO",
+        "nombre_corto": "Luis Ramos",
+        "alias_sap": "RAMOS CUETO, LUIS ANGEL",
+        "rol": "Gestor Operaciones Barcelona (BCL / EPID)",
+        "es_principal": False,
+        "empresa_grupo": "BCL",
+        "empresa_badge": "🥦 BCL",
+    },
 ]
 
 KNOWN_GESTORES_GIRONA = KNOWN_GESTORES_BCN  # Retrocompatibilidad
