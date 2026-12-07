@@ -1021,14 +1021,23 @@
       if (!state.authenticated || !state.user) return '';
       const roleName = (state.roles[0] && state.roles[0].name) || 'Usuario';
       const scopeLabel = (state.scope && state.scope.display_label) || '';
+      const fullName = state.user.full_name || state.user.email || 'Usuario';
+      const parts = String(fullName).trim().split(/\s+/).filter(Boolean);
+      const initials = (parts.length >= 2 ? parts[0][0] + parts[1][0] : fullName.slice(0, 2)).toUpperCase();
       return `
-        <div style="margin:14px 10px 8px;padding:12px;border-radius:12px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18);color:#e2e8f0;font-size:11.5px;">
-          <div style="font-weight:700;color:#fff;font-size:12.5px;">${esc(state.user.full_name)}</div>
-          <div style="color:#60a5fa;font-weight:600;margin-top:2px;">${esc(roleName)}</div>
-          <div style="color:#94a3b8;font-size:10.5px;margin-top:4px;line-height:1.35;">${esc(scopeLabel)}</div>
-          <div style="display:flex;gap:6px;margin-top:10px;">
-            ${state.canAccessAdmin ? `<a href="${API_BASE}/admin" target="_blank" style="flex:1;text-align:center;background:#0ea5e9;color:#0f172a;font-weight:800;padding:6px 8px;border-radius:7px;text-decoration:none;font-size:11px;">⚙️ Admin</a>` : ''}
-            <button onclick="window.SifuRBAC.logout()" style="flex:1;background:rgba(239,68,68,0.18);color:#fca5a5;border:1px solid rgba(239,68,68,0.35);padding:6px 8px;border-radius:7px;font-weight:700;cursor:pointer;font-size:11px;">Salir</button>
+        <div class="ent-rbac-sidebar-footer">
+          <div class="ent-rbac-footer-full" style="margin:14px 10px 8px;padding:12px;border-radius:12px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18);color:#e2e8f0;font-size:11.5px;">
+            <div style="font-weight:700;color:#fff;font-size:12.5px;">${esc(fullName)}</div>
+            <div style="color:#60a5fa;font-weight:600;margin-top:2px;">${esc(roleName)}</div>
+            <div style="color:#94a3b8;font-size:10.5px;margin-top:4px;line-height:1.35;">${esc(scopeLabel)}</div>
+            <div style="display:flex;gap:6px;margin-top:10px;">
+              ${state.canAccessAdmin ? `<a href="${API_BASE}/admin" target="_blank" style="flex:1;text-align:center;background:#0ea5e9;color:#0f172a;font-weight:800;padding:6px 8px;border-radius:7px;text-decoration:none;font-size:11px;">⚙️ Admin</a>` : ''}
+              <button onclick="window.SifuRBAC.logout()" style="flex:1;background:rgba(239,68,68,0.18);color:#fca5a5;border:1px solid rgba(239,68,68,0.35);padding:6px 8px;border-radius:7px;font-weight:700;cursor:pointer;font-size:11px;">Salir</button>
+            </div>
+          </div>
+          <div class="ent-rbac-footer-mini" title="${esc(fullName)} · ${esc(roleName)}">
+            <div class="ent-rbac-mini-avatar">${esc(initials)}</div>
+            <button onclick="window.SifuRBAC.logout()" class="ent-rbac-mini-logout" title="Cerrar sesión (${esc(fullName)})">⏻</button>
           </div>
         </div>
       `;

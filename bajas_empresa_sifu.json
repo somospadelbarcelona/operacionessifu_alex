@@ -1,5 +1,5 @@
 {
-  "ultima_actualizacion": "2026-12-01 12:10:20",
+  "ultima_actualizacion": "2026-12-07 12:28:50",
   "bajas": {
     "40561222D": {
       "dni": "40561222D",
@@ -766,7 +766,7 @@
       "fecha_fin": "2026-12-31",
       "id_status": "3",
       "nom_status": "Activo",
-      "fecha_registro": "2026-12-01 12:10:10"
+      "fecha_registro": "2026-12-07 12:28:44"
     },
     "24555705P": {
       "dni": "24555705P",
@@ -838,7 +838,7 @@
       "fecha_fin": "2026-11-27",
       "id_status": "0",
       "nom_status": "Dado de baja",
-      "fecha_registro": "2026-12-01 12:10:19"
+      "fecha_registro": "2026-12-07 12:28:50"
     },
     "40463481H": {
       "dni": "40463481H",
@@ -862,7 +862,7 @@
       "fecha_fin": "2026-12-16",
       "id_status": "3",
       "nom_status": "Activo",
-      "fecha_registro": "2026-12-01 12:10:20"
+      "fecha_registro": "2026-12-07 12:28:50"
     },
     "26315923J": {
       "dni": "26315923J",
@@ -874,7 +874,7 @@
       "fecha_fin": "2026-12-09",
       "id_status": "3",
       "nom_status": "Activo",
-      "fecha_registro": "2026-12-01 12:10:10"
+      "fecha_registro": "2026-12-07 12:28:44"
     },
     "49735572G": {
       "dni": "49735572G",
@@ -958,7 +958,31 @@
       "fecha_fin": "2027-01-02",
       "id_status": "3",
       "nom_status": "Activo",
-      "fecha_registro": "2026-12-01 12:10:14"
+      "fecha_registro": "2026-12-07 12:28:47"
+    },
+    "61419409W": {
+      "dni": "61419409W",
+      "id_empleado": "00066545",
+      "nombre": "JOSE LUIS AGUILAR BASSILIO",
+      "nombre_norm": "JOSE LUIS AGUILAR BASSILIO",
+      "motivo": "Cerrado / Baja en SAP HO (Activo)",
+      "cerrado": true,
+      "fecha_fin": "2026-12-08",
+      "id_status": "3",
+      "nom_status": "Activo",
+      "fecha_registro": "2026-12-07 12:28:45"
+    },
+    "20906539E": {
+      "dni": "20906539E",
+      "id_empleado": "00060938",
+      "nombre": "DELIA AURORA CARDONA GOMEZ",
+      "nombre_norm": "DELIA AURORA CARDONA GOMEZ",
+      "motivo": "Cerrado / Baja en SAP HO (Activo)",
+      "cerrado": true,
+      "fecha_fin": "2026-12-08",
+      "id_status": "3",
+      "nom_status": "Activo",
+      "fecha_registro": "2026-12-07 12:28:48"
     }
   }
 }

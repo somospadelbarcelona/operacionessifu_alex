@@ -36,12 +36,12 @@
       "en_baja": false,
       "isBaja": false,
       "isBajaIT": false,
-      "isVacaciones": false,
-      "de_vacaciones": false,
-      "estado_hoy": "DESCANSO",
+      "isVacaciones": true,
+      "de_vacaciones": true,
+      "estado_hoy": "VACACIONES",
       "estado_semaforo": "baja",
       "diagnostico": "🩺 BAJA MÉDICA IT JUSTIFICADA (Incapacidad Temporal en SAP)",
-      "diagnostico_hoy": "☕ Día de descanso programado en cuadrante",
+      "diagnostico_hoy": "🏖️ En periodo de vacaciones / permiso",
       "ultimo_fichaje": {
         "fecha": "27/11/2026",
         "hora": "13:44:58",
@@ -2638,12 +2638,12 @@
       "en_baja": false,
       "isBaja": false,
       "isBajaIT": false,
-      "isVacaciones": false,
-      "de_vacaciones": false,
-      "estado_hoy": "DESCANSO",
+      "isVacaciones": true,
+      "de_vacaciones": true,
+      "estado_hoy": "VACACIONES",
       "estado_semaforo": "ok",
       "diagnostico": "🟢 Ficha con regularidad (5 días, 10 marcajes)",
-      "diagnostico_hoy": "☕ Día de descanso programado en cuadrante",
+      "diagnostico_hoy": "🏖️ En periodo de vacaciones / permiso",
       "ultimo_fichaje": {
         "fecha": "30/11/2026",
         "hora": "06:31:43",
@@ -20205,7 +20205,7 @@
       "nombre": "MERITXELL GALINDO PRIETO",
       "dni": "79303170K",
       "servicio": "INDRA ROC BORONAT (22@ Barcelona)",
-      "cliente": "VUELING AIRLINES S.A.",
+      "cliente": "PARKING LIDER, S.A.",
       "sector": "INDRA",
       "division": "0801 - BARCELONA",
       "sociedad": "SIFU, S.L.",
@@ -20219,7 +20219,7 @@
       "inicio_contrato": "02/02/2026",
       "fin_contrato": "Indefinido",
       "tipo_contrato": "Temporal",
-      "horario_habitual": "06:00 - 10:30",
+      "horario_habitual": "14:00 - 22:00",
       "en_baja": false,
       "isBaja": false,
       "isBajaIT": false,
@@ -25101,7 +25101,7 @@
       "manager": "ALEJANDRO COSCOLIN PEREGRÍN",
       "empresa_badge": "🏢 SIFU",
       "empresa_grupo": "SIFU",
-      "horario_habitual": "16:00 - 18:00",
+      "horario_habitual": "06:00 - 09:30",
       "en_baja": false,
       "isBaja": false,
       "isBajaIT": false,
@@ -30477,7 +30477,7 @@
       "isBaja": false,
       "isBajaIT": false,
       "isVacaciones": false,
-      "posible_baja_empresa": false,
+      "posible_baja_empresa": true,
       "horario": "Según cuadrante Girona",
       "horario_habitual": "Según cuadrante Girona",
       "sector": "SERVICIOS GIRONA",
@@ -31257,9 +31257,9 @@
       "gestor_nombre": "ALEJANDRO COSCOLIN PEREGRÍN",
       "gestor_corto": "Alejandro Coscolin",
       "manager": "ALEJANDRO COSCOLIN PEREGRÍN",
-      "estado_hoy": "DESCANSO",
-      "isBaja": false,
-      "isBajaIT": false,
+      "estado_hoy": "BAJA_IT",
+      "isBaja": true,
+      "isBajaIT": true,
       "isVacaciones": false,
       "posible_baja_empresa": false,
       "horario": "Según cuadrante Girona",
@@ -31275,7 +31275,7 @@
         "2026-12": {
           "dias": {
             "01": {
-              "estado": "DESCANSO",
+              "estado": "BAJA_IT",
               "marcajes": [],
               "horaEntrada": "--:--",
               "horaSalida": "--:--",
@@ -31283,7 +31283,7 @@
               "horas_trabajadas": 0
             },
             "02": {
-              "estado": "DESCANSO",
+              "estado": "BAJA_IT",
               "marcajes": [],
               "horaEntrada": "--:--",
               "horaSalida": "--:--",
@@ -31291,7 +31291,7 @@
               "horas_trabajadas": 0
             },
             "03": {
-              "estado": "DESCANSO",
+              "estado": "BAJA_IT",
               "marcajes": [],
               "horaEntrada": "--:--",
               "horaSalida": "--:--",
@@ -31299,7 +31299,7 @@
               "horas_trabajadas": 0
             },
             "04": {
-              "estado": "DESCANSO",
+              "estado": "BAJA_IT",
               "marcajes": [],
               "horaEntrada": "--:--",
               "horaSalida": "--:--",
@@ -31307,7 +31307,7 @@
               "horas_trabajadas": 0
             },
             "05": {
-              "estado": "DESCANSO",
+              "estado": "BAJA_IT",
               "marcajes": [],
               "horaEntrada": "--:--",
               "horaSalida": "--:--",
@@ -31315,7 +31315,7 @@
               "horas_trabajadas": 0
             },
             "06": {
-              "estado": "DESCANSO",
+              "estado": "BAJA_IT",
               "marcajes": [],
               "horaEntrada": "--:--",
               "horaSalida": "--:--",
@@ -31323,7 +31323,7 @@
               "horas_trabajadas": 0
             },
             "07": {
-              "estado": "DESCANSO",
+              "estado": "BAJA_IT",
               "marcajes": [],
               "horaEntrada": "--:--",
               "horaSalida": "--:--",
@@ -31751,7 +31751,7 @@
       "isBaja": false,
       "isBajaIT": false,
       "isVacaciones": false,
-      "posible_baja_empresa": false,
+      "posible_baja_empresa": true,
       "horario": "Según cuadrante Girona",
       "horario_habitual": "Según cuadrante Girona",
       "sector": "SERVICIOS GIRONA",

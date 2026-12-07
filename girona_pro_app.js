@@ -448,11 +448,37 @@
     return out;
   }
 
+  function _syncRbacGestorFilter() {
+    const rbac = window.SifuRBAC;
+    if (!rbac || typeof rbac.isAuthenticated !== 'function' || !rbac.isAuthenticated()) return;
+    if (typeof rbac.isUnrestricted === 'function' && rbac.isUnrestricted()) return;
+    const u = typeof rbac.getUser === 'function' ? rbac.getUser() : null;
+    const sc = typeof rbac.getScope === 'function' ? rbac.getScope() : null;
+    if (!u) return;
+
+    const allowedIds = new Set();
+    if (u.sap_gestor_id) allowedIds.add(String(u.sap_gestor_id).trim());
+    if (sc && Array.isArray(sc.allowed_gestor_ids)) {
+      sc.allowed_gestor_ids.forEach(x => { if (x) allowedIds.add(String(x).trim()); });
+    }
+    const primaryId = String(u.sap_gestor_id || (Array.from(allowedIds)[0]) || u.full_name || '').trim();
+    if (!primaryId) return;
+
+    const cur = String(AppState.gestorFilter || '').trim();
+    const curAllowed = cur && cur !== 'todos' && (allowedIds.has(cur) || cur === primaryId);
+    if (!curAllowed) {
+      AppState.gestorFilter = primaryId;
+      _gestorSpecCacheKey = null;
+      _metricsCacheKey = null;
+    }
+  }
+
   let _gestorSpecCacheKey = null;
   let _gestorSpecCacheVal = null;
 
   function getGestorFilterSpec(filterValue) {
-    const key = `${filterValue}|${(window.HO_CARTERAS_PAYLOAD && window.HO_CARTERAS_PAYLOAD.timestamp) || ''}`;
+    const rbacUser = (window.SifuRBAC && window.SifuRBAC.getUser && window.SifuRBAC.getUser()) || null;
+    const key = `${filterValue}|${(rbacUser && rbacUser.id) || ''}|${(window.HO_CARTERAS_PAYLOAD && window.HO_CARTERAS_PAYLOAD.timestamp) || ''}`;
     if (_gestorSpecCacheKey === key && _gestorSpecCacheVal) return _gestorSpecCacheVal;
 
     const filterNorm = normalizeString(filterValue);
@@ -460,10 +486,11 @@
 
     const gTarget = gestoresList.find(g =>
       g.id === filterValue ||
+      String(g.id_responsable_proyecto || '') === String(filterValue) ||
       normalizeString(g.nombre) === filterNorm ||
       normalizeString(g.nombre_corto) === filterNorm ||
       (g.alias_sap && normalizeString(g.alias_sap) === filterNorm) ||
-      filterNorm.includes(normalizeString(g.nombre))
+      (g.nombre && filterNorm.includes(normalizeString(g.nombre)))
     );
 
     const targetIds = new Set();
@@ -478,11 +505,32 @@
     } else {
       targetIds.add(String(filterValue).trim());
       targetNames.push(filterNorm);
+      // Si coincide con el usuario RBAC autenticado (ej. Luis Ramos 53276097), añadir su nombre y sap_match_name
+      if (rbacUser && (String(rbacUser.sap_gestor_id || '').trim() === String(filterValue).trim() || normalizeString(rbacUser.full_name) === filterNorm)) {
+        if (rbacUser.sap_gestor_id) targetIds.add(String(rbacUser.sap_gestor_id).trim());
+        if (rbacUser.full_name) targetNames.push(normalizeString(rbacUser.full_name));
+        if (rbacUser.sap_match_name) targetNames.push(normalizeString(rbacUser.sap_match_name));
+      }
+      // Enriquecer con nombres reales en HO_CARTERAS_PAYLOAD para este gestor_id (ej. "RAMOS CUETO, LUIS ANGEL")
+      const hoP = window.HO_CARTERAS_PAYLOAD;
+      if (hoP && Array.isArray(hoP.proyectos)) {
+        const fStr = String(filterValue).trim();
+        for (let i = 0; i < hoP.proyectos.length; i++) {
+          const p = hoP.proyectos[i];
+          if (!p) continue;
+          if (String(p.gestor_id || '').trim() === fStr || String(p.id_responsable_proyecto || '').trim() === fStr) {
+            if (p.gestor_nombre) targetNames.push(normalizeString(p.gestor_nombre));
+            if (p.gestor_corto) targetNames.push(normalizeString(p.gestor_corto));
+            if (p.gestor_id) targetIds.add(String(p.gestor_id).trim());
+            if (p.id_responsable_proyecto) targetIds.add(String(p.id_responsable_proyecto).trim());
+          }
+        }
+      }
     }
 
     const uniqueNames = Array.from(new Set(targetNames.filter(Boolean))).map(tName => ({
       name: tName,
-      words: tName.split(' ').filter(w => w.length >= 4)
+      words: tName.replace(/,/g, ' ').split(/\s+/).filter(w => w.length >= 4)
     }));
 
     _gestorSpecCacheKey = key;
@@ -504,7 +552,7 @@
         const tObj = uniqueNames[i];
         const tName = tObj.name;
         if (sName === tName || sName.includes(tName) || tName.includes(sName)) return true;
-        const wordsA = sName.split(' ').filter(w => w.length >= 4);
+        const wordsA = sName.replace(/,/g, ' ').split(/\s+/).filter(w => w.length >= 4);
         let common = 0;
         for (let j = 0; j < wordsA.length; j++) {
           if (tObj.words.includes(wordsA[j])) {
@@ -1456,6 +1504,7 @@
 
   // Filtrado reactivo de datos
   function getFilteredData() {
+    _syncRbacGestorFilter();
     const data = getNormalizedData().map(enrichItemWithTelemetry);
     const query = AppState.searchQuery.toLowerCase().trim();
 
@@ -1609,6 +1658,7 @@
 
   // Generador de Métricas / KPIs en Tiempo Real por Gestor (Con caché en memoria)
   function calculateMetrics() {
+    _syncRbacGestorFilter();
     const curTimestamp = (window.HO_CARTERAS_PAYLOAD && window.HO_CARTERAS_PAYLOAD.timestamp) || window.MASTER_DATA_TIMESTAMP || '';
     const fichSync = (window.FICHAJES_CONTRASTE_PAYLOAD && window.FICHAJES_CONTRASTE_PAYLOAD.fecha_sincronizacion) || '';
     const mKey = [

@@ -1954,6 +1954,11 @@
         if (!window.SifuRBAC.isUnrestricted()) {
           const u = window.SifuRBAC.getUser ? window.SifuRBAC.getUser() : null;
           const linkedGid = u && u.sap_gestor_id ? String(u.sap_gestor_id).trim() : '';
+          const linkedName = u && (u.full_name || u.sap_match_name) ? String(u.full_name || u.sap_match_name).trim() : '';
+          if (linkedName && EnterpriseState._rbacWarRoomLinked !== linkedName) {
+            EnterpriseState.warRoomGestorFilter = linkedName;
+            EnterpriseState._rbacWarRoomLinked = linkedName;
+          }
           if (linkedGid && window.AppState && window.AppState._rbacAutoLinked !== linkedGid) {
             window.AppState.gestorFilter = linkedGid;
             window.AppState._rbacAutoLinked = linkedGid;
