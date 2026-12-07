@@ -371,17 +371,65 @@
     return getGestoresSummaryList().map(g => g.nombre);
   }
 
-  // Generador de opciones HTML para el selector de gestores (Alejandro Coscolin primero como cartera principal)
+  // Generador de opciones HTML para el selector de gestores (respetando cartera vinculada RBAC)
   function renderGestoresFilterOptions(currentFilter) {
     const rawList = getGestoresSummaryList();
-    const list = [...rawList].sort((a, b) => {
-      const aIsAle = (a.id === '00062620' || /COSCOLIN/i.test(String(a.nombre || '')));
-      const bIsAle = (b.id === '00062620' || /COSCOLIN/i.test(String(b.nombre || '')));
-      if (aIsAle && !bIsAle) return -1;
-      if (!aIsAle && bIsAle) return 1;
-      return 0;
-    });
-    const curNorm = normalizeString(currentFilter || '00062620');
+    const rbac = window.SifuRBAC;
+    const isRestrictedUser = Boolean(rbac && rbac.isAuthenticated && rbac.isAuthenticated() && rbac.isUnrestricted && !rbac.isUnrestricted());
+    let list = [...rawList];
+
+    if (isRestrictedUser) {
+      const u = rbac.getUser ? rbac.getUser() : null;
+      const sc = rbac.getScope ? rbac.getScope() : null;
+      const allowedIds = new Set();
+      const allowedNames = new Set();
+      if (u && u.sap_gestor_id) allowedIds.add(String(u.sap_gestor_id).trim());
+      if (u && u.sap_match_name) allowedNames.add(normalizeString(u.sap_match_name));
+      if (u && u.full_name) allowedNames.add(normalizeString(u.full_name));
+      if (sc && Array.isArray(sc.allowed_gestor_ids)) sc.allowed_gestor_ids.forEach(x => allowedIds.add(String(x).trim()));
+      if (sc && Array.isArray(sc.allowed_gestor_names)) sc.allowed_gestor_names.forEach(x => allowedNames.add(normalizeString(x)));
+
+      const matched = list.filter(g => {
+        const gid = String(g.id || '').trim();
+        const gpid = String(g.id_responsable_proyecto || '').trim();
+        const gn = normalizeString(g.nombre || '');
+        const gc = normalizeString(g.nombre_corto || '');
+        if (allowedIds.has(gid) || (gpid && allowedIds.has(gpid))) return true;
+        for (const an of allowedNames) {
+          if (an && (gn.includes(an) || an.includes(gc) && gc.length >= 5)) return true;
+        }
+        return false;
+      });
+
+      if (matched.length > 0) {
+        list = matched;
+      } else if (u && (u.sap_gestor_id || u.full_name)) {
+        list = [{
+          id: String(u.sap_gestor_id || u.full_name).trim(),
+          nombre: u.full_name || u.sap_gestor_id,
+          nombre_corto: u.full_name || u.sap_gestor_id,
+        }];
+      }
+      if (!currentFilter || currentFilter === 'todos' || currentFilter === '00062620') {
+        if (u && u.sap_gestor_id && u.sap_gestor_id !== '00062620') {
+          currentFilter = String(u.sap_gestor_id).trim();
+          if (typeof AppState !== 'undefined') AppState.gestorFilter = currentFilter;
+        } else if (list[0]) {
+          currentFilter = list[0].id;
+          if (typeof AppState !== 'undefined') AppState.gestorFilter = currentFilter;
+        }
+      }
+    } else {
+      list.sort((a, b) => {
+        const aIsAle = (a.id === '00062620' || /COSCOLIN/i.test(String(a.nombre || '')));
+        const bIsAle = (b.id === '00062620' || /COSCOLIN/i.test(String(b.nombre || '')));
+        if (aIsAle && !bIsAle) return -1;
+        if (!aIsAle && bIsAle) return 1;
+        return 0;
+      });
+    }
+
+    const curNorm = normalizeString(currentFilter || (list[0] && list[0].id) || '00062620');
     let out = '';
     list.forEach(g => {
       const isAle = (g.id === '00062620' || /COSCOLIN/i.test(String(g.nombre || '')));
@@ -394,7 +442,9 @@
       const name = isAle ? '⭐ Alejandro Coscolin (BCN 0801 + Girona 1701)' : (g.nombre_corto || g.nombre);
       out += `<option value="${g.id}" ${isSel ? 'selected' : ''}>${name}</option>`;
     });
-    out += `<option value="todos" ${(currentFilter === 'todos') ? 'selected' : ''}>👥 Todos los Gestores (Delegación 0801 + 1701)</option>`;
+    if (!isRestrictedUser) {
+      out += `<option value="todos" ${(currentFilter === 'todos') ? 'selected' : ''}>👥 Todos los Gestores (Delegación 0801 + 1701)</option>`;
+    }
     return out;
   }
 

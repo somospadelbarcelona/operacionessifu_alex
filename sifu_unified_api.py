@@ -3035,13 +3035,14 @@ def serve_safe_asset(asset_path: str, request: Request):
     _, ext = os.path.splitext(full_path)
     if ext.lower() in _BLOCKED_EXTENSIONS:
         raise HTTPException(status_code=403, detail="Tipo de archivo protegido")
-    # Protección de ficheros masivos *_data.js: solo accesibles para sesión ADMIN autenticada
+    # Protección de ficheros masivos *_data.js: accesibles para cualquier usuario autenticado
+    # (todos los roles ven los módulos completos filtrados a su cartera HO vinculada)
     basename = os.path.basename(full_path).lower()
     if basename in _RESTRICTED_DATA_FILES:
         ctx = get_optional_user(request)
-        if not ctx or not ctx.scope.is_unrestricted:
+        if not ctx:
             return Response(
-                content="/* Datos restringidos: carga filtrada via API RBAC */\n",
+                content="/* Datos restringidos: requiere sesión autenticada */\n",
                 media_type="application/javascript",
             )
     return FileResponse(full_path)

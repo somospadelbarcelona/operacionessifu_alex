@@ -1950,33 +1950,36 @@
           window.SifuRBAC.renderAccessDenied(viewport, moduleId);
           return;
         }
-        // Módulo 5 - Brigada BCN (API RBAC unificada para todos los roles autorizados)
-        if (moduleId === 'brigada_bcn') {
-          viewport.classList.remove('no-padding');
-          window.SifuRBAC.renderBrigadaModule(viewport);
-          return;
-        }
-        // Para perfiles con alcance restringido (Gestor de Servicios, Gestor Básico, Coordinador, Supervisor)
-        // siempre consumimos los endpoints filtrados por HO SAP en servidor
+        // Vincular automáticamente la cartera del usuario autenticado (si no es Admin)
         if (!window.SifuRBAC.isUnrestricted()) {
-          if (moduleId === 'operations') {
-            viewport.classList.remove('no-padding');
-            window.SifuRBAC.renderScopedCarteraModule(viewport);
-            return;
+          const u = window.SifuRBAC.getUser ? window.SifuRBAC.getUser() : null;
+          const linkedGid = u && u.sap_gestor_id ? String(u.sap_gestor_id).trim() : '';
+          if (linkedGid && window.AppState && window.AppState._rbacAutoLinked !== linkedGid) {
+            window.AppState.gestorFilter = linkedGid;
+            window.AppState._rbacAutoLinked = linkedGid;
           }
-          if (moduleId === 'time_tracking') {
-            viewport.classList.remove('no-padding');
-            window.SifuRBAC.renderScopedControlHorarioModule(viewport);
-            return;
+        }
+        // Módulo 5 - Brigadas BCN (mismo módulo completo para todos los roles autorizados)
+        if (moduleId === 'brigada_bcn') {
+          EnterpriseState.sidebarCollapsed = true;
+          const sb = document.getElementById('ent-main-sidebar');
+          if (sb) sb.classList.add('collapsed');
+          viewport.classList.remove('no-padding');
+          if (window.BrigadasBCN) {
+            window.BrigadasBCN.mount(viewport, subModuleId || 'dashboard');
+          } else if (window.SifuRBAC) {
+            window.SifuRBAC.renderBrigadaModule(viewport);
           }
+          return;
         }
       }
 
-      // Renderizado modular de todas las secciones
+      // Renderizado modular completo (idéntico al Administrador en todos los módulos autorizados)
       switch (moduleId) {
         case 'brigada_bcn':
           viewport.classList.remove('no-padding');
-          if (window.SifuRBAC) window.SifuRBAC.renderBrigadaModule(viewport);
+          if (window.BrigadasBCN) window.BrigadasBCN.mount(viewport, subModuleId || 'dashboard');
+          else if (window.SifuRBAC) window.SifuRBAC.renderBrigadaModule(viewport);
           break;
         case 'war_room':
           viewport.classList.remove('no-padding');
