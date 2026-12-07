@@ -790,7 +790,11 @@ class TeamsBriefingRequest(BaseModel):
 @app.on_event("startup")
 def on_startup():
     init_db()
-    init_brigadas_db(DB_PATH)
+    _bconn = get_db()
+    try:
+        init_brigadas_db(_bconn)
+    finally:
+        _bconn.close()
     sync_datasets_to_sqlite()
 
 

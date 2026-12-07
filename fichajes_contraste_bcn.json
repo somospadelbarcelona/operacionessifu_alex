@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "fecha_sincronizacion": "07/12/2026, 13:02:14",
-  "generado_iso": "2026-12-07T13:02:14.472224",
+  "fecha_sincronizacion": "07/12/2026, 13:18:55",
+  "generado_iso": "2026-12-07T13:18:55.240383",
   "duracion_seg": 0.04,
   "mes_actual": "2026-11",
   "meses_disponibles": [
@@ -11,8 +11,8 @@
   "delegacion": "0801 - BARCELONA",
   "sync_salud": {
     "total": 683,
-    "ok": 518,
-    "fallidos": 165,
+    "ok": 517,
+    "fallidos": 166,
     "sin_acceso": 0,
     "obsoletos": 0,
     "intervalo_min": 10,
@@ -22,12 +22,12 @@
     "trabajando_ahora": 26,
     "finalizados_hoy": 55,
     "fichados_hoy": 84,
-    "no_fichados_hoy_previstos": 165,
+    "no_fichados_hoy_previstos": 166,
     "bajas": 87,
     "vacaciones": 160,
-    "descanso_hoy": 187,
-    "incidencias_hoy": 165,
-    "horas_mes_total": 41368.22
+    "descanso_hoy": 186,
+    "incidencias_hoy": 166,
+    "horas_mes_total": 41369.89
   },
   "total_trabajadores": 683,
   "total_fichajes": 392,
@@ -25441,7 +25441,7 @@
                   "origen": "CTI"
                 }
               ],
-              "horas_trabajadas": 5.73,
+              "horas_trabajadas": 6.01,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -25491,7 +25491,7 @@
           },
           "resumen": {
             "dias_trabajados": 23,
-            "horas_totales": 161.29,
+            "horas_totales": 161.57,
             "incidencias": 0
           }
         },
@@ -154230,7 +154230,7 @@
                   "origen": "CTI"
                 }
               ],
-              "horas_trabajadas": 4.49,
+              "horas_trabajadas": 4.77,
               "estado": "EN_CURSO",
               "turno_previsto": "08:30 - 14:00",
               "canal_preferente": "CTI",
@@ -154280,7 +154280,7 @@
           },
           "resumen": {
             "dias_trabajados": 25,
-            "horas_totales": 134.25,
+            "horas_totales": 134.53,
             "incidencias": 0
           }
         },
@@ -183739,7 +183739,7 @@
                   "origen": "CTI"
                 }
               ],
-              "horas_trabajadas": 5.6,
+              "horas_trabajadas": 5.88,
               "estado": "EN_CURSO",
               "turno_previsto": "07:30 - 14:00",
               "canal_preferente": "APP",
@@ -183778,7 +183778,7 @@
           },
           "resumen": {
             "dias_trabajados": 18,
-            "horas_totales": 126.17,
+            "horas_totales": 126.45,
             "incidencias": 0
           }
         },
@@ -313683,7 +313683,7 @@
                   "origen": "APP"
                 }
               ],
-              "horas_trabajadas": 4.84,
+              "horas_trabajadas": 5.12,
               "estado": "EN_CURSO",
               "turno_previsto": "15:00 - 19:00",
               "canal_preferente": "CTI",
@@ -313743,7 +313743,7 @@
           },
           "resumen": {
             "dias_trabajados": 25,
-            "horas_totales": 102.89,
+            "horas_totales": 103.17,
             "incidencias": 0
           }
         },
@@ -335136,10 +335136,10 @@
       "isBajaIT": false,
       "isVacaciones": false,
       "de_vacaciones": false,
-      "estado_hoy": "PLANIFICADO",
+      "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "ok",
       "diagnostico": "REGULAR",
-      "diagnostico_hoy": "⏳ Turno previsto (13:00 - 15:00)",
+      "diagnostico_hoy": "🚨 Sin llamada de presencia CTI (turno 13:00 - 15:00)",
       "ultimo_fichaje": {
         "fecha": "30/11/2026",
         "hora": "13:00:02",
@@ -335631,7 +335631,7 @@
             "07": {
               "marcajes": [],
               "horas_trabajadas": 0.0,
-              "estado": "PLANIFICADO",
+              "estado": "SIN_MARCAJE",
               "turno_previsto": "13:00 - 15:00",
               "canal_preferente": "CTI",
               "horas_calculadas": 0.0,
@@ -372070,8 +372070,8 @@
       "id": "00050788",
       "nombre": "JONATHAN ANTUNEZ MORALES",
       "dni": "38458058B",
-      "servicio": "Bolsa de Personal / Sin Imputación",
-      "cliente": "Bolsa de Personal / Sin Imputación",
+      "servicio": "DREAM BARNA FLAT S.L.",
+      "cliente": "DREAM BARNA FLAT S.L.",
       "sector": "LIMPIEZA",
       "division": "0801 - BARCELONA",
       "sociedad": "SIFU, S.L.",
@@ -372085,7 +372085,7 @@
       "inicio_contrato": "05/05/2023",
       "fin_contrato": "Indefinido",
       "tipo_contrato": "Fijo",
-      "horario_habitual": "Sin turno activo",
+      "horario_habitual": "14:00 - 22:00",
       "en_baja": false,
       "isBaja": false,
       "isBajaIT": false,
@@ -425297,7 +425297,7 @@
                   "origen": "APP"
                 }
               ],
-              "horas_trabajadas": 7.4,
+              "horas_trabajadas": 7.68,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -425383,7 +425383,7 @@
           },
           "resumen": {
             "dias_trabajados": 20,
-            "horas_totales": 85.6,
+            "horas_totales": 85.88,
             "incidencias": 0
           }
         },
@@ -723182,7 +723182,7 @@
                   "origen": "CTI"
                 }
               ],
-              "horas_trabajadas": 7.42,
+              "horas_trabajadas": 7.69,
               "estado": "EN_CURSO",
               "turno_previsto": "22:00 - 23:59",
               "canal_preferente": "CTI",
@@ -723233,7 +723233,7 @@
           },
           "resumen": {
             "dias_trabajados": 18,
-            "horas_totales": 21.67,
+            "horas_totales": 21.94,
             "incidencias": 0
           }
         },
@@ -727954,7 +727954,7 @@
             "07": {
               "marcajes": [],
               "horas_trabajadas": 0.0,
-              "estado": "PLANIFICADO",
+              "estado": "SIN_MARCAJE",
               "turno_previsto": "13:00 - 18:00",
               "canal_preferente": "BIOMETRICO",
               "horas_calculadas": 0.0,

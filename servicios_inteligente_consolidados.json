@@ -1253,9 +1253,13 @@
       "id_gestor": "00065945",
       "sociedad_activa": "SIFU (P1)",
       "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JOSE LIÑAN RUIZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
+      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JOSE PEREZ MARTIN, FRANCISCO JOSE MACARRO MURO, JONATHAN ANTUNEZ MORALES, JOSE LIÑAN RUIZ, ANTONIO BENZAL SARDA). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
       "empleados_cuadrante": [
-        "JOSE LIÑAN RUIZ"
+        "JOSE PEREZ MARTIN",
+        "FRANCISCO JOSE MACARRO MURO",
+        "JONATHAN ANTUNEZ MORALES",
+        "JOSE LIÑAN RUIZ",
+        "ANTONIO BENZAL SARDA"
       ],
       "empleados_bitacora": [
         "FRANCISCO JOSE AMARO RUEDA",

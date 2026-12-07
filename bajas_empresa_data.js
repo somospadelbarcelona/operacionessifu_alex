@@ -1,5 +1,5 @@
 // BAJAS DEFINITIVAS DE EMPRESA SIFU (SAP S/4HANA & HO · con Fecha de Fin)
-// Actualizado: 2026-12-07 13:07:15
+// Actualizado: 2026-12-07 13:27:28
 window.BAJAS_EMPRESA_PAYLOAD = {
   "40561222D": {
     "dni": "40561222D",
@@ -766,7 +766,7 @@ window.BAJAS_EMPRESA_PAYLOAD = {
     "fecha_fin": "2026-12-31",
     "id_status": "3",
     "nom_status": "Activo",
-    "fecha_registro": "2026-12-07 13:07:11"
+    "fecha_registro": "2026-12-07 13:27:24"
   },
   "24555705P": {
     "dni": "24555705P",
@@ -838,7 +838,7 @@ window.BAJAS_EMPRESA_PAYLOAD = {
     "fecha_fin": "2026-11-27",
     "id_status": "0",
     "nom_status": "Dado de baja",
-    "fecha_registro": "2026-12-07 13:07:14"
+    "fecha_registro": "2026-12-07 13:27:27"
   },
   "40463481H": {
     "dni": "40463481H",
@@ -862,7 +862,7 @@ window.BAJAS_EMPRESA_PAYLOAD = {
     "fecha_fin": "2026-12-16",
     "id_status": "3",
     "nom_status": "Activo",
-    "fecha_registro": "2026-12-07 13:07:15"
+    "fecha_registro": "2026-12-07 13:27:28"
   },
   "26315923J": {
     "dni": "26315923J",
@@ -874,7 +874,7 @@ window.BAJAS_EMPRESA_PAYLOAD = {
     "fecha_fin": "2026-12-09",
     "id_status": "3",
     "nom_status": "Activo",
-    "fecha_registro": "2026-12-07 13:07:12"
+    "fecha_registro": "2026-12-07 13:27:24"
   },
   "49735572G": {
     "dni": "49735572G",
@@ -958,7 +958,7 @@ window.BAJAS_EMPRESA_PAYLOAD = {
     "fecha_fin": "2027-01-02",
     "id_status": "3",
     "nom_status": "Activo",
-    "fecha_registro": "2026-12-07 13:07:13"
+    "fecha_registro": "2026-12-07 13:27:25"
   },
   "61419409W": {
     "dni": "61419409W",
@@ -970,7 +970,7 @@ window.BAJAS_EMPRESA_PAYLOAD = {
     "fecha_fin": "2026-12-08",
     "id_status": "3",
     "nom_status": "Activo",
-    "fecha_registro": "2026-12-07 13:07:12"
+    "fecha_registro": "2026-12-07 13:27:24"
   },
   "20906539E": {
     "dni": "20906539E",
@@ -982,7 +982,7 @@ window.BAJAS_EMPRESA_PAYLOAD = {
     "fecha_fin": "2026-12-08",
     "id_status": "3",
     "nom_status": "Activo",
-    "fecha_registro": "2026-12-07 13:07:13"
+    "fecha_registro": "2026-12-07 13:27:25"
   },
   "47278708T": {
     "dni": "47278708T",
@@ -994,6 +994,6 @@ window.BAJAS_EMPRESA_PAYLOAD = {
     "fecha_fin": "2026-12-07",
     "id_status": "3",
     "nom_status": "Activo",
-    "fecha_registro": "2026-12-07 13:07:13"
+    "fecha_registro": "2026-12-07 13:27:25"
   }
 };
