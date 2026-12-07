@@ -471,6 +471,16 @@
       _gestorSpecCacheKey = null;
       _metricsCacheKey = null;
     }
+    // Si el gestor vinculado (ej. Luis Ramos BCL) tiene 0 registros en 'trabajadores' pero sí tiene proyectos en 'servicios',
+    // activar automáticamente la vista 'Por Centros' para que vea toda su cartera al entrar.
+    if (!AppState._rbacAutoModeChecked && AppState.modoAgrupacion === 'trabajadores') {
+      AppState._rbacAutoModeChecked = true;
+      const wCount = getNormalizedData('trabajadores').filter(item => matchesGestorFilter(item, AppState.gestorFilter)).length;
+      if (wCount === 0) {
+        const sCount = getNormalizedData('servicios').filter(item => matchesGestorFilter(item, AppState.gestorFilter)).length;
+        if (sCount > 0) AppState.modoAgrupacion = 'servicios';
+      }
+    }
   }
 
   let _gestorSpecCacheKey = null;

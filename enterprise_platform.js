@@ -694,7 +694,12 @@
       const novPayload = window.HO_NOVIEMBRE_REAL || {};
       const unifCoscolin = window.CARTERA_COSCOLIN_UNIFICADA || {};
 
+      const rbac = window.SifuRBAC;
+      const rbacUser = (rbac && rbac.isAuthenticated && rbac.isAuthenticated() && rbac.getUser) ? rbac.getUser() : null;
+      const rbacUnrestricted = Boolean(!rbacUser || (rbac.isUnrestricted && rbac.isUnrestricted()));
+
       const cacheKey = [
+        rbacUser ? `${rbacUser.id}:${rbacUser.sap_gestor_id || ''}:${rbacUnrestricted ? 'ALL' : 'SCOPED'}` : 'ANON',
         cmhDataset.length,
         (fichajesPayload.trabajadores || []).length,
         fichajesPayload.fecha_sincronizacion || '',
@@ -1299,7 +1304,83 @@
         }
       });
 
-      return workers;
+      // Filtrado RBAC estricto para Control Horario y Centro de Control (cada gestor ve SOLO lo suyo)
+      let finalWorkers = workers;
+      if (rbacUser && !rbacUnrestricted) {
+        const normR = (v) => String(v || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/,/g, ' ').replace(/\s+/g, ' ').trim();
+        const sc = (rbac && typeof rbac.getScope === 'function') ? rbac.getScope() : null;
+        const allowedIds = new Set();
+        const allowedNames = new Set();
+        const allowedClients = new Set();
+
+        if (rbacUser.sap_gestor_id) allowedIds.add(String(rbacUser.sap_gestor_id).trim());
+        if (rbacUser.full_name) allowedNames.add(normR(rbacUser.full_name));
+        if (rbacUser.sap_match_name) allowedNames.add(normR(rbacUser.sap_match_name));
+        if (sc && Array.isArray(sc.allowed_gestor_ids)) sc.allowed_gestor_ids.forEach(x => { if (x) allowedIds.add(String(x).trim()); });
+        if (sc && Array.isArray(sc.allowed_gestor_names)) sc.allowed_gestor_names.forEach(x => { if (x) allowedNames.add(normR(x)); });
+        if (sc && Array.isArray(sc.allowed_clients)) sc.allowed_clients.forEach(x => { if (x) allowedClients.add(normR(x)); });
+
+        // Enriquecer con nombres de gestor y clientes/proyectos propios desde HO_CARTERAS_PAYLOAD
+        const hoProjs = Array.isArray(hoPayload.proyectos) ? hoPayload.proyectos : [];
+        const allowedProjIds = new Set();
+        hoProjs.forEach(p => {
+          if (!p) return;
+          const pgid = String(p.gestor_id || '').trim();
+          const prpid = String(p.id_responsable_proyecto || '').trim();
+          const pgn = normR(p.gestor_nombre || p.gestor_corto || '');
+          const matchById = (pgid && allowedIds.has(pgid)) || (prpid && allowedIds.has(prpid));
+          let matchByName = false;
+          if (!matchById && pgn) {
+            for (const an of allowedNames) {
+              const aw = an.split(' ').filter(x => x.length >= 4);
+              const pw = pgn.split(' ').filter(x => x.length >= 4);
+              if (pgn.includes(an) || an.includes(pgn) || (aw.length >= 2 && aw.filter(x => pw.includes(x)).length >= 2)) {
+                matchByName = true;
+                break;
+              }
+            }
+          }
+          if (matchById || matchByName) {
+            if (pgid) allowedIds.add(pgid);
+            if (prpid) allowedIds.add(prpid);
+            if (pgn) allowedNames.add(pgn);
+            if (p.id) allowedProjIds.add(String(p.id).trim().toUpperCase());
+            if (p.cliente) allowedClients.add(normR(p.cliente));
+            if (p.denominacion) allowedClients.add(normR(p.denominacion));
+          }
+        });
+
+        const nameList = Array.from(allowedNames).filter(Boolean).map(n => ({ n, w: n.split(' ').filter(x => x.length >= 4) }));
+        const matchesGestorStr = (gStr) => {
+          const gn = normR(gStr);
+          if (!gn) return false;
+          for (let i = 0; i < nameList.length; i++) {
+            const o = nameList[i];
+            if (gn === o.n || gn.includes(o.n) || o.n.includes(gn)) return true;
+            if (o.w.length >= 2) {
+              const gw = gn.split(' ').filter(x => x.length >= 4);
+              if (o.w.filter(x => gw.includes(x)).length >= 2) return true;
+            }
+          }
+          return false;
+        };
+
+        finalWorkers = workers.filter(w => {
+          const wGid = String(w.gestor_id || w.gestor_empleado_id || '').trim();
+          const wPgid = String(w.gestor_proyecto_id || '').trim();
+          if ((wGid && allowedIds.has(wGid)) || (wPgid && allowedIds.has(wPgid))) return true;
+          if (matchesGestorStr(w.gestor_nombre || w.gestor_corto || w.manager || w.responsable_rrhh || '')) return true;
+          const wProj = String(w.id_proyecto || w.proyecto || '').trim().toUpperCase();
+          if (wProj && allowedProjIds.has(wProj)) return true;
+          const wCli = normR(w.cliente || '');
+          const wSrv = normR(w.servicio || w.centroServicio || '');
+          if (wCli && allowedClients.has(wCli)) return true;
+          if (wSrv && allowedClients.has(wSrv)) return true;
+          return false;
+        });
+      }
+
+      return finalWorkers;
     },
 
     getGestoresList() {
