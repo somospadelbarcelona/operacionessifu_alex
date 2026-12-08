@@ -227,20 +227,32 @@
         audit_events: audit.length,
       };
     }
-    if (path === '/api/v2/admin/roles') return { roles };
+    if (path === '/api/v2/admin/roles') {
+      const roleUserCount = {};
+      users.forEach(u => (u.role_ids || []).forEach(rid => { roleUserCount[rid] = (roleUserCount[rid] || 0) + 1; }));
+      return {
+        items: roles.map(r => ({
+          ...r,
+          permission_ids: r.permission_ids || [],
+          permission_codes: r.permission_codes || [],
+          user_count: roleUserCount[r.id] || 0,
+        })),
+      };
+    }
     if (path === '/api/v2/admin/permissions') return { permissions: perms, modules };
     if (path === '/api/v2/admin/users') {
       const roleMap = new Map(roles.map(r => [r.id, r]));
       return {
-        users: users.map(u => ({
+        items: users.map(u => ({
           ...u,
+          scopes: u.scopes || [],
           roles: (u.role_ids || []).map(rid => roleMap.get(rid)).filter(Boolean),
         })),
       };
     }
     if (path === '/api/v2/admin/ho-catalog') return { gestores: [], clientes: [], proyectos: [] };
-    if (path === '/api/v2/admin/sessions') return { sessions: [] };
-    if (path.startsWith('/api/v2/admin/audit')) return { logs: audit, events: audit };
+    if (path === '/api/v2/admin/sessions') return { items: [] };
+    if (path.startsWith('/api/v2/admin/audit')) return { items: audit, total: audit.length };
     return {};
   }
 
