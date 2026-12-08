@@ -6662,3 +6662,65 @@
   border-radius: 50%;
   background: #ffffff;
 }
+
+
+/* ==========================================================================
+   MODO PANTALLA AMPLIA & TABLAS EXTENSIBLES SIN SCROLL ENANO (TODA LA APP)
+   ========================================================================== */
+#sifu-enterprise-root .ent-viewport {
+  padding: 12px 14px 36px !important;
+  max-width: 100% !important;
+}
+
+#sifu-enterprise-root .pro-main-content,
+.pro-main-content,
+.cmh-dashboard-wrap,
+.fich-dashboard-wrap,
+.ent-view-container {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+}
+
+/* Eliminar alturas enanas en contenedores de tablas: flujo largo natural */
+.pro-table-scroll,
+.ent-table-wrapper,
+.ent-sr-table-wrap,
+.cmh-table-scroll,
+.cmh-table-wrap,
+.fich-table-scroll,
+.fich-table-wrap,
+.bbcn-excel-wrap,
+.ho-vac-table-wrap {
+  max-height: none !important;
+  overflow-y: visible !important;
+}
+
+/* Mejor aprovechamiento horizontal para evitar scroll lateral innecesario */
+.pro-table th,
+.pro-table td {
+  padding: 8px 9px !important;
+}
+
+.pro-table .pro-table-col-filter {
+  min-width: 68px !important;
+  padding: 4px 6px !important;
+  font-size: 11px !important;
+}
+
+.ent-table th,
+.ent-table td {
+  padding: 8px 9px !important;
+}
+
+/* Modales también más amplios y cómodos */
+.ent-modal.ent-modal-lg {
+  width: 96vw !important;
+  max-width: 1520px !important;
+}
+.ent-modal-body {
+  max-height: 84vh !important;
+}
