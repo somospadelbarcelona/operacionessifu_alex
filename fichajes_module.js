@@ -574,15 +574,23 @@
     });
   }
 
+  let _fichSaveTimer = null;
   function saveToCache() {
-    try {
-      localStorage.setItem(STORAGE_KEY_FICHAJES, JSON.stringify({
-        lastSync: FichState.lastSync,
-        fichajes: FichState.items
-      }));
-    } catch (e) {
-      console.warn('No se pudo guardar caché:', e);
-    }
+    clearTimeout(_fichSaveTimer);
+    _fichSaveTimer = setTimeout(() => {
+      const payload = { lastSync: FichState.lastSync, fichajes: FichState.items };
+      if (window.SifuIDB && typeof window.SifuIDB.set === 'function') {
+        window.SifuIDB.set(STORAGE_KEY_FICHAJES, payload);
+        return;
+      }
+      // Evitar serialización síncrona > 2 MB en localStorage
+      if (Array.isArray(FichState.items) && FichState.items.length > 2500) return;
+      try {
+        localStorage.setItem(STORAGE_KEY_FICHAJES, JSON.stringify(payload));
+      } catch (e) {
+        console.warn('No se pudo guardar caché:', e);
+      }
+    }, 500);
   }
 
   // Obtener fechas únicas disponibles

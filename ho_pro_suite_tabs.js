@@ -11,7 +11,11 @@
 (function () {
   'use strict';
 
-  const API_BASE = 'http://127.0.0.1:5010';
+  const _loc = window.location;
+  const _isLocal = ['localhost', '127.0.0.1', ''].includes(_loc.hostname);
+  const API_BASE = /github\.io$/i.test(_loc.hostname)
+    ? ''
+    : (_isLocal ? (_loc.port === '5010' ? '' : 'http://127.0.0.1:5010') : _loc.origin);
   const HOProState = {
     gestor: 'todos',
     managers: [],

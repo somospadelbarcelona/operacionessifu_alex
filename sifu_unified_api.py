@@ -24,14 +24,15 @@ import re
 import json
 import time
 import math
-import queue
+import asyncio
+import threading
 import sqlite3
 import hashlib
 import unicodedata
 import urllib.parse
 import urllib.request
 from datetime import datetime
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, Tuple
 
 import numpy as np
 from fastapi import FastAPI, Query, HTTPException, Request, Depends
@@ -46,6 +47,7 @@ from rbac_core.scope_engine import (
     get_current_user,
     get_optional_user,
     require_permission,
+    invalidate_scope_cache,
     AuthContext,
 )
 from rbac_core.security import log_audit_forensic
@@ -69,10 +71,20 @@ FILE_VACACIONES_HO = os.path.join(BASE_DIR, "ho_vacaciones_cache.json")
 
 _WATCHED_FILES = [FILE_CMH, FILE_BAJAS, FILE_SERVICIOS, FILE_CARTERA, FILE_FICHAJES, FILE_VACACIONES_HO]
 _LAST_MTIMES: Dict[str, float] = {}
+_SYNC_LOCK = threading.Lock()
 _SYNC_LOCK_TS = 0.0
+_INITIAL_SYNC_DONE = False
+_SYNC_BG_STARTED = False
+_SYNC_BG_INTERVAL_SEC = 15.0
 
-# Estado SSE para empujar actualizaciones multi-usuario
-_SSE_SUBSCRIBERS: List[queue.Queue] = []
+# Caché TTL para sondas de servicios locales (:5005, :5006)
+_PROBE_CACHE: Dict[str, Tuple[float, bool]] = {}
+_PROBE_CACHE_TTL = 30.0
+_PROBE_CACHE_LOCK = threading.Lock()
+
+# Estado SSE asíncrono para empujar actualizaciones multi-usuario sin bloquear hilos
+_SSE_SUBSCRIBERS: List[Tuple[asyncio.AbstractEventLoop, asyncio.Queue]] = []
+_SSE_LOCK = threading.Lock()
 
 DEFAULT_PNL_CONFIG = {
     "tarifa_venta_hora": 18.50,
@@ -120,13 +132,16 @@ def get_db() -> sqlite3.Connection:
     conn = sqlite3.connect(DB_PATH, timeout=15.0, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.create_function("NORM", 1, _strip_accents)
-    conn.execute("PRAGMA journal_mode=WAL;")
+    conn.execute("PRAGMA busy_timeout=15000;")
     conn.execute("PRAGMA synchronous=NORMAL;")
+    conn.execute("PRAGMA temp_store=MEMORY;")
+    conn.execute("PRAGMA cache_size=-32000;")
     return conn
 
 
 def init_db():
     conn = get_db()
+    conn.execute("PRAGMA journal_mode=WAL;")
     cur = conn.cursor()
     cur.executescript(
         """
@@ -289,9 +304,37 @@ def init_db():
         cur.execute("INSERT OR IGNORE INTO pnl_config (key, value) VALUES (?, ?)", (k, float(v)))
     # Migración segura de columnas nuevas si la BD ya existía
     existing_cols = {r[1] for r in cur.execute("PRAGMA table_info(workers)").fetchall()}
-    for col_name in ("fin_contrato", "diagnostico_hoy"):
+    for col_name in ("fin_contrato", "diagnostico_hoy", "nombre_norm", "gestor_norm", "centro_norm"):
         if col_name not in existing_cols:
-            cur.execute(f"ALTER TABLE workers ADD COLUMN {col_name} TEXT DEFAULT ''")
+            try:
+                cur.execute(f"ALTER TABLE workers ADD COLUMN {col_name} TEXT DEFAULT ''")
+            except Exception:
+                pass
+    existing_svc_cols = {r[1] for r in cur.execute("PRAGMA table_info(services)").fetchall()}
+    for col_name in ("gestor_norm", "cliente_norm", "denominacion_norm"):
+        if col_name not in existing_svc_cols:
+            try:
+                cur.execute(f"ALTER TABLE services ADD COLUMN {col_name} TEXT DEFAULT ''")
+            except Exception:
+                pass
+    existing_vac_cols = {r[1] for r in cur.execute("PRAGMA table_info(vacaciones_ho)").fetchall()}
+    if "gestor_norm" not in existing_vac_cols:
+        try:
+            cur.execute("ALTER TABLE vacaciones_ho ADD COLUMN gestor_norm TEXT DEFAULT ''")
+        except Exception:
+            pass
+    # Índices optimizados para búsquedas y filtros frecuentes sin UDF NORM()
+    cur.executescript(
+        """
+        CREATE INDEX IF NOT EXISTS idx_workers_nombre_norm ON workers(nombre_norm);
+        CREATE INDEX IF NOT EXISTS idx_workers_gestor_norm ON workers(gestor_norm);
+        CREATE INDEX IF NOT EXISTS idx_workers_estado_hoy ON workers(estado_hoy);
+        CREATE INDEX IF NOT EXISTS idx_workers_baja_it ON workers(is_baja_it);
+        CREATE INDEX IF NOT EXISTS idx_services_gestor_norm ON services(gestor_norm);
+        CREATE INDEX IF NOT EXISTS idx_services_cliente_norm ON services(cliente_norm);
+        CREATE INDEX IF NOT EXISTS idx_vac_gestor_norm ON vacaciones_ho(gestor_norm);
+        """
+    )
     # Inicializar esquema RBAC multiusuario y seed idempotente
     configure_db_factory(get_db)
     init_rbac_db(conn)
@@ -307,17 +350,36 @@ app.include_router(data_router)
 app.include_router(brigadas_router)
 
 
-def broadcast_sse(event_type: str, payload: Dict[str, Any]):
-    msg = f"event: {event_type}\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
-    dead = []
-    for q in _SSE_SUBSCRIBERS:
+def _enqueue_sse_nowait(q: asyncio.Queue, msg: str) -> None:
+    try:
+        q.put_nowait(msg)
+    except asyncio.QueueFull:
         try:
+            q.get_nowait()
             q.put_nowait(msg)
         except Exception:
-            dead.append(q)
-    for q in dead:
-        if q in _SSE_SUBSCRIBERS:
-            _SSE_SUBSCRIBERS.remove(q)
+            pass
+
+
+def broadcast_sse(event_type: str, payload: Dict[str, Any]):
+    msg = f"event: {event_type}\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
+    with _SSE_LOCK:
+        subscribers = list(_SSE_SUBSCRIBERS)
+    dead = []
+    for sub in subscribers:
+        loop, q = sub
+        try:
+            if loop.is_closed():
+                dead.append(sub)
+            else:
+                loop.call_soon_threadsafe(_enqueue_sse_nowait, q, msg)
+        except Exception:
+            dead.append(sub)
+    if dead:
+        with _SSE_LOCK:
+            for sub in dead:
+                if sub in _SSE_SUBSCRIBERS:
+                    _SSE_SUBSCRIBERS.remove(sub)
 
 
 def log_audit_event(conn: sqlite3.Connection, actor: str, module: str, action: str, entity_id: str, details: str):
@@ -345,7 +407,14 @@ def _norm_territorio(div: str, pob: str = "") -> str:
 
 
 def sync_datasets_to_sqlite(force: bool = False) -> Dict[str, Any]:
-    """Ingesta los ficheros JSON reales del workspace en SQLite de forma atómica."""
+    """Ingesta los ficheros JSON reales del workspace en SQLite de forma atómica (thread-safe)."""
+    global _INITIAL_SYNC_DONE
+    with _SYNC_LOCK:
+        return _sync_datasets_to_sqlite_locked(force=force)
+
+
+def _sync_datasets_to_sqlite_locked(force: bool = False) -> Dict[str, Any]:
+    global _INITIAL_SYNC_DONE
     t0 = time.time()
     conn = get_db()
     cur = conn.cursor()
@@ -562,6 +631,10 @@ def sync_datasets_to_sqlite(force: bool = False) -> Dict[str, Any]:
             print(f"[SYNC] Error fichajes_contraste_bcn: {e}")
 
     if workers_by_id:
+        for w in workers_by_id.values():
+            w["nombre_norm"] = _strip_accents(w.get("nombre"))
+            w["gestor_norm"] = _strip_accents(w.get("gestor"))
+            w["centro_norm"] = _strip_accents(w.get("centro"))
         cur.execute("DELETE FROM workers")
         cols = list(next(iter(workers_by_id.values())).keys())
         placeholders = ",".join(["?"] * len(cols))
@@ -585,26 +658,33 @@ def sync_datasets_to_sqlite(force: bool = False) -> Dict[str, Any]:
                 pid = str(s.get("id_proyecto") or s.get("base") or "").strip()
                 if not pid:
                     continue
+                s_denom = str(s.get("denominacion") or "").strip()
+                s_cli = str(s.get("cliente") or "").strip()
+                s_ges = str(s.get("gestor") or "Sin Gestor").strip()
                 srows.append((
                     pid,
                     str(s.get("base") or "").strip(),
                     str(s.get("id_inactivo") or "").strip(),
-                    str(s.get("denominacion") or "").strip(),
-                    str(s.get("cliente") or "").strip(),
+                    s_denom,
+                    s_cli,
                     str(s.get("poblacion") or "BARCELONA").strip(),
-                    str(s.get("gestor") or "Sin Gestor").strip(),
+                    s_ges,
                     str(s.get("id_gestor") or "").strip(),
                     str(s.get("sociedad_activa") or "SIFU (P1)").strip(),
                     str(s.get("estado") or "OK").strip(),
                     str(s.get("motivo") or "").strip(),
                     json.dumps(s.get("empleados_cuadrante") or [], ensure_ascii=False),
                     json.dumps(s.get("empleados_bitacora") or [], ensure_ascii=False),
+                    _strip_accents(s_ges),
+                    _strip_accents(s_cli),
+                    _strip_accents(s_denom),
                 ))
             cur.executemany(
                 """INSERT OR REPLACE INTO services
                    (id_proyecto, base_code, id_inactivo, denominacion, cliente, poblacion,
-                    gestor, id_gestor, sociedad_activa, estado, motivo, empleados_cuadrante, empleados_bitacora)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    gestor, id_gestor, sociedad_activa, estado, motivo, empleados_cuadrante, empleados_bitacora,
+                    gestor_norm, cliente_norm, denominacion_norm)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 srows,
             )
             counts["services"] = len(srows)
@@ -633,13 +713,14 @@ def sync_datasets_to_sqlite(force: bool = False) -> Dict[str, Any]:
                 if proys and isinstance(proys[0], dict):
                     proy_label = str(proys[0].get("denominacion") or proys[0].get("id_proyecto") or "").strip()
                 soc_nom = str(v.get("nom_sociedad") or "SIFU, S.L.")
+                v_ges = str(v.get("gestor_corto") or v.get("nom_responsable") or "Sin Gestor").strip()
                 vrows.append((
                     vid,
                     str(v.get("nombre_completo") or "").strip(),
                     str(v.get("dni") or "").strip().upper(),
                     str(v.get("telefono") or "").strip(),
                     str(v.get("email") or "").strip(),
-                    str(v.get("gestor_corto") or v.get("nom_responsable") or "Sin Gestor").strip(),
+                    v_ges,
                     soc_nom,
                     _norm_sociedad_code(soc_nom),
                     proy_label,
@@ -651,13 +732,14 @@ def sync_datasets_to_sqlite(force: bool = False) -> Dict[str, Any]:
                     str(v.get("tipo_contrato") or "").strip(),
                     str(v.get("fin_contrato") or "").strip(),
                     ho_ts,
+                    _strip_accents(v_ges),
                 ))
             cur.executemany(
                 """INSERT OR REPLACE INTO vacaciones_ho
                    (id_empleado, nombre, dni, telefono, email, gestor, sociedad, sociedad_code,
                     proyecto, en_baja_it, vac_totales, vac_tomados, vac_restantes, pct_disfrutado,
-                    tipo_contrato, fin_contrato, ho_timestamp)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    tipo_contrato, fin_contrato, ho_timestamp, gestor_norm)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 vrows,
             )
             counts["vacaciones_ho"] = len(vrows)
@@ -681,6 +763,8 @@ def sync_datasets_to_sqlite(force: bool = False) -> Dict[str, Any]:
     )
     conn.commit()
     conn.close()
+    _INITIAL_SYNC_DONE = True
+    invalidate_scope_cache()
 
     elapsed = round(time.time() - t0, 3)
     res = {"ok": True, "counts": counts, "elapsed_sec": elapsed, "synced_at": now_iso}
@@ -688,12 +772,9 @@ def sync_datasets_to_sqlite(force: bool = False) -> Dict[str, Any]:
     return res
 
 
-def ensure_fresh_sync():
-    """Auto-sincronización instantánea con SAP HO: detecta si algún JSON cambió en disco."""
+def _check_and_sync_if_changed() -> None:
+    """Comprueba mtimes de los JSON y sincroniza en SQLite solo si hubo cambios."""
     global _SYNC_LOCK_TS
-    now = time.time()
-    if now - _SYNC_LOCK_TS < 3.0:
-        return
     changed = False
     for fp in _WATCHED_FILES:
         if os.path.exists(fp):
@@ -704,9 +785,36 @@ def ensure_fresh_sync():
                     break
             except Exception:
                 pass
+    _SYNC_LOCK_TS = time.time()
     if changed:
-        _SYNC_LOCK_TS = now
-        sync_datasets_to_sqlite()
+        try:
+            sync_datasets_to_sqlite()
+        except Exception as e:
+            print(f"[SYNC-BG] Error en sincronización periódica: {e}")
+
+
+def _background_sync_loop() -> None:
+    """Hilo daemon que mantiene SQLite sincronizado cada 15s sin bloquear peticiones HTTP."""
+    while True:
+        time.sleep(_SYNC_BG_INTERVAL_SEC)
+        try:
+            _check_and_sync_if_changed()
+        except Exception as e:
+            print(f"[SYNC-BG] Error inesperado: {e}")
+
+
+def ensure_fresh_sync():
+    """No bloquea las peticiones HTTP: delega la sincronización al hilo en segundo plano."""
+    global _SYNC_LOCK_TS
+    if not _INITIAL_SYNC_DONE:
+        _check_and_sync_if_changed()
+        return
+    now = time.time()
+    if now - _SYNC_LOCK_TS < _SYNC_BG_INTERVAL_SEC:
+        return
+    _SYNC_LOCK_TS = now
+    if not _SYNC_LOCK.locked():
+        threading.Thread(target=_check_and_sync_if_changed, daemon=True, name="sifu-sync-check").start()
 
 
 def _get_pnl_config(conn: sqlite3.Connection) -> Dict[str, float]:
@@ -718,12 +826,21 @@ def _get_pnl_config(conn: sqlite3.Connection) -> Dict[str, float]:
 
 
 def _probe_local_service(url: str, timeout: float = 0.7) -> bool:
+    now = time.monotonic()
+    with _PROBE_CACHE_LOCK:
+        cached = _PROBE_CACHE.get(url)
+        if cached and (now - cached[0]) < _PROBE_CACHE_TTL:
+            return cached[1]
+    ok = False
     try:
         req = urllib.request.Request(url, method="GET")
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return 200 <= resp.status < 500
+            ok = 200 <= resp.status < 500
     except Exception:
-        return False
+        ok = False
+    with _PROBE_CACHE_LOCK:
+        _PROBE_CACHE[url] = (time.monotonic(), ok)
+    return ok
 
 
 # ==============================================================================
@@ -789,6 +906,7 @@ class TeamsBriefingRequest(BaseModel):
 
 @app.on_event("startup")
 def on_startup():
+    global _SYNC_BG_STARTED
     init_db()
     _bconn = get_db()
     try:
@@ -796,6 +914,9 @@ def on_startup():
     finally:
         _bconn.close()
     sync_datasets_to_sqlite()
+    if not _SYNC_BG_STARTED:
+        _SYNC_BG_STARTED = True
+        threading.Thread(target=_background_sync_loop, daemon=True, name="sifu-bg-sync").start()
 
 
 # ==============================================================================
@@ -877,24 +998,36 @@ def list_managers(ctx: AuthContext = Depends(get_current_user)):
 
 
 @app.get("/api/v2/events")
-def sse_events(request: Request):
-    q: queue.Queue = queue.Queue(maxsize=50)
-    _SSE_SUBSCRIBERS.append(q)
+async def sse_events(request: Request):
+    loop = asyncio.get_running_loop()
+    q: asyncio.Queue = asyncio.Queue(maxsize=50)
+    sub = (loop, q)
+    with _SSE_LOCK:
+        _SSE_SUBSCRIBERS.append(sub)
 
-    def event_stream():
+    async def event_stream():
         yield f"event: connected\ndata: {json.dumps({'ts': datetime.now().isoformat()})}\n\n"
         try:
             while True:
+                if await request.is_disconnected():
+                    break
                 try:
-                    msg = q.get(timeout=20)
+                    msg = await asyncio.wait_for(q.get(), timeout=20.0)
                     yield msg
-                except queue.Empty:
+                except asyncio.TimeoutError:
                     yield ": keepalive\n\n"
+        except asyncio.CancelledError:
+            pass
         finally:
-            if q in _SSE_SUBSCRIBERS:
-                _SSE_SUBSCRIBERS.remove(q)
+            with _SSE_LOCK:
+                if sub in _SSE_SUBSCRIBERS:
+                    _SSE_SUBSCRIBERS.remove(sub)
 
-    return StreamingResponse(event_stream(), media_type="text/event-stream")
+    return StreamingResponse(
+        event_stream(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 
 # ==============================================================================
@@ -937,13 +1070,14 @@ def global_search(q: str = Query("", min_length=0), limit: int = 25):
         return {"query": term, "results": results}
 
     like = f"%{term}%"
+    like_norm = f"%{_strip_accents(term)}%"
     workers = conn.execute(
         """SELECT id, nombre, dni, centro, gestor, sociedad_code, contrato_horas, consumidas_horas,
                   is_baja_it, estado_hoy, telefono, horario
            FROM workers
-           WHERE nombre LIKE ? OR dni LIKE ? OR id LIKE ? OR centro LIKE ? OR gestor LIKE ?
+           WHERE nombre_norm LIKE ? OR dni LIKE ? OR id LIKE ? OR centro_norm LIKE ? OR gestor_norm LIKE ?
            LIMIT ?""",
-        (like, like, like, like, like, limit // 2 + 5),
+        (like_norm, like, like, like_norm, like_norm, limit // 2 + 5),
     ).fetchall()
     for w in workers:
         badge = "BAJA IT" if w["is_baja_it"] else (w["estado_hoy"] or "ACTIVO")
@@ -967,9 +1101,9 @@ def global_search(q: str = Query("", min_length=0), limit: int = 25):
     svcs = conn.execute(
         """SELECT id_proyecto, denominacion, cliente, poblacion, gestor, sociedad_activa, estado, motivo
            FROM services
-           WHERE id_proyecto LIKE ? OR denominacion LIKE ? OR cliente LIKE ? OR gestor LIKE ? OR poblacion LIKE ?
+           WHERE id_proyecto LIKE ? OR denominacion_norm LIKE ? OR cliente_norm LIKE ? OR gestor_norm LIKE ? OR poblacion LIKE ?
            LIMIT ?""",
-        (like, like, like, like, like, limit // 2 + 5),
+        (like, like_norm, like_norm, like_norm, like, limit // 2 + 5),
     ).fetchall()
     for s in svcs:
         results.append({
@@ -1006,7 +1140,7 @@ def get_uncovered_targets(gestor: str = "todos", territorio: str = "todos", incl
     nf_query = "SELECT * FROM workers WHERE estado_hoy = 'NO_FICHADO' AND is_baja_it = 0 AND is_vacaciones = 0"
     nf_params: List[Any] = []
     if gestor and gestor.lower() != "todos":
-        nf_query += " AND NORM(gestor) LIKE ?"
+        nf_query += " AND gestor_norm LIKE ?"
         nf_params.append(f"%{_strip_accents(gestor)}%")
     if territorio.lower() != "todos":
         nf_query += " AND LOWER(territorio) = ?"
@@ -1036,7 +1170,7 @@ def get_uncovered_targets(gestor: str = "todos", territorio: str = "todos", incl
     w_query = "SELECT * FROM workers WHERE is_baja_it = 1 AND (suplente IS NULL OR TRIM(suplente) = '')"
     w_params: List[Any] = []
     if gestor and gestor.lower() != "todos":
-        w_query += " AND NORM(gestor) LIKE ?"
+        w_query += " AND gestor_norm LIKE ?"
         w_params.append(f"%{_strip_accents(gestor)}%")
     if territorio.lower() != "todos":
         w_query += " AND LOWER(territorio) = ?"
@@ -1067,7 +1201,7 @@ def get_uncovered_targets(gestor: str = "todos", territorio: str = "todos", incl
         s_query = "SELECT * FROM services WHERE estado != 'OK'"
         s_params: List[Any] = []
         if gestor and gestor.lower() != "todos":
-            s_query += " AND NORM(gestor) LIKE ?"
+            s_query += " AND gestor_norm LIKE ?"
             s_params.append(f"%{_strip_accents(gestor)}%")
         for s in conn.execute(s_query, s_params).fetchall():
             terr = _norm_territorio(s["poblacion"])
@@ -1345,7 +1479,7 @@ def get_pnl_live(gestor: str = "todos", territorio: str = "todos"):
     w_query = "SELECT * FROM workers WHERE 1=1"
     params: List[Any] = []
     if gestor and gestor.lower() != "todos":
-        w_query += " AND NORM(gestor) LIKE ?"
+        w_query += " AND gestor_norm LIKE ?"
         params.append(f"%{_strip_accents(gestor)}%")
     if territorio and territorio.lower() != "todos":
         w_query += " AND LOWER(territorio) = ?"
@@ -1355,7 +1489,7 @@ def get_pnl_live(gestor: str = "todos", territorio: str = "todos"):
     s_query = "SELECT * FROM services WHERE estado != 'OK'"
     s_params: List[Any] = []
     if gestor and gestor.lower() != "todos":
-        s_query += " AND NORM(gestor) LIKE ?"
+        s_query += " AND gestor_norm LIKE ?"
         s_params.append(f"%{_strip_accents(gestor)}%")
     uncovered_services = conn.execute(s_query, s_params).fetchall()
     conn.close()
@@ -1522,8 +1656,8 @@ def predictive_radar(gestor: str = "todos"):
     s_query = "SELECT * FROM services"
     params: List[Any] = []
     if gestor and gestor.lower() != "todos":
-        w_query += " WHERE NORM(gestor) LIKE ?"
-        s_query += " WHERE NORM(gestor) LIKE ?"
+        w_query += " WHERE gestor_norm LIKE ?"
+        s_query += " WHERE gestor_norm LIKE ?"
         params.append(f"%{_strip_accents(gestor)}%")
 
     workers = conn.execute(w_query, params).fetchall()
@@ -1659,7 +1793,7 @@ def get_vacaciones_pendientes(
     q = "SELECT * FROM vacaciones_ho WHERE 1=1"
     params: List[Any] = []
     if gestor and gestor.lower() != "todos":
-        q += " AND NORM(gestor) LIKE ?"
+        q += " AND gestor_norm LIKE ?"
         params.append(f"%{_strip_accents(gestor)}%")
     rows = conn.execute(q, params).fetchall()
     ts_row = conn.execute("SELECT value FROM meta_sync WHERE key='ho_vacaciones_timestamp'").fetchone()
@@ -1994,7 +2128,7 @@ def _local_sql_copilot_answer(
     g_clause = ""
     g_params: List[Any] = []
     if effective_gestor and effective_gestor.lower() != "todos":
-        g_clause = " AND NORM(gestor) LIKE ?"
+        g_clause = " AND gestor_norm LIKE ?"
         g_params = [f"%{_strip_accents(effective_gestor)}%"]
 
     # -------------------------------------------------------------------------
@@ -2466,8 +2600,8 @@ def ho_precierre_nomina(gestor: str = "todos"):
     s_sql = "SELECT * FROM services WHERE 1=1"
     params: List[Any] = []
     if gestor and gestor.lower() != "todos":
-        w_sql += " AND NORM(gestor) LIKE ?"
-        s_sql += " AND NORM(gestor) LIKE ?"
+        w_sql += " AND gestor_norm LIKE ?"
+        s_sql += " AND gestor_norm LIKE ?"
         params.append(f"%{_strip_accents(gestor)}%")
     workers = conn.execute(w_sql, params).fetchall()
     services = conn.execute(s_sql, params).fetchall()
@@ -2577,8 +2711,8 @@ def ho_solapes_dual(gestor: str = "todos"):
     s_sql = "SELECT * FROM services WHERE 1=1"
     params: List[Any] = []
     if gestor and gestor.lower() != "todos":
-        w_sql += " AND NORM(gestor) LIKE ?"
-        s_sql += " AND NORM(gestor) LIKE ?"
+        w_sql += " AND gestor_norm LIKE ?"
+        s_sql += " AND gestor_norm LIKE ?"
         params.append(f"%{_strip_accents(gestor)}%")
     workers = conn.execute(w_sql, params).fetchall()
     services = conn.execute(s_sql, params).fetchall()
@@ -2763,7 +2897,7 @@ def ho_cruce_cti_real(gestor: str = "todos"):
     w_sql = "SELECT * FROM workers WHERE 1=1"
     params: List[Any] = []
     if gestor and gestor.lower() != "todos":
-        w_sql += " AND NORM(gestor) LIKE ?"
+        w_sql += " AND gestor_norm LIKE ?"
         params.append(f"%{_strip_accents(gestor)}%")
     workers = conn.execute(w_sql, params).fetchall()
     conn.close()
@@ -3064,10 +3198,15 @@ def serve_safe_asset(asset_path: str, request: Request):
             )
     has_version = "v" in request.query_params
     if has_version:
-        cache_hdr = "private, max-age=3600" if is_restricted else "public, max-age=86400"
+        cache_hdr = "private, max-age=86400" if is_restricted else "public, max-age=86400"
     else:
         cache_hdr = "private, max-age=300" if is_restricted else "no-cache"
-    return FileResponse(full_path, headers={"Cache-Control": cache_hdr})
+    st = os.stat(full_path)
+    etag = f'"{st.st_mtime_ns:x}-{st.st_size:x}"'
+    inm = (request.headers.get("if-none-match") or "").strip()
+    if inm == etag or inm == f"W/{etag}":
+        return Response(status_code=304, headers={"ETag": etag, "Cache-Control": cache_hdr})
+    return FileResponse(full_path, headers={"Cache-Control": cache_hdr, "ETag": etag})
 
 
 if __name__ == "__main__":

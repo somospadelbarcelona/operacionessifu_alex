@@ -159,8 +159,9 @@
       "id_gestor": "00063967",
       "sociedad_activa": "SIFU (P1)",
       "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JOSE LUIS LAFALLA ORGAMBIDEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
+      "motivo": "Cuadrante cubierto en SAP HO vía SIFU (P1) (JAVIER LAGARES LOPEZ, JOSE LUIS LAFALLA ORGAMBIDEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
       "empleados_cuadrante": [
+        "JAVIER LAGARES LOPEZ",
         "JOSE LUIS LAFALLA ORGAMBIDEZ"
       ],
       "empleados_bitacora": [
@@ -1189,8 +1190,9 @@
       "id_gestor": "00063967",
       "sociedad_activa": "EPID (P2)",
       "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JOSE LUIS LAFALLA ORGAMBIDEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
+      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JAVIER LAGARES LOPEZ, JOSE LUIS LAFALLA ORGAMBIDEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
       "empleados_cuadrante": [
+        "JAVIER LAGARES LOPEZ",
         "JOSE LUIS LAFALLA ORGAMBIDEZ"
       ],
       "empleados_bitacora": [
@@ -3159,8 +3161,9 @@
       "id_gestor": "00063967",
       "sociedad_activa": "EPID (P2)",
       "estado": "OK",
-      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JOSE LUIS LAFALLA ORGAMBIDEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
+      "motivo": "Cuadrante cubierto en SAP HO vía EPID (P2) (JAVIER LAGARES LOPEZ, JOSE LUIS LAFALLA ORGAMBIDEZ). La sociedad complementaria está a 0h (CORRECTO según Regla Dual SIFU/EPID).",
       "empleados_cuadrante": [
+        "JAVIER LAGARES LOPEZ",
         "JOSE LUIS LAFALLA ORGAMBIDEZ"
       ],
       "empleados_bitacora": [

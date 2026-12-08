@@ -5774,33 +5774,38 @@
     };
 
     window.filtrarCentrosDirecto = function (term) {
-        const list = document.getElementById('contenedor-centros-lista');
-        if (!list) return;
-        const q = (term || '').trim().toLowerCase();
-        const ctx = getContextoBarcelonaLocal();
-        const activeGid = getActiveSupervisorGestorId();
-        const base = (activeGid && activeGid !== 'ALL')
-            ? (ctx.todosProyectos || []).filter(p => p.gestor_id === activeGid)
-            : (ctx.todosProyectos || []);
-        const filtrados = base.filter(p => p.id.toLowerCase().includes(q) || p.nombre.toLowerCase().includes(q) || (p.gestor_nombre || '').toLowerCase().includes(q));
+        clearTimeout(window.__supCentrosFilterTimer);
+        window.__supCentrosFilterTimer = setTimeout(() => {
+            const list = document.getElementById('contenedor-centros-lista');
+            if (!list) return;
+            const q = (term || '').trim().toLowerCase();
+            const ctx = getContextoBarcelonaLocal();
+            const activeGid = getActiveSupervisorGestorId();
+            const base = (activeGid && activeGid !== 'ALL')
+                ? (ctx.todosProyectos || []).filter(p => p.gestor_id === activeGid)
+                : (ctx.todosProyectos || []);
+            const filtrados = base.filter(p => p.id.toLowerCase().includes(q) || p.nombre.toLowerCase().includes(q) || (p.gestor_nombre || '').toLowerCase().includes(q));
+            const maxVisible = 150;
+            const slice = filtrados.slice(0, maxVisible);
 
-        list.innerHTML = filtrados.map(p => `
-            <div class="kpi-item-card" style="padding:10px 14px; display:flex; justify-content:space-between; align-items:center; flex-direction:row; flex-wrap:wrap; gap:8px;">
-                <div>
-                    <span class="kpi-proy-code" onclick="window.abrirProyectoEnHO('${p.id}')">${p.id}</span>
-                    <strong style="margin-left:8px; color:#0f172a; font-size:12.5px;">${escapeHtml(p.nombre)}</strong>
-                    <span style="margin-left:8px; font-size:11px; color:#64748b;">(${escapeHtml(p.gestor_nombre || 'Barcelona')})</span>
+            list.innerHTML = slice.map(p => `
+                <div class="kpi-item-card" style="padding:10px 14px; display:flex; justify-content:space-between; align-items:center; flex-direction:row; flex-wrap:wrap; gap:8px;">
+                    <div>
+                        <span class="kpi-proy-code" onclick="window.abrirProyectoEnHO('${p.id}')">${p.id}</span>
+                        <strong style="margin-left:8px; color:#0f172a; font-size:12.5px;">${escapeHtml(p.nombre)}</strong>
+                        <span style="margin-left:8px; font-size:11px; color:#64748b;">(${escapeHtml(p.gestor_nombre || 'Barcelona')})</span>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button class="btn-accion-ho" style="background:#0284c7; padding:4px 10px;" onclick="window.toggleEmpleadosProyecto('${p.id}', this)">
+                            👥 Cuadrante
+                        </button>
+                        <button class="btn-accion-ho" style="background:#16a34a; padding:4px 10px;" onclick="window.abrirProyectoEnHO('${p.id}')">
+                            🌐 SAP HO
+                        </button>
+                    </div>
                 </div>
-                <div style="display:flex; gap:6px;">
-                    <button class="btn-accion-ho" style="background:#0284c7; padding:4px 10px;" onclick="window.toggleEmpleadosProyecto('${p.id}', this)">
-                        👥 Cuadrante
-                    </button>
-                    <button class="btn-accion-ho" style="background:#16a34a; padding:4px 10px;" onclick="window.abrirProyectoEnHO('${p.id}')">
-                        🌐 SAP HO
-                    </button>
-                </div>
-            </div>
-        `).join('');
+            `).join('') + (filtrados.length > maxVisible ? `<div style="padding:10px; text-align:center; font-size:12px; color:#64748b;">Mostrando los primeros ${maxVisible} de ${filtrados.length} centros. Afina la búsqueda para ver más.</div>` : '');
+        }, 160);
     };
 
     // 4. Escaneo Autónomo 360°

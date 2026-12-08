@@ -16,15 +16,23 @@
     syncElapsedTimer: null,
     syncWatcherTimer: null,
     isSyncing: false,
-    serverUrl: (location.port === '5006') ? '' : 'http://localhost:5006',
+    isLocal: ['localhost', '127.0.0.1', ''].includes(location.hostname),
+    serverUrl: (location.port === '5006') ? '' : (['localhost', '127.0.0.1', ''].includes(location.hostname) ? 'http://localhost:5006' : ''),
 
     init() {
-      console.log('⚡ Iniciando FichajesLiveEngine v2.1...');
+      if (!this.isLocal) {
+        this.mode = 'cloud';
+        this.connected = false;
+        this.updateBadgeStatus('local', '☁️ MODO WEB');
+        return;
+      }
+      console.log('⚡ Iniciando FichajesLiveEngine v2.2 (local)...');
       this.startConnection();
       this.startCountdown();
     },
 
     startConnection() {
+      if (!this.isLocal) return;
       const sseEndpoint = `${this.serverUrl}/api/fichajes/stream`;
 
       try {
@@ -72,7 +80,11 @@
           });
 
           this.eventSource.onerror = (err) => {
-            // Si falla el servidor SSE local, cambiamos a modo HTTP polling sin bloquear
+            // Cerrar SSE explícitamente para evitar bucles de reconexión
+            if (this.eventSource) {
+              try { this.eventSource.close(); } catch (_) {}
+              this.eventSource = null;
+            }
             this.connected = false;
             this.mode = 'polling';
             this.updateBadgeStatus('polling', '🔵 MODO LOCAL / POLLING');
@@ -87,15 +99,17 @@
     },
 
     setupPollingFallback() {
-      if (this.pollTimer) return;
+      if (!this.isLocal || this.pollTimer) return;
       this.pollTimer = setInterval(() => {
-        this.fetchLatestPayload();
-      }, 45000); // Polling cada 45 segundos
+        if (document.hidden) return;
+        this.fetchLatestPayload(false);
+      }, 60000); // Polling cada 60s solo en local y pestaña visible
     },
 
-    async fetchLatestPayload() {
+    async fetchLatestPayload(forceScriptFallback = false) {
+      if (!this.isLocal) return;
       try {
-        const res = await fetch(`${this.serverUrl}/api/fichajes`, { cache: 'no-cache' }) // ETag → 304 si no hay cambios;
+        const res = await fetch(`${this.serverUrl}/api/fichajes`, { cache: 'no-cache' });
         if (res.ok) {
           const data = await res.json();
           this.onDataReceived(data);
@@ -103,9 +117,11 @@
           return;
         }
       } catch (err) {
-        // Fallback a script tag dinámico
+        // Servidor local 5006 no disponible
       }
-      this.reloadScriptTag();
+      if (forceScriptFallback) {
+        this.reloadScriptTag();
+      }
     },
 
     reloadScriptTag() {
@@ -159,13 +175,15 @@
     },
 
     startCountdown() {
+      if (!this.isLocal) return;
       if (this.countdownTimer) clearInterval(this.countdownTimer);
       this.countdownTimer = setInterval(() => {
+        if (document.hidden) return;
         if (this.nextSyncCountdown > 0) {
           this.nextSyncCountdown--;
         } else {
           this.nextSyncCountdown = 900;
-          this.fetchLatestPayload();
+          this.fetchLatestPayload(false);
         }
         this.renderCountdownText();
       }, 1000);

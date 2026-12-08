@@ -1205,7 +1205,7 @@
     }
 
     _centinelaTimer = setInterval(async function () {
-      if (!_memoria.centinela_activo) return;
+      if (!_memoria.centinela_activo || document.hidden || _tickListeners.length === 0) return;
       _memoria.ciclos_escaneo += 1;
       _memoria.ultimo_escaneo = new Date().toLocaleTimeString('es-ES', { hour12: false });
 
@@ -1234,19 +1234,29 @@
         addLog('OK', '✅ Todos los cuadrantes y bajas de la cartera auditados sin incidencias pendientes.', 'OK');
       }
 
-      notificarTick();
-    }, 6500);
+      notificarTick(cola);
+    }, 10000);
   }
 
-  function notificarTick() {
-    const st = getResumenOperativo('todos');
+  function detenerCentinela24x7() {
+    if (_centinelaTimer) {
+      clearInterval(_centinelaTimer);
+      _centinelaTimer = null;
+    }
+  }
+
+  function notificarTick(precomputedCola) {
+    if (_tickListeners.length === 0) return;
+    const st = getResumenOperativo('todos', precomputedCola);
     _tickListeners.forEach(fn => {
       try { fn(st); } catch (e) {}
     });
   }
 
-  function getResumenOperativo(gestorFilter) {
-    const cola = construirColaTrabajoCompleta(gestorFilter);
+  function getResumenOperativo(gestorFilter, precomputedCola) {
+    const cola = (precomputedCola && (!gestorFilter || gestorFilter === 'todos'))
+      ? precomputedCola
+      : construirColaTrabajoCompleta(gestorFilter);
     const pendientes = cola.filter(c => !c.resuelto);
     const resueltos = cola.filter(c => c.resuelto);
 
@@ -1416,14 +1426,23 @@
     },
 
     iniciarCentinela24x7: iniciarCentinela24x7,
+    detenerCentinela24x7: detenerCentinela24x7,
 
     onCentinelaTick: function (cb) {
-      if (typeof cb === 'function') _tickListeners.push(cb);
+      if (typeof cb === 'function' && !_tickListeners.includes(cb)) {
+        _tickListeners.push(cb);
+        iniciarCentinela24x7();
+      }
+    },
+
+    offCentinelaTick: function (cb) {
+      const idx = _tickListeners.indexOf(cb);
+      if (idx !== -1) _tickListeners.splice(idx, 1);
+      if (_tickListeners.length === 0) detenerCentinela24x7();
     }
   };
 
   cargarMemoria();
-  HOAutoEngine.iniciarCentinela24x7();
 
   return HOAutoEngine;
 });

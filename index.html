@@ -9,15 +9,10 @@
          (bucle con el SW que registraba dist/main.js). Ahora la frescura la garantiza
          el servidor con ETag/304. -->
     <script>
-        // PURGA TOTAL DE SERVICE WORKERS Y CACHE STORAGE
+        // Desactivar Service Workers legados obsoletos sin purgar la caché HTTP del navegador
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.getRegistrations().then(function (regs) {
                 regs.forEach(function (r) { r.unregister(); });
-            }).catch(function () {});
-        }
-        if ('caches' in window) {
-            caches.keys().then(function (names) {
-                names.forEach(function (name) { caches.delete(name); });
             }).catch(function () {});
         }
     </script>
@@ -37,7 +32,7 @@
     <link rel="stylesheet" href="ho_vacaciones_module.css?v=20261028_2305">
     <link rel="stylesheet" href="ho_auto_supervisor.css?v=2.5">
     <link rel="stylesheet" href="clientes_styles.css?v=7.0">
-    <link rel="stylesheet" href="enterprise_platform.css?v=20261123_v25_cartera_top_pro">
+    <link rel="stylesheet" href="enterprise_platform.css?v=20261208_perf_v3">
     <link rel="stylesheet" href="ho_god_sync.css?v=3.0">
     <link rel="stylesheet" href="sifu_revolution_suite.css?v=5.3">
     <link rel="stylesheet" href="brigadas_styles.css?v=20261207_brigadas_all">
@@ -241,16 +236,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="dist/main.css?v=sifu-sync-force-11">
     <link rel="stylesheet" href="supervisor_styles.css?v=31">
-    <link rel="stylesheet" href="girona_pro_app.css?v=13.1">
     <link rel="stylesheet" href="ho_intelligent_review.css?v=2.3">
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 
     <!-- GLOBAL ERROR HANDLER (AUDITORIA FASE) -->
     <script>
@@ -1656,58 +1647,51 @@
     <!-- REGLA MAESTRA UNIVERSAL SOCIEDADES P1 (SIFU) vs P2 (EPID) -->
     <script src="sifu_sociedades_rules.js?v=2.0-dual" defer></script>
 
-    <!-- Local Data Files (defer en orden estricto para evitar bloqueo de render inicial) -->
-    <script src="master_data.js" defer></script>
-    <script src="special_covering_data.js" defer></script>
-    <script src="orders_data.js" defer></script>
+    <!-- PERSISTENCIA ASÍNCRONA INDEXEDDB & CARGADOR LAZY DE DATASETS (FASE 2-3) -->
+    <script src="indexeddb-persist.js?v=2.0" defer></script>
+    <script src="sifu_lazy_loader.js?v=1.0" defer></script>
+
+    <!-- Local Data Files ligeros (los datasets de >500 KB cargan bajo demanda vía SifuLazyLoader) -->
+    <script src="master_data.js?v=20261208_perf" defer></script>
+    <script src="special_covering_data.js?v=20261208_perf" defer></script>
+    <script src="orders_data.js?v=20261208_perf" defer></script>
     <script src="supervisor_data.js?v=24" defer></script>
     <script src="supervisor_log_live.js?v=24" defer></script>
-    <script src="supervisor_panel.js?v=33" defer></script>
+    <script src="supervisor_panel.js?v=34_perf" defer></script>
 
-    <!-- Main Entry Point Module -->
-    <script src="dist/main.js?v=sifu-sync-force-11" defer></script>
-    <!-- SIFU BARCELONA CMH & AUDITORÍA SAP S/4HANA -->
-    <script src="cmh_bcn_data.js?v=20261123_v21_bajas_sap_fecha_fin" defer></script>
+    <!-- SIFU BARCELONA CMH & AUDITORÍA SAP S/4HANA (cmh_bcn_data.js carga bajo demanda) -->
     <script src="cmh_module.js?v=5.1" defer></script>
     <!-- BAJAS DEFINITIVAS DE EMPRESA (FUERA DE EMPRESA) -->
     <script src="bajas_empresa_data.js?v=20261123_v21_bajas_sap_fecha_fin" defer></script>
-    <!-- CARTERAS Y PLANTILLA SAP S/4HANA HO BARCELONA 0801 (TIEMPO REAL MULTI-GESTOR 9 GESTORES) -->
-    <script src="ho_carteras_data.js?v=20261207_10gestores_live" defer></script>
     <!-- CARTERA UNIFICADA ALEJANDRO COSCOLIN (BARCELONA 0801 + GIRONA 1701) -->
     <script src="cartera_alejandro_coscolin_data.js?v=20261123_v26_sap_ho_live_bajas_it" defer></script>
-    <!-- SIFU BARCELONA FICHAJES & CONTROL DE PRESENCIA EN TIEMPO REAL -->
-    <script src="fichajes_contraste_data.js?v=20261123_v21_bajas_sap_fecha_fin" defer></script>
-    <!-- FICHAJES Y CUADRANTES REALES NOVIEMBRE 2026 EN VIVO -->
-    <script src="ho_noviembre_real.js?v=20261123_v21_bajas_sap_fecha_fin" defer></script>
-    <script src="fichajes_data.js?v=20261123_v18_clean_real_punches" defer></script>
+    <!-- SIFU BARCELONA FICHAJES (datasets gigantes cargan bajo demanda vía SifuLazyLoader) -->
     <script src="fichajes_carteras_unifier.js?v=2.0" defer></script>
-    <script src="fichajes_module.js?v=3.2" defer></script>
-    <script src="fichajes_live.js?v=2.2" defer></script>
+    <script src="fichajes_module.js?v=3.3_perf" defer></script>
+    <script src="fichajes_live.js?v=2.3_perf" defer></script>
     <!-- 2.3 REVISIÓN HO INTELIGENTE · DIRECTOR DE OPERACIONES VIRTUAL -->
     <script src="ho_intelligent_review.js?v=4.0" defer></script>
-    <!-- 2.4 VACACIONES TRABAJADORES · EXPLORADOR WINDOWS SAP S/4HANA HO 100% EN VIVO -->
-    <script src="ho_vacaciones_data.js?v=20261028_2245" defer></script>
+    <!-- 2.4 VACACIONES TRABAJADORES (ho_vacaciones_data.js carga bajo demanda) -->
     <script src="ho_vacaciones_module.js?v=20261028_2305" defer></script>
     <!-- 2.5 HO 2.0 AUTO · SUPERVISOR OPERATIVO IA 24x7 (BARCELONA) -->
-    <script src="ho_auto_engine.js?v=3.2-dual" defer></script>
+    <script src="ho_auto_engine.js?v=3.3_perf" defer></script>
     <script src="ho_auto_supervisor.js?v=3.0-oficio" defer></script>
     <!-- 5. ESTUDIO ECONÓMICO & ESCANDALLO OFICIAL PRO SIFU -->
     <script src="estudio_economico_module.js?v=3.0" defer></script>
     <!-- 6. CLIENTES & PLIEGOS TÉCNICOS (6.1 INDRA ROC BORONAT) -->
     <script src="clientes_module.js?v=5.0" defer></script>
-    <!-- BCN SIFU OPERACIONES PRO SUITE (BARCELONA 0801 + GIRONA 1701 · PC & MOBILE) -->
-    <script src="girona_pro_app.js?v=20261207_fix_rbac_v3" defer></script>
+    <!-- UTILIDADES PRO SUITE (shell legacy desactivado automáticamente en Enterprise) -->
+    <script src="girona_pro_app.js?v=20261208_perf" defer></script>
     <!-- SIFU ENTERPRISE OPERATIONS PLATFORM (PLATAFORMA EMPRESARIAL INTEGRAL) -->
-    <script src="ho_pro_suite_tabs.js?v=1.0" defer></script>
-    <script src="warroom_visual_cockpit.js?v=1.1" defer></script>
-    <script src="brigadas_cloud_config.js?v=20261207_brigadas_all" defer></script>
-    <script src="brigadas_bcn_data.js?v=20261207_brigadas_all" defer></script>
-    <script src="brigadas_module.js?v=20261207_brigadas_all" defer></script>
-    <script src="enterprise_platform.js?v=20261207_fix_rbac_v3" defer></script>
+    <script src="ho_pro_suite_tabs.js?v=1.1_perf" defer></script>
+    <script src="warroom_visual_cockpit.js?v=1.2_perf" defer></script>
+    <script src="brigadas_cloud_config.js?v=20261208_perf" defer></script>
+    <script src="brigadas_module.js?v=20261208_perf" defer></script>
+    <script src="enterprise_platform.js?v=20261208_perf_v3" defer></script>
     <!-- ORQUESTADOR MAESTRO DE SINCRONIZACIÓN SAP HO (NIVEL DIOS) -->
-    <script src="ho_god_sync.js?v=3.0" defer></script>
+    <script src="ho_god_sync.js?v=3.1_perf" defer></script>
     <!-- SIFU REVOLUTION SUITE PRO v2.0 (CTRL+K · 1-CLIC · P&L VIVO · RADAR · IA · BRIEFING · MÓVIL) -->
-    <script src="sifu_revolution_suite.js?v=5.4" defer></script>
+    <script src="sifu_revolution_suite.js?v=5.5_perf" defer></script>
 
     <!-- UI Interactions Inline Script -->
     <script>
@@ -1732,138 +1716,7 @@
         };
     </script>
 
-    <!-- ====================================================
-         STICKY DUAL MENU ENGINE
-         Hace sticky ambas barras (header + tabs-nav) de forma
-         robusta, sin depender de overflow de los padres.
-         ==================================================== -->
-    <script>
-        (function() {
-            'use strict';
-
-            function initStickyNavs() {
-                // Desactivar en móvil para evitar conflictos con CSS responsive
-                if (window.innerWidth <= 768) return;
-
-                const globalHeader  = document.querySelector('.global-header');
-                const tabsContainer = document.querySelector('.tabs-nav-container');
-
-                if (!globalHeader || !tabsContainer) return;
-
-                // --------------------------------------------------
-                // 1. HEADER: ya es sticky por CSS (top:0, z-index:1000)
-                //    Solo nos aseguramos de que tenga las propiedades
-                // --------------------------------------------------
-                globalHeader.style.position = 'sticky';
-                globalHeader.style.top      = '0';
-                globalHeader.style.zIndex   = '1000';
-
-                // --------------------------------------------------
-                // 2. TABS NAV: sticky con JS como respaldo fiable
-                // --------------------------------------------------
-                const HEADER_H = globalHeader.offsetHeight || 70;
-
-                // Spacer invisible que ocupa el lugar cuando el nav
-                // pasa a fixed (evita el salto de contenido)
-                const spacer = document.createElement('div');
-                spacer.id = 'tabs-nav-spacer';
-                spacer.style.cssText = 'display:none; height:0; width:100%; flex-shrink:0;';
-                tabsContainer.parentNode.insertBefore(spacer, tabsContainer.nextSibling);
-
-                // Guardamos la posición original relativa al documento
-                function getOriginalTop() {
-                    // Forzamos posición relativa para medir correctamente
-                    tabsContainer.style.position = '';
-                    tabsContainer.style.top      = '';
-                    tabsContainer.style.left     = '';
-                    tabsContainer.style.right    = '';
-                    tabsContainer.style.width    = '';
-                    tabsContainer.style.zIndex   = '';
-                    spacer.style.display = 'none';
-                    spacer.style.height  = '0';
-                    const rect = tabsContainer.getBoundingClientRect();
-                    return rect.top + window.scrollY;
-                }
-
-                let originalTop = null;
-                let isFixed     = false;
-                let ticking     = false;
-
-                function onScroll() {
-                    if (ticking) return;
-                    ticking = true;
-                    requestAnimationFrame(function() {
-                        if (originalTop === null) {
-                            originalTop = getOriginalTop();
-                        }
-
-                        const shouldFix = window.scrollY > (originalTop - HEADER_H);
-
-                        if (shouldFix && !isFixed) {
-                            // Guardamos dimensiones antes de fijar
-                            const h = tabsContainer.offsetHeight;
-                            const w = tabsContainer.offsetWidth;
-
-                            tabsContainer.style.position = 'fixed';
-                            tabsContainer.style.top      = HEADER_H + 'px';
-                            tabsContainer.style.left     = '0';
-                            tabsContainer.style.right    = '0';
-                            tabsContainer.style.width    = '100%';
-                            tabsContainer.style.zIndex   = '990';
-                            tabsContainer.style.boxShadow = '0 4px 16px rgba(0,0,0,0.10)';
-                            tabsContainer.style.background = '#f8f9fa';
-                            tabsContainer.style.padding    = '8px 30px 4px';
-
-                            spacer.style.display = 'block';
-                            spacer.style.height  = h + 'px';
-                            isFixed = true;
-
-                        } else if (!shouldFix && isFixed) {
-                            tabsContainer.style.position = '';
-                            tabsContainer.style.top      = '';
-                            tabsContainer.style.left     = '';
-                            tabsContainer.style.right    = '';
-                            tabsContainer.style.width    = '';
-                            tabsContainer.style.zIndex   = '';
-                            tabsContainer.style.boxShadow = '';
-                            tabsContainer.style.background = '';
-                            tabsContainer.style.padding    = '';
-
-                            spacer.style.display = 'none';
-                            spacer.style.height  = '0';
-                            isFixed = false;
-                        }
-
-                        ticking = false;
-                    });
-                }
-
-                // Recalcular la posición original si la pantalla cambia
-                window.addEventListener('resize', function() {
-                    originalTop = null;
-                    isFixed     = false;
-                    tabsContainer.style.position = '';
-                    tabsContainer.style.top      = '';
-                    spacer.style.display = 'none';
-                    spacer.style.height  = '0';
-                }, { passive: true });
-
-                window.addEventListener('scroll', onScroll, { passive: true });
-
-                // Disparo inicial por si ya hay scroll
-                onScroll();
-            }
-
-            // Esperar a que el DOM esté listo
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', initStickyNavs);
-            } else {
-                // Pequeño delay para dejar que otros scripts
-                // inicialicen el layout primero
-                setTimeout(initStickyNavs, 150);
-            }
-        })();
-    </script>
+    <!-- Sticky Dual Menu Engine desactivado: la interfaz clásica .app-shell está retirada -->
 </body>
 
 </html>

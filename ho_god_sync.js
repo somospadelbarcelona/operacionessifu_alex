@@ -19,6 +19,7 @@
 (function (window, document) {
   'use strict';
 
+  const IS_LOCAL_HOST = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
   const BRIDGE_URL = 'http://127.0.0.1:5005';
 
   const GodSyncState = {
@@ -516,6 +517,7 @@
    * Configura listeners de foco y temporizador periódico para Auto-Sync Inteligente
    */
   function setupAutoSyncListeners() {
+    if (!IS_LOCAL_HOST) return; // En modo web/internet no sondear 127.0.0.1:5005
     // Al volver a la ventana tras imputar o gestionar en SAP HO
     window.addEventListener('focus', () => {
       if (!GodSyncState.autoSyncEnabled || GodSyncState.isSyncing) return;
@@ -554,18 +556,20 @@
       updateHeaderButton();
     }
 
-    // Verificar ping inicial con SAP HO de forma asíncrona
-    fetch(`${BRIDGE_URL}/status`)
-      .then(r => r.json())
-      .then(d => {
-        if (d && d.ho_connected) {
-          const pill = document.getElementById('ho-god-pill-status');
-          if (pill) pill.textContent = '🟢 SAP HO ONLINE (ZPS_HOPER_SRV)';
-        }
-      })
-      .catch(() => {});
+    // Verificar ping inicial con SAP HO solo en entorno local
+    if (IS_LOCAL_HOST) {
+      fetch(`${BRIDGE_URL}/status`)
+        .then(r => r.json())
+        .then(d => {
+          if (d && d.ho_connected) {
+            const pill = document.getElementById('ho-god-pill-status');
+            if (pill) pill.textContent = '🟢 SAP HO ONLINE (ZPS_HOPER_SRV)';
+          }
+        })
+        .catch(() => {});
+    }
 
-    console.log('⚡ HO God Sync Orchestrator v3.0 listo para producción (Atajo: Ctrl+Shift+S).');
+    console.log('⚡ HO God Sync Orchestrator v3.1 listo (' + (IS_LOCAL_HOST ? 'LOCAL' : 'CLOUD') + ').');
   }
 
   // Exposición en API Global

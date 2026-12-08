@@ -6,9 +6,11 @@ clientes y proyectos autorizados para cada usuario autenticado.
 """
 
 import sqlite3
+import time
+import threading
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import List, Set, Dict, Any, Optional, Callable
+from typing import List, Set, Dict, Any, Optional, Callable, Tuple
 
 from fastapi import Depends, HTTPException, Request, status
 
@@ -16,6 +18,22 @@ from .security import decode_access_token, norm_text, log_audit_forensic
 
 # Fábrica de conexión inyectada desde sifu_unified_api.py para compartir DB_PATH y NORM()
 _DB_FACTORY: Optional[Callable[[], sqlite3.Connection]] = None
+
+# Caché en memoria con TTL de 60s para resolve_ho_sap_scope()
+_SCOPE_CACHE_TTL = 60.0
+_SCOPE_CACHE: Dict[Tuple[str, str, str, str], Tuple[float, "UserScope"]] = {}
+_SCOPE_CACHE_LOCK = threading.Lock()
+
+
+def invalidate_scope_cache(user_id: Optional[str] = None) -> None:
+    """Invalida la caché de alcances HO SAP (global o para un usuario concreto)."""
+    with _SCOPE_CACHE_LOCK:
+        if user_id is None:
+            _SCOPE_CACHE.clear()
+        else:
+            keys_to_del = [k for k in _SCOPE_CACHE if k[0] == user_id]
+            for k in keys_to_del:
+                _SCOPE_CACHE.pop(k, None)
 
 
 def configure_db_factory(factory: Callable[[], sqlite3.Connection]) -> None:
@@ -107,6 +125,7 @@ def resolve_ho_sap_scope(
     """
     Resuelve el alcance real contra las tablas sincronizadas de HO SAP
     (workers y services) y los alcances adicionales en user_scopes.
+    Cacheado en memoria con TTL de 60 segundos.
     """
     scope_type = _resolve_scope_type(roles)
     user_id = user_row["id"]
@@ -120,6 +139,13 @@ def resolve_ho_sap_scope(
             is_unrestricted=True,
             display_label="Acceso Global (Toda la Delegación)",
         )
+
+    cache_key = (str(user_id), scope_type, sap_gid, sap_match)
+    now = time.monotonic()
+    with _SCOPE_CACHE_LOCK:
+        cached = _SCOPE_CACHE.get(cache_key)
+        if cached and (now - cached[0]) < _SCOPE_CACHE_TTL:
+            return cached[1]
 
     # Cargar alcances explícitos del usuario
     extra_rows = conn.execute(
@@ -155,6 +181,8 @@ def resolve_ho_sap_scope(
         elif st == "TERRITORY":
             territories.add(val.upper())
 
+    result_scope: UserScope
+
     # 1. SUPERVISOR -> Solo Brigada BCN
     if scope_type == "BRIGADA_ONLY":
         w_rows = conn.execute(
@@ -168,7 +196,7 @@ def resolve_ho_sap_scope(
                WHERE UPPER(COALESCE(denominacion,'')) LIKE '%BRIGADA%'
                   OR UPPER(COALESCE(cliente,'')) LIKE '%BRIGADA%'"""
         ).fetchall()
-        return UserScope(
+        result_scope = UserScope(
             scope_type="BRIGADA_ONLY",
             brigada_only=True,
             worker_ids={r["id"] for r in w_rows if r["id"]},
@@ -178,9 +206,8 @@ def resolve_ho_sap_scope(
             project_ids={r["id_proyecto"] for r in s_rows if r["id_proyecto"]},
             display_label="Supervisión Operativa · Brigada BCN",
         )
-
     # 2. GESTOR BÁSICO -> Solo clientes asignados y trabajadores vinculados a esos clientes
-    if scope_type == "ASSIGNED_CLIENTS":
+    elif scope_type == "ASSIGNED_CLIENTS":
         clients_norm = set(explicit_clients_norm)
         # También detecta clientes asignados a su nombre/id en HO SAP (services)
         s_all = conn.execute("SELECT id_proyecto, cliente, gestor, id_gestor FROM services").fetchall()
@@ -213,7 +240,7 @@ def resolve_ho_sap_scope(
                 if w["dni"]:
                     w_dnis.add(w["dni"])
 
-        return UserScope(
+        result_scope = UserScope(
             scope_type="ASSIGNED_CLIENTS",
             gestor_ids=gestor_ids,
             gestor_names_norm=gestor_names_norm,
@@ -224,61 +251,65 @@ def resolve_ho_sap_scope(
             territories=territories,
             display_label=f"Clientes Asignados ({len(clients_norm)} clientes · {len(w_ids)} trabajadores)",
         )
+    else:
+        # 3. GESTOR DE SERVICIOS (SAP_GESTOR) o COORDINADOR (TEAM_GESTORES)
+        # Resuelve primero trabajadores asignados a su(s) gestor_id / nombre en HO SAP
+        w_all = conn.execute("SELECT id, dni, gestor, gestor_id, cliente, centro FROM workers").fetchall()
+        w_ids = set()
+        w_dnis = set()
+        derived_clients: Set[str] = set(explicit_clients_norm)
 
-    # 3. GESTOR DE SERVICIOS (SAP_GESTOR) o COORDINADOR (TEAM_GESTORES)
-    # Resuelve primero trabajadores asignados a su(s) gestor_id / nombre en HO SAP
-    w_all = conn.execute("SELECT id, dni, gestor, gestor_id, cliente, centro FROM workers").fetchall()
-    w_ids = set()
-    w_dnis = set()
-    derived_clients: Set[str] = set(explicit_clients_norm)
+        for w in w_all:
+            w_gid = (w["gestor_id"] or "").strip()
+            w_gnorm = norm_text(w["gestor"])
+            if (w_gid and w_gid in gestor_ids) or (
+                w_gnorm and any(gn and (gn == w_gnorm or gn in w_gnorm or w_gnorm in gn) for gn in gestor_names_norm)
+            ):
+                if w["id"]:
+                    w_ids.add(w["id"])
+                if w["dni"]:
+                    w_dnis.add(w["dni"])
+                if w["cliente"]:
+                    derived_clients.add(norm_text(w["cliente"]))
 
-    for w in w_all:
-        w_gid = (w["gestor_id"] or "").strip()
-        w_gnorm = norm_text(w["gestor"])
-        if (w_gid and w_gid in gestor_ids) or (
-            w_gnorm and any(gn and (gn == w_gnorm or gn in w_gnorm or w_gnorm in gn) for gn in gestor_names_norm)
-        ):
-            if w["id"]:
-                w_ids.add(w["id"])
-            if w["dni"]:
-                w_dnis.add(w["dni"])
-            if w["cliente"]:
-                derived_clients.add(norm_text(w["cliente"]))
+        # Deriva proyectos asociados a esos trabajadores o asignados a ese gestor en HO SAP
+        s_all = conn.execute("SELECT id_proyecto, cliente, gestor, id_gestor FROM services").fetchall()
+        derived_projects: Set[str] = set(explicit_projects)
+        for s in s_all:
+            s_gid = (s["id_gestor"] or "").strip()
+            s_gnorm = norm_text(s["gestor"])
+            s_cnorm = norm_text(s["cliente"])
+            if (
+                (s_gid and s_gid in gestor_ids)
+                or (s_gnorm and any(gn and (gn == s_gnorm or gn in s_gnorm or s_gnorm in gn) for gn in gestor_names_norm))
+                or (s_cnorm and s_cnorm in derived_clients)
+            ):
+                if s["id_proyecto"]:
+                    derived_projects.add(s["id_proyecto"])
+                if s_cnorm:
+                    derived_clients.add(s_cnorm)
 
-    # Deriva proyectos asociados a esos trabajadores o asignados a ese gestor en HO SAP
-    s_all = conn.execute("SELECT id_proyecto, cliente, gestor, id_gestor FROM services").fetchall()
-    derived_projects: Set[str] = set(explicit_projects)
-    for s in s_all:
-        s_gid = (s["id_gestor"] or "").strip()
-        s_gnorm = norm_text(s["gestor"])
-        s_cnorm = norm_text(s["cliente"])
-        if (
-            (s_gid and s_gid in gestor_ids)
-            or (s_gnorm and any(gn and (gn == s_gnorm or gn in s_gnorm or s_gnorm in gn) for gn in gestor_names_norm))
-            or (s_cnorm and s_cnorm in derived_clients)
-        ):
-            if s["id_proyecto"]:
-                derived_projects.add(s["id_proyecto"])
-            if s_cnorm:
-                derived_clients.add(s_cnorm)
+        label = (
+            f"Equipo Coordinado ({len(gestor_ids) or len(gestor_names_norm)} gestores · {len(w_ids)} operarios)"
+            if scope_type == "TEAM_GESTORES"
+            else f"Cartera HO SAP: {full_name} ({len(w_ids)} operarios)"
+        )
 
-    label = (
-        f"Equipo Coordinado ({len(gestor_ids) or len(gestor_names_norm)} gestores · {len(w_ids)} operarios)"
-        if scope_type == "TEAM_GESTORES"
-        else f"Cartera HO SAP: {full_name} ({len(w_ids)} operarios)"
-    )
+        result_scope = UserScope(
+            scope_type=scope_type,
+            gestor_ids=gestor_ids,
+            gestor_names_norm=gestor_names_norm,
+            client_names_norm=derived_clients,
+            project_ids=derived_projects,
+            worker_ids=w_ids,
+            worker_dnis=w_dnis,
+            territories=territories,
+            display_label=label,
+        )
 
-    return UserScope(
-        scope_type=scope_type,
-        gestor_ids=gestor_ids,
-        gestor_names_norm=gestor_names_norm,
-        client_names_norm=derived_clients,
-        project_ids=derived_projects,
-        worker_ids=w_ids,
-        worker_dnis=w_dnis,
-        territories=territories,
-        display_label=label,
-    )
+    with _SCOPE_CACHE_LOCK:
+        _SCOPE_CACHE[cache_key] = (time.monotonic(), result_scope)
+    return result_scope
 
 
 def build_auth_context(conn: sqlite3.Connection, user_id: str, session_id: str, ip_address: str = "") -> AuthContext:

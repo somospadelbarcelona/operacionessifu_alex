@@ -5458,6 +5458,12 @@
       btnLegacyReturn.remove();
     }
 
+    // Si la plataforma Enterprise está activa y #girona-pro-root está oculto, NO ejecutar el shell legacy ni timers
+    const _proRootEl = document.getElementById('girona-pro-root');
+    if (document.getElementById('sifu-enterprise-root') && (!_proRootEl || getComputedStyle(_proRootEl).display === 'none')) {
+      return;
+    }
+
     renderAppShell();
 
     // Alerta de inicio en escritorio para descubiertos urgentes

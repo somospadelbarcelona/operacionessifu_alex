@@ -13,7 +13,12 @@
 (function () {
   'use strict';
 
-  const API_BASE = 'http://127.0.0.1:5010';
+  const _loc = window.location;
+  const _isLocalHost = ['localhost', '127.0.0.1', ''].includes(_loc.hostname);
+  const _isStaticHost = /github\.io$/i.test(_loc.hostname);
+  const API_BASE = _isStaticHost
+    ? ''
+    : (_isLocalHost ? (_loc.port === '5010' ? '' : 'http://127.0.0.1:5010') : _loc.origin);
 
   const State = {
     apiOnline: false,
@@ -522,20 +527,33 @@
       `;
     });
     box.innerHTML = html;
-    box.querySelectorAll('.srev-cmd-item').forEach(el => {
-      el.addEventListener('click', () => {
+    if (!box.__srevDelegated) {
+      box.__srevDelegated = true;
+      box.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('.srev-cmd-item') : null;
+        if (!el) return;
         State.cmdSelectedIdx = Number(el.getAttribute('data-idx'));
         executeSelectedCmd();
       });
-    });
+    }
   }
 
   function moveCmdSelection(delta) {
     if (!State.cmdResults.length) return;
+    const prevIdx = State.cmdSelectedIdx;
     State.cmdSelectedIdx = (State.cmdSelectedIdx + delta + State.cmdResults.length) % State.cmdResults.length;
+    const box = document.getElementById('srev-cmd-results');
+    if (box) {
+      const prevEl = box.querySelector(`.srev-cmd-item[data-idx="${prevIdx}"]`);
+      const nextEl = box.querySelector(`.srev-cmd-item[data-idx="${State.cmdSelectedIdx}"]`);
+      if (prevEl) prevEl.classList.remove('selected');
+      if (nextEl) {
+        nextEl.classList.add('selected');
+        nextEl.scrollIntoView({ block: 'nearest' });
+        return;
+      }
+    }
     renderCmdResults();
-    const sel = document.querySelector('.srev-cmd-item.selected');
-    if (sel) sel.scrollIntoView({ block: 'nearest' });
   }
 
   function executeSelectedCmd() {
@@ -1609,8 +1627,13 @@
   function boot() {
     injectUI();
     bindGlobalHotkeys();
-    checkBrainHealth();
-    setInterval(checkBrainHealth, 30000);
+    if (!_isStaticHost) {
+      checkBrainHealth();
+      setInterval(() => {
+        if (document.hidden) return;
+        checkBrainHealth();
+      }, 60000);
+    }
   }
 
   if (document.readyState === 'loading') {

@@ -325,10 +325,24 @@
     return db;
   }
 
+  let _bbcnSaveTimer = null;
   function saveLocalDB(db) {
-    try {
-      localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(db));
-    } catch (_) {}
+    clearTimeout(_bbcnSaveTimer);
+    _bbcnSaveTimer = setTimeout(() => {
+      if (window.SifuIDB && typeof window.SifuIDB.set === 'function') {
+        window.SifuIDB.set(LOCAL_DB_KEY, db);
+      }
+      const persistSync = () => {
+        try {
+          localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(db));
+        } catch (_) {}
+      };
+      if (typeof requestIdleCallback === 'function') {
+        requestIdleCallback(persistSync, { timeout: 1500 });
+      } else {
+        persistSync();
+      }
+    }, 350);
   }
 
   function addLocalAudit(db, action, entityId, details) {
@@ -4997,7 +5011,11 @@
     setSpecialSubtab(s) { state.specialSubtab = s; render(); },
     setCaeFilter(f) { state.caeFilter = f; loadCurrentTabData(); },
     setWorkersFilter(f) { state.workersFilter = f; render(); },
-    setWorkersQuery(q) { state.workersQuery = q; render(); },
+    setWorkersQuery(q) {
+      state.workersQuery = q;
+      clearTimeout(window.__bbcnWorkersQueryTimer);
+      window.__bbcnWorkersQueryTimer = setTimeout(() => render(), 180);
+    },
     openWorkerHistoryModal,
     async syncGerardHo() {
       toast('🔄 Sincronizando equipo GERARD SERRA desde HO SAP...');

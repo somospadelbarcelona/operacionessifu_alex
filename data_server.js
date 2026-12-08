@@ -29,14 +29,17 @@
 import { readFileSync, existsSync, statSync } from 'fs';
 import { join } from 'path';
 import { createServer } from 'http';
-import { gzipSync } from 'zlib';
+import { gzip } from 'zlib';
+import { createHash } from 'crypto';
 
 const PORT = 3001;
 const BASE_DIR = import.meta.dir || process.cwd();
 
-// ─── Cache en memoria con timestamps ───────────────────────────────────────────
+// ─── Cache en memoria con timestamps y buffers gzip ────────────────────────────
 const dataCache = {};
 const fileMeta = {};
+const gzipCache = new Map();
+const MAX_GZIP_CACHE = 48;
 
 function loadJsonFile(filename) {
     const filepath = join(BASE_DIR, filename);
@@ -63,6 +66,7 @@ function loadJsonFile(filename) {
         
         dataCache[filename] = JSON.parse(raw);
         fileMeta[filename] = mtime;
+        gzipCache.clear();
         console.log(`📦 Cargado: ${filename} (${(stat.size / 1024).toFixed(0)} KB)`);
         return dataCache[filename];
     } catch (e) {
@@ -325,15 +329,20 @@ const server = createServer((req, res) => {
     }));
 });
 
-// ─── Enviar JSON comprimido ─────────────────────────────────────────────────────
+// ─── Enviar JSON comprimido (asíncrono + caché + ETag estable) ──────────────────
 function sendJson(res, req, data) {
     const json = JSON.stringify(data);
+    const byteLen = Buffer.byteLength(json, 'utf8');
     const acceptEncoding = req.headers['accept-encoding'] || '';
     
-    // ETag para caché del navegador
-    const etag = `"${Buffer.byteLength(json).toString(36)}-${Date.now().toString(36)}"`;
+    // ETag estable basado en tamaño + hash SHA-1 del contenido
+    const hash = createHash('sha1').update(json).digest('base64url').slice(0, 16);
+    const etag = `"${byteLen.toString(36)}-${hash}"`;
     
-    if (req.headers['if-none-match'] === etag) {
+    const inm = (req.headers['if-none-match'] || '').trim();
+    if (inm === etag || inm === `W/${etag}`) {
+        res.setHeader('ETag', etag);
+        res.setHeader('Cache-Control', 'public, max-age=30');
         res.writeHead(304);
         res.end();
         return;
@@ -343,14 +352,34 @@ function sendJson(res, req, data) {
     res.setHeader('ETag', etag);
     res.setHeader('Cache-Control', 'public, max-age=30'); // 30s cache
     
-    // Comprimir si el cliente lo soporta y el payload es > 1 KB
-    if (acceptEncoding.includes('gzip') && json.length > 1024) {
-        const compressed = gzipSync(json);
-        res.setHeader('Content-Encoding', 'gzip');
-        res.setHeader('X-Original-Size', json.length);
-        res.setHeader('X-Compressed-Size', compressed.length);
-        res.writeHead(200);
-        res.end(compressed);
+    // Comprimir de forma asíncrona (con caché en memoria) si el cliente lo soporta y > 1 KB
+    if (acceptEncoding.includes('gzip') && byteLen > 1024) {
+        const cached = gzipCache.get(etag);
+        if (cached) {
+            res.setHeader('Content-Encoding', 'gzip');
+            res.setHeader('X-Original-Size', byteLen);
+            res.setHeader('X-Compressed-Size', cached.length);
+            res.writeHead(200);
+            res.end(cached);
+            return;
+        }
+        gzip(json, (err, compressed) => {
+            if (err) {
+                res.writeHead(200);
+                res.end(json);
+                return;
+            }
+            if (gzipCache.size >= MAX_GZIP_CACHE) {
+                const oldestKey = gzipCache.keys().next().value;
+                if (oldestKey !== undefined) gzipCache.delete(oldestKey);
+            }
+            gzipCache.set(etag, compressed);
+            res.setHeader('Content-Encoding', 'gzip');
+            res.setHeader('X-Original-Size', byteLen);
+            res.setHeader('X-Compressed-Size', compressed.length);
+            res.writeHead(200);
+            res.end(compressed);
+        });
     } else {
         res.writeHead(200);
         res.end(json);

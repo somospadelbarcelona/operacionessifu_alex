@@ -186,15 +186,16 @@ def get_scoped_control_horario(
                 or q in norm_text(w.get("dni"))
             ]
 
-        # Regularizaciones filtradas por trabajadores en alcance
+        # Regularizaciones filtradas por trabajadores en alcance (O(R + W) con set pre-normalizado)
         regs_raw = [dict(r) for r in conn.execute("SELECT * FROM regularizaciones ORDER BY id DESC LIMIT 200").fetchall()]
         if ctx.scope.is_unrestricted:
             regs = regs_raw
         else:
+            worker_names_norm = {norm_text(w.get("nombre")) for w in workers if w.get("nombre")}
             regs = [
                 r for r in regs_raw
                 if r.get("worker_id") in ctx.scope.worker_ids
-                or any(norm_text(w.get("nombre")) == norm_text(r.get("worker_name")) for w in workers)
+                or (r.get("worker_name") and norm_text(r.get("worker_name")) in worker_names_norm)
             ]
 
         fichados = sum(1 for w in workers if (w.get("estado_hoy") or "").upper() == "FICHADO")

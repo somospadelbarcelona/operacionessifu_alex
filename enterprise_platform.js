@@ -508,27 +508,31 @@
     },
 
     async fetchTimeTrackingData(month) {
-      // Actualizar también cartera unificada (Girona 1701 + BCN) desde servidor local si responde
+      const isLocalHost = typeof window !== 'undefined' && window.location &&
+        ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
       const base5006 = (typeof window !== 'undefined' && window.location && window.location.port === '5006')
         ? ''
         : 'http://localhost:5006';
 
-      try {
-        const ctrlCart = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timerCart = ctrlCart ? setTimeout(() => ctrlCart.abort(), 3500) : null;
-        const resCart = await fetch(`${base5006}/api/cartera_coscolin`, {
-          cache: 'no-cache',
-          signal: ctrlCart ? ctrlCart.signal : undefined
-        });
-        if (timerCart) clearTimeout(timerCart);
-        if (resCart.ok) {
-          const cartJson = await resCart.json();
-          if (cartJson && Array.isArray(cartJson.trabajadores_girona)) {
-            window.CARTERA_COSCOLIN_UNIFICADA = cartJson;
-            this.invalidateConsolidatedCache();
+      // En entorno web/internet NO sondear localhost:5006 (evita 7,5s de timeout muerto)
+      if (isLocalHost) {
+        try {
+          const ctrlCart = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timerCart = ctrlCart ? setTimeout(() => ctrlCart.abort(), 1500) : null;
+          const resCart = await fetch(`${base5006}/api/cartera_coscolin`, {
+            cache: 'no-cache',
+            signal: ctrlCart ? ctrlCart.signal : undefined
+          });
+          if (timerCart) clearTimeout(timerCart);
+          if (resCart.ok) {
+            const cartJson = await resCart.json();
+            if (cartJson && Array.isArray(cartJson.trabajadores_girona)) {
+              window.CARTERA_COSCOLIN_UNIFICADA = cartJson;
+              this.invalidateConsolidatedCache();
+            }
           }
-        }
-      } catch (e) {}
+        } catch (e) {}
+      }
 
       // Garantizar siempre la consolidación completa de los trabajadores de Barcelona + Girona
       const consolidated = this.getConsolidatedWorkers();
@@ -540,10 +544,10 @@
         if (wid && wid !== '00000000') idMap.set(wid, w);
       });
 
-      // Intentar enriquecer en vivo con port 5006 o /api si están respondiendo
-      try {
+      // Intentar enriquecer en vivo con port 5006 solo en entorno local
+      if (isLocalHost) try {
         const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = controller ? setTimeout(() => controller.abort(), 4000) : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 1800) : null;
         const apiUrl = `${base5006}/api/fichajes?mes=${encodeURIComponent(month || '')}`;
         const response5006 = await fetch(apiUrl, {
           cache: 'no-cache',
@@ -1995,6 +1999,29 @@
 
       EnterpriseState.activeModule = moduleId;
       EnterpriseState.activeSubModule = subModuleId;
+
+      // Limpieza de ciclo de vida al cambiar de módulo (evita fugas de memoria y timers en segundo plano)
+      if (moduleId !== 'war_room') {
+        if (EnterpriseState._warClockTimer) { clearInterval(EnterpriseState._warClockTimer); EnterpriseState._warClockTimer = null; }
+        if (EnterpriseState._warAutoTimer) { clearInterval(EnterpriseState._warAutoTimer); EnterpriseState._warAutoTimer = null; }
+      }
+      if (moduleId !== 'brigada_bcn' && window.__bbcnCloudPoller) {
+        clearInterval(window.__bbcnCloudPoller);
+        window.__bbcnCloudPoller = null;
+      }
+      if (moduleId !== 'sap_ho' && window.HOAutoEngine && typeof window.HOAutoEngine.detenerCentinela24x7 === 'function') {
+        window.HOAutoEngine.detenerCentinela24x7();
+      }
+      if (EnterpriseState.charts && typeof EnterpriseState.charts === 'object') {
+        Object.keys(EnterpriseState.charts).forEach(k => {
+          try {
+            if (EnterpriseState.charts[k] && typeof EnterpriseState.charts[k].destroy === 'function') {
+              EnterpriseState.charts[k].destroy();
+            }
+          } catch (_) {}
+          EnterpriseState.charts[k] = null;
+        });
+      }
       
       // Actualizar sidebar activo y sub-items
       document.querySelectorAll('.ent-nav-item').forEach(el => {
@@ -2051,6 +2078,17 @@
         }
         // Módulo 5 - Brigadas BCN (mismo módulo completo para todos los roles autorizados)
         if (moduleId === 'brigada_bcn') {
+          if (window.SifuLazyLoader && !window.SifuLazyLoader.isReadyForModule(moduleId, subModuleId)) {
+            EnterpriseState._lazyNavToken = (EnterpriseState._lazyNavToken || 0) + 1;
+            const reqToken = EnterpriseState._lazyNavToken;
+            viewport.classList.remove('no-padding');
+            window.SifuLazyLoader.renderSkeleton(viewport, moduleId);
+            window.SifuLazyLoader.ensureForModule(moduleId, subModuleId).then(() => {
+              if (EnterpriseState._lazyNavToken !== reqToken) return;
+              this.switchModule(moduleId, subModuleId);
+            });
+            return;
+          }
           EnterpriseState.sidebarCollapsed = true;
           const sb = document.getElementById('ent-main-sidebar');
           if (sb) sb.classList.add('collapsed');
@@ -2062,6 +2100,22 @@
           }
           return;
         }
+      }
+
+      // Lazy-loading de datasets pesados bajo demanda por módulo (Fase 3)
+      if (window.SifuLazyLoader && !window.SifuLazyLoader.isReadyForModule(moduleId, subModuleId)) {
+        EnterpriseState._lazyNavToken = (EnterpriseState._lazyNavToken || 0) + 1;
+        const reqToken = EnterpriseState._lazyNavToken;
+        viewport.classList.remove('no-padding');
+        window.SifuLazyLoader.renderSkeleton(viewport, moduleId);
+        window.SifuLazyLoader.ensureForModule(moduleId, subModuleId).then(() => {
+          if (EnterpriseState._lazyNavToken !== reqToken) return;
+          if (typeof this.invalidateConsolidatedCache === 'function') {
+            this.invalidateConsolidatedCache();
+          }
+          this.switchModule(moduleId, subModuleId);
+        });
+        return;
       }
 
       // Renderizado modular completo (idéntico al Administrador en todos los módulos autorizados)
@@ -2794,12 +2848,14 @@
       if (EnterpriseState._warAutoTimer) clearInterval(EnterpriseState._warAutoTimer);
 
       EnterpriseState._warClockTimer = setInterval(() => {
+        if (document.hidden || EnterpriseState.activeModule !== 'war_room') return;
         const el = document.getElementById('ent-sr-clock');
         if (!el) return;
         el.textContent = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       }, 1000);
 
       EnterpriseState._warAutoTimer = setInterval(() => {
+        if (document.hidden) return;
         if (EnterpriseState.activeModule === 'war_room' && EnterpriseState.warRoomAutopilot) {
           this.runAutonomousCycle(true);
         }
@@ -3368,7 +3424,12 @@
         const localInput = document.getElementById('ent-war-alert-search');
         if (localInput && localInput.value !== (query || '')) localInput.value = query || '';
       }
-      this.updateWarRoomAlertsTable();
+      clearTimeout(this._warAlertSearchTimer);
+      if (!EnterpriseState.warRoomAlertSearch) {
+        this.updateWarRoomAlertsTable();
+      } else {
+        this._warAlertSearchTimer = setTimeout(() => this.updateWarRoomAlertsTable(), 160);
+      }
     },
 
     setWarRoomAlertLimit(limit) {
@@ -7112,7 +7173,13 @@
         else el.classList.remove('active');
       }
 
-      this.applyTimeFilters();
+      clearTimeout(this._colFilterTimer);
+      const isTextInput = el && el.tagName === 'INPUT';
+      if (isTextInput && value) {
+        this._colFilterTimer = setTimeout(() => this.applyTimeFilters(), 160);
+      } else {
+        this.applyTimeFilters();
+      }
       notifyFichajesModule();
     },
 
@@ -8709,10 +8776,11 @@
 
     startBackgroundHeartbeat() {
       setInterval(() => {
+        if (document.hidden) return;
         EnterpriseState.sync.latencyMs = Math.floor(Math.random() * 30) + 105;
         const latDisplay = document.getElementById('ent-latency-display');
         if (latDisplay) latDisplay.textContent = `SAP S/4HANA: ${EnterpriseState.sync.latencyMs}ms`;
-      }, 30000);
+      }, 60000);
     },
 
     showToast(message, type = 'info') {

@@ -343,6 +343,76 @@ def _worker_day_schedule(conn, worker_id: int, fecha: str) -> Dict[str, Any]:
     }
 
 
+def _batch_day_schedules(conn, fecha: str) -> Dict[int, Dict[str, Any]]:
+    """Pre-carga en bloque (4 queries fijas) la carga diaria de todos los trabajadores para una fecha."""
+    absences_by_w: Dict[int, List[Dict[str, Any]]] = {}
+    for r in conn.execute(
+        """
+        SELECT * FROM brigada_absences
+        WHERE estado IN ('APROBADA', 'ACTIVA', 'SOLICITADA')
+          AND fecha_inicio <= ? AND fecha_fin >= ?
+        """,
+        (fecha, fecha),
+    ).fetchall():
+        d = dict(r)
+        absences_by_w.setdefault(d["worker_id"], []).append(d)
+
+    medical_by_w: Dict[int, List[Dict[str, Any]]] = {}
+    for r in conn.execute(
+        "SELECT * FROM brigada_medical_permits WHERE fecha = ?",
+        (fecha,),
+    ).fetchall():
+        d = dict(r)
+        medical_by_w.setdefault(d["worker_id"], []).append(d)
+
+    unc_by_w: Dict[int, List[Dict[str, Any]]] = {}
+    for r in conn.execute(
+        """
+        SELECT a.worker_id, a.id AS assignment_id, a.estado_asignacion, u.id AS uncovered_id,
+               u.cliente, u.hora_inicio, u.hora_fin, u.horas, u.estado
+        FROM brigada_assignments a
+        JOIN brigada_uncovered u ON u.id = a.uncovered_id
+        WHERE u.fecha = ?
+          AND a.estado_asignacion IN ('PROPUESTO', 'ENVIADO_WA', 'ACEPTADO', 'COMPLETADO')
+          AND u.estado NOT IN ('CANCELADO')
+        """,
+        (fecha,),
+    ).fetchall():
+        d = dict(r)
+        unc_by_w.setdefault(d["worker_id"], []).append(d)
+
+    specials_by_w: Dict[int, List[Dict[str, Any]]] = {}
+    for r in conn.execute(
+        """
+        SELECT sa.worker_id, s.id, s.cliente, s.tipo_trabajo, s.hora_inicio, s.hora_fin, s.horas, s.estado
+        FROM brigada_special_assignees sa
+        JOIN brigada_special_services s ON s.id = sa.special_service_id
+        WHERE s.fecha = ? AND s.estado NOT IN ('CANCELADO')
+        """,
+        (fecha,),
+    ).fetchall():
+        d = dict(r)
+        specials_by_w.setdefault(d["worker_id"], []).append(d)
+
+    all_wids = set(absences_by_w) | set(medical_by_w) | set(unc_by_w) | set(specials_by_w)
+    schedules: Dict[int, Dict[str, Any]] = {}
+    for wid in all_wids:
+        u_list = unc_by_w.get(wid, [])
+        s_list = specials_by_w.get(wid, [])
+        schedules[wid] = {
+            "absences": absences_by_w.get(wid, []),
+            "medical": medical_by_w.get(wid, []),
+            "uncovered": u_list,
+            "specials": s_list,
+            "horas_hoy": round(
+                sum(float(x.get("horas") or 0) for x in u_list)
+                + sum(float(x.get("horas") or 0) for x in s_list),
+                2,
+            ),
+        }
+    return schedules
+
+
 def _score_candidates_for_uncovered(conn, unc: dict) -> Dict[str, List[Dict[str, Any]]]:
     """
     Motor de Asignación Inteligente (0-100 pts):
@@ -404,12 +474,16 @@ def _score_candidates_for_uncovered(conn, unc: dict) -> Dict[str, List[Dict[str,
         ).fetchall()
     )
 
+    # Pre-carga en bloque de agenda diaria para eliminar N+1 (4 queries fijas en vez de 4*N)
+    day_schedules = _batch_day_schedules(conn, fecha)
+    _empty_sched = {"absences": [], "medical": [], "uncovered": [], "specials": [], "horas_hoy": 0.0}
+
     recommended: List[Dict[str, Any]] = []
     blocked: List[Dict[str, Any]] = []
 
     for w in workers:
         wid = w["id"]
-        sched = _worker_day_schedule(conn, wid, fecha)
+        sched = day_schedules.get(wid, _empty_sched)
         block_reasons: List[str] = []
         warnings: List[str] = []
 
@@ -584,40 +658,54 @@ def get_dashboard(
     target_date = (fecha or today_iso())[:10]
     conn = _db()
     try:
-        pendientes_hoy = conn.execute(
-            "SELECT COUNT(*) FROM brigada_uncovered WHERE fecha = ? AND estado IN ('PENDIENTE', 'EN_BUSQUEDA')",
-            (target_date,),
-        ).fetchone()[0]
-        asignados_hoy = conn.execute(
-            "SELECT COUNT(*) FROM brigada_uncovered WHERE fecha = ? AND estado = 'ASIGNADO'",
-            (target_date,),
-        ).fetchone()[0]
-        cubiertos_hoy = conn.execute(
-            "SELECT COUNT(*) FROM brigada_uncovered WHERE fecha = ? AND estado = 'CUBIERTO'",
-            (target_date,),
-        ).fetchone()[0]
-        sin_asignar = conn.execute(
+        unc_row = conn.execute(
             """
-            SELECT COUNT(*) FROM brigada_uncovered u
-            WHERE u.fecha = ? AND u.estado IN ('PENDIENTE', 'EN_BUSQUEDA')
-              AND NOT EXISTS (
-                SELECT 1 FROM brigada_assignments a
-                WHERE a.uncovered_id = u.id AND a.estado_asignacion IN ('PROPUESTO', 'ENVIADO_WA', 'ACEPTADO', 'COMPLETADO')
-              )
+            SELECT
+                COALESCE(SUM(CASE WHEN u.estado IN ('PENDIENTE', 'EN_BUSQUEDA') THEN 1 ELSE 0 END), 0) AS pendientes_hoy,
+                COALESCE(SUM(CASE WHEN u.estado = 'ASIGNADO' THEN 1 ELSE 0 END), 0) AS asignados_hoy,
+                COALESCE(SUM(CASE WHEN u.estado = 'CUBIERTO' THEN 1 ELSE 0 END), 0) AS cubiertos_hoy,
+                COALESCE(SUM(CASE WHEN u.estado IN ('ASIGNADO', 'CUBIERTO') THEN u.horas ELSE 0 END), 0) AS h_unc,
+                COALESCE(SUM(CASE WHEN u.estado IN ('PENDIENTE', 'EN_BUSQUEDA') AND NOT EXISTS (
+                    SELECT 1 FROM brigada_assignments a
+                    WHERE a.uncovered_id = u.id AND a.estado_asignacion IN ('PROPUESTO', 'ENVIADO_WA', 'ACEPTADO', 'COMPLETADO')
+                ) THEN 1 ELSE 0 END), 0) AS sin_asignar
+            FROM brigada_uncovered u
+            WHERE u.fecha = ?
             """,
             (target_date,),
-        ).fetchone()[0]
-        brigadas_hoy = conn.execute(
-            "SELECT COUNT(*) FROM brigada_special_services WHERE fecha = ? AND estado NOT IN ('CANCELADO')",
-            (target_date,),
-        ).fetchone()[0]
+        ).fetchone()
+        pendientes_hoy = int(unc_row["pendientes_hoy"] or 0)
+        asignados_hoy = int(unc_row["asignados_hoy"] or 0)
+        cubiertos_hoy = int(unc_row["cubiertos_hoy"] or 0)
+        h_unc = float(unc_row["h_unc"] or 0)
+        sin_asignar = int(unc_row["sin_asignar"] or 0)
 
-        total_activos = conn.execute(
-            "SELECT COUNT(*) FROM brigada_workers WHERE estado = 'ACTIVO'"
-        ).fetchone()[0]
-        trabajadores_baja = conn.execute(
-            "SELECT COUNT(*) FROM brigada_workers WHERE estado = 'BAJA_IT'"
-        ).fetchone()[0]
+        esp_row = conn.execute(
+            """
+            SELECT COUNT(*) AS brigadas_hoy, COALESCE(SUM(horas), 0) AS h_esp
+            FROM brigada_special_services
+            WHERE fecha = ? AND estado NOT IN ('CANCELADO')
+            """,
+            (target_date,),
+        ).fetchone()
+        brigadas_hoy = int(esp_row["brigadas_hoy"] or 0)
+        h_esp = float(esp_row["h_esp"] or 0)
+        horas_asignadas_hoy = round(h_unc + h_esp, 1)
+
+        total_activos = 0
+        trabajadores_baja = 0
+        vac_status_ids = set()
+        for r in conn.execute(
+            "SELECT id, estado FROM brigada_workers WHERE estado IN ('ACTIVO', 'BAJA_IT', 'VACACIONES')"
+        ).fetchall():
+            est = r["estado"]
+            if est == "ACTIVO":
+                total_activos += 1
+            elif est == "BAJA_IT":
+                trabajadores_baja += 1
+            elif est == "VACACIONES":
+                vac_status_ids.add(r["id"])
+
         vacaciones_hoy_ids = {
             r[0]
             for r in conn.execute(
@@ -629,10 +717,6 @@ def get_dashboard(
                 (target_date, target_date),
             ).fetchall()
         }
-        vac_status_ids = {
-            r[0]
-            for r in conn.execute("SELECT id FROM brigada_workers WHERE estado = 'VACACIONES'").fetchall()
-        }
         trabajadores_vacaciones = len(vacaciones_hoy_ids | vac_status_ids)
         trabajadores_disponibles = max(0, total_activos - len(vacaciones_hoy_ids))
 
@@ -640,26 +724,21 @@ def get_dashboard(
             "SELECT COUNT(*) FROM brigada_medical_permits WHERE fecha = ?", (target_date,)
         ).fetchone()[0]
 
-        h_unc = conn.execute(
-            "SELECT COALESCE(SUM(horas), 0) FROM brigada_uncovered WHERE fecha = ? AND estado IN ('ASIGNADO', 'CUBIERTO')",
-            (target_date,),
-        ).fetchone()[0]
-        h_esp = conn.execute(
-            "SELECT COALESCE(SUM(horas), 0) FROM brigada_special_services WHERE fecha = ? AND estado NOT IN ('CANCELADO')",
-            (target_date,),
-        ).fetchone()[0]
-        horas_asignadas_hoy = round(float(h_unc or 0) + float(h_esp or 0), 1)
-
-        cae_bloqueados = conn.execute(
-            "SELECT COUNT(*) FROM brigada_cae WHERE semaforo = 'ROJO'"
-        ).fetchone()[0]
-        cae_pendientes = conn.execute(
-            "SELECT COUNT(*) FROM brigada_cae WHERE semaforo = 'AMARILLO'"
-        ).fetchone()[0]
+        cae_row = conn.execute(
+            """
+            SELECT
+                COALESCE(SUM(CASE WHEN semaforo = 'ROJO' THEN 1 ELSE 0 END), 0) AS bloqueados,
+                COALESCE(SUM(CASE WHEN semaforo = 'AMARILLO' THEN 1 ELSE 0 END), 0) AS pendientes
+            FROM brigada_cae
+            """
+        ).fetchone()
+        cae_bloqueados = int(cae_row["bloqueados"] or 0)
+        cae_pendientes = int(cae_row["pendientes"] or 0)
 
         # Última fecha con datos reales en descubiertos para ayuda de navegación
-        last_date_row = conn.execute("SELECT MAX(fecha) FROM brigada_uncovered").fetchone()
-        total_historico = conn.execute("SELECT COUNT(*) FROM brigada_uncovered").fetchone()[0]
+        hist_row = conn.execute("SELECT COUNT(*) AS total, MAX(fecha) AS ultima FROM brigada_uncovered").fetchone()
+        total_historico = int(hist_row["total"] or 0)
+        ultima_fecha_datos = hist_row["ultima"]
 
         return {
             "ok": True,
@@ -680,7 +759,7 @@ def get_dashboard(
             },
             "meta": {
                 "total_historico_descubiertos": total_historico,
-                "ultima_fecha_datos": last_date_row[0] if last_date_row else None,
+                "ultima_fecha_datos": ultima_fecha_datos,
             },
             "permissions": {
                 "can_create": ctx.has_permission("brigada_bcn:create"),

@@ -22,6 +22,17 @@ echo.
 
 where git >nul 2>&1
 if errorlevel 1 (
+    if exist "%ProgramFiles%\Git\cmd\git.exe" set "PATH=%ProgramFiles%\Git\cmd;%PATH%"
+    if exist "%ProgramFiles(x86)%\Git\cmd\git.exe" set "PATH=%ProgramFiles(x86)%\Git\cmd;%PATH%"
+    if exist "%LOCALAPPDATA%\Programs\Git\cmd\git.exe" set "PATH=%LOCALAPPDATA%\Programs\Git\cmd;%PATH%"
+    for /d %%D in ("%LOCALAPPDATA%\GitHubDesktop\app-*") do (
+        if exist "%%~D\resources\app\git\cmd\git.exe" set "GHD_GIT=%%~D\resources\app\git\cmd"
+    )
+    if defined GHD_GIT set "PATH=!GHD_GIT!;%PATH%"
+)
+
+where git >nul 2>&1
+if errorlevel 1 (
     echo [ERROR] Git no esta instalado o no esta en el PATH.
     pause
     exit /b 1
