@@ -329,9 +329,10 @@
     { id: '00010085', nombre_corto: 'José García', nombre: 'JOSE GARCIA QUESADA', count: 75 },
     { id: '00015251', nombre_corto: 'Albert Sánchez', nombre: 'ALBERT SANCHEZ PADROSA', count: 72 },
     { id: '00027631', nombre_corto: 'Alba Valverde', nombre: 'ALBA VALVERDE CEREZO', count: 61 },
-    { id: '00066957', nombre_corto: 'Sonia Cañete', nombre: 'SONIA CAÑETE CÁRDENAS PERAL', count: 52 },
+    { id: '00066957', nombre_corto: 'Sonia Cañete', nombre: 'SONIA CAÑETE CÁRDENAS PERAL', count: 98 },
     { id: '00063967', nombre_corto: 'Adrià Serrano', nombre: 'ADRIÀ SERRANO VIU', count: 26 },
-    { id: '00062620', nombre_corto: 'Alejandro Coscolin', nombre: 'ALEJANDRO COSCOLIN PEREGRÍN', count: 63, bcn_count: 17, gir_count: 46, subtitulo: 'Cartera Unificada (17 Barcelona + 46 Girona)' }
+    { id: '00063187', nombre_corto: 'Luis Ramos', nombre: 'LUIS ANGEL RAMOS CUETO', count: 236, bcn_count: 205, gir_count: 31 },
+    { id: '00062620', nombre_corto: 'Alejandro Coscolin', nombre: 'ALEJANDRO COSCOLIN PEREGRÍN', count: 64, bcn_count: 22, gir_count: 42, subtitulo: 'Cartera Unificada (22 Barcelona + 42 Girona)' }
   ];
 
   function resolveGestorInfo(gestor_id, managerName) {
@@ -1016,23 +1017,28 @@
         });
       }
 
-      // Sincronización adicional con HO_CARTERAS_PAYLOAD para garantizar el 100% de la cartera principal (Alejandro Coscolin · BCN 0801 + Girona 1701)
+      // Sincronización completa con HO_CARTERAS_PAYLOAD para los 10 gestores oficiales (incl. Luis Ramos 00063187 y Alejandro Coscolin 00062620)
       if (hoPayload && Array.isArray(hoPayload.trabajadores)) {
+        const workersById = new Map();
+        workersMap.forEach(w => {
+          const wid = String(w.id_empleado || w.id || '').padStart(8, '0');
+          if (wid && wid !== '00000000') workersById.set(wid, w);
+        });
         hoPayload.trabajadores.forEach((hw, idx) => {
-          const isAle = String(hw.gestor_id || '').padStart(8, '0') === '00062620' || /COSCOLIN/i.test(String(hw.responsable_rrhh || '') + ' ' + String(hw.responsable_corto || ''));
-          if (!isAle) return;
+          const rawGid = String(hw.gestor_id || '').trim().padStart(8, '0');
+          const gResolved = resolveGestorInfo(rawGid !== '00000000' ? rawGid : '', hw.responsable_rrhh || hw.responsable_corto || '');
+          if (!gResolved || !gResolved.id) return;
           const dniH = (hw.dni || '').toUpperCase().trim();
           const validDniH = dniH && !dniH.includes('N/D');
           const idH = String(hw.id || '').trim().padStart(8, '0');
-          const existingH = (validDniH && workersMap.get(dniH))
-            || Array.from(workersMap.values()).find(w => idH && idH !== '00000000' && String(w.id_empleado || w.id || '').padStart(8, '0') === idH);
+          const existingH = (validDniH && workersMap.get(dniH)) || (idH && idH !== '00000000' ? workersById.get(idH) : null);
           const isGirH = /1701|GIRONA/i.test(String(hw.nom_centro || '') + ' ' + String(hw.proyecto_principal_nombre || ''));
 
           if (existingH) {
-            existingH.gestor_id = '00062620';
-            existingH.gestor_corto = 'Alejandro Coscolin';
-            existingH.gestor_nombre = 'ALEJANDRO COSCOLIN PEREGRÍN';
-            existingH.manager = 'ALEJANDRO COSCOLIN PEREGRÍN';
+            existingH.gestor_id = gResolved.id;
+            existingH.gestor_corto = gResolved.nombre_corto;
+            existingH.gestor_nombre = gResolved.nombre;
+            existingH.manager = gResolved.nombre;
             if (isGirH) {
               existingH.delegacion = '1701 - GIRONA';
               existingH.territorio = 'GIRONA';
@@ -1040,11 +1046,11 @@
               existingH.es_barcelona = false;
             }
           } else {
-            const keyH = validDniH ? dniH : `HO_ALE_${idH || idx}`;
-            workersMap.set(keyH, {
+            const keyH = validDniH ? dniH : `HO_${gResolved.id}_${idH || idx}`;
+            const newW = {
               id: idH || `HO_${idx}`,
               id_empleado: idH || `HO_${idx}`,
-              nombre: hw.nombre || 'Operario Cartera Alejandro',
+              nombre: hw.nombre || `Operario ${gResolved.nombre_corto}`,
               dni: validDniH ? dniH : 'N/D (SAP HO)',
               servicio: hw.proyecto_principal_nombre || hw.cliente_principal || (isGirH ? 'Servicio Girona (1701)' : 'Servicio Barcelona (0801)'),
               sector: isGirH ? 'SERVICIOS GIRONA' : 'LIMPIEZA',
@@ -1053,10 +1059,10 @@
               sin_cuadrante_activo: false,
               posible_baja_empresa: false,
               reubicado: false,
-              gestor_id: '00062620',
-              gestor_corto: 'Alejandro Coscolin',
-              gestor_nombre: 'ALEJANDRO COSCOLIN PEREGRÍN',
-              manager: 'ALEJANDRO COSCOLIN PEREGRÍN',
+              gestor_id: gResolved.id,
+              gestor_corto: gResolved.nombre_corto,
+              gestor_nombre: gResolved.nombre,
+              manager: gResolved.nombre,
               division: isGirH ? '1701 - GIRONA' : '0801 - BARCELONA',
               delegacion: isGirH ? '1701 - GIRONA' : '0801 - BARCELONA',
               territorio: isGirH ? 'GIRONA' : 'BARCELONA',
@@ -1078,9 +1084,11 @@
               fichajes: [],
               total_fichajes_reales: 0,
               calendar_days: null,
-              diagnostico: hw.en_baja ? '🩺 BAJA MÉDICA IT EN SAP' : (hw.de_vacaciones ? '🏖️ VACACIONES EN HO' : 'Cartera Principal Alejandro Coscolin (SAP HO)'),
-              source: 'ho_carteras_alejandro'
-            });
+              diagnostico: hw.en_baja ? '🩺 BAJA MÉDICA IT EN SAP' : (hw.de_vacaciones ? '🏖️ VACACIONES EN HO' : `Cartera ${gResolved.nombre_corto} (SAP HO)`),
+              source: 'ho_carteras_sync'
+            };
+            workersMap.set(keyH, newW);
+            if (idH && idH !== '00000000') workersById.set(idH, newW);
           }
         });
       }
@@ -1891,6 +1899,10 @@
             this._smartFocusTarget = { mod: 'operations', sub: 'todos' };
             focusTxt.textContent = bajasIt > 0 ? `💼 ${bajasIt} Bajas IT` : '✨ Cartera OK';
             focusBtn.className = bajasIt > 0 ? 'ent-smart-focus-pill is-warn' : 'ent-smart-focus-pill is-ok';
+          } else if (canMod('brigada_bcn') && !canMod('war_room')) {
+            this._smartFocusTarget = { mod: 'brigada_bcn', sub: 'dashboard' };
+            focusTxt.textContent = '🛠️ Brigada BCN';
+            focusBtn.className = 'ent-smart-focus-pill is-ok';
           } else {
             this._smartFocusTarget = { mod: 'war_room', sub: null };
             focusTxt.textContent = '✨ Operativa OK';
@@ -5668,8 +5680,10 @@
       const isDailyView = selectedDay !== 'all';
       const activeDayLabel = formatDaySelectionSummary(f, monthStr);
 
-      // 1. Agrupación matemática exacta para los 9 gestores oficiales
-      const gestoresStats = GESTORES_BCN_OFICIALES.map(g => {
+      // 1. Agrupación matemática exacta (para usuarios restringidos RBAC, mostrar SOLO su cartera)
+      const _rbacTel = window.SifuRBAC;
+      const _isRestrictedTel = Boolean(_rbacTel && _rbacTel.isAuthenticated && _rbacTel.isAuthenticated() && _rbacTel.isUnrestricted && !_rbacTel.isUnrestricted());
+      const gestoresStatsAll = GESTORES_BCN_OFICIALES.map(g => {
         const cleanG = g.nombre_corto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         const list = processed.filter(w => {
           const wCorto = (w.gestor_corto || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -5677,7 +5691,7 @@
           return w.gestor_id === g.id || wCorto.includes(cleanG) || cleanG.includes(wCorto) || wNombre.includes(cleanG) || cleanG.includes(wNombre);
         });
 
-        const total = list.length || g.count;
+        const total = list.length;
         let completo = 0, enCurso = 0, incidencias = 0, bajas = 0, vacaciones = 0, descanso = 0, pendientes = 0;
 
         if (isDailyView) {
@@ -5716,6 +5730,9 @@
           ratioSLA
         };
       });
+      const gestoresStats = _isRestrictedTel
+        ? gestoresStatsAll.filter(g => g.total > 0)
+        : gestoresStatsAll;
 
       // Totales globales
       const totalAsignadosGestores = gestoresStats.reduce((acc, g) => acc + g.total, 0);
@@ -5749,7 +5766,7 @@
               <div class="ent-tele-kpi-pill ${totalIncidencias > 0 ? 'alert' : 'ok'}">
                 <span>🚨 Incidencias / Sin Fichar:</span> <strong>${totalIncidencias}</strong>
               </div>
-              ${f.gestor !== 'todos' ? `
+              ${f.gestor !== 'todos' && !_isRestrictedTel ? `
                 <button class="ent-btn-row-action" style="background:#0284c7; color:#ffffff; border:none; padding:4px 10px; font-size:11px; font-weight:800;" onclick="SifuEnterprisePlatform.filterByGestor('todos')">
                   🌐 Mostrar Todos los Gestores
                 </button>
