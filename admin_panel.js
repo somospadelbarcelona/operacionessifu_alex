@@ -145,7 +145,109 @@
     document.getElementById('adm-modal-root').innerHTML = '';
   }
 
+  const IS_STATIC_HOST = window.location.hostname.endsWith('github.io');
+  let _staticStoreCache = null;
+  let _isCloudReadOnly = false;
+
+  async function sha256Hex(text) {
+    const enc = new TextEncoder().encode(String(text || ''));
+    const buf = await crypto.subtle.digest('SHA-256', enc);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  async function loadStaticStore() {
+    if (_staticStoreCache) return _staticStoreCache;
+    const res = await fetch(`./rbac_store.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('No se pudo cargar rbac_store.json');
+    _staticStoreCache = await res.json();
+    return _staticStoreCache;
+  }
+
+  async function staticApiFallback(path, opts = {}) {
+    const method = String(opts.method || 'GET').toUpperCase();
+    const store = await loadStaticStore();
+    _isCloudReadOnly = true;
+
+    if (path === '/api/v2/auth/login' && method === 'POST') {
+      const body = opts.body ? JSON.parse(opts.body) : {};
+      const ident = String(body.email || '').trim().toLowerCase();
+      const pwd = String(body.password || '');
+      const hash = await sha256Hex(pwd);
+      const user = (store.users || []).find(u =>
+        u.is_active !== 0 && (
+          String(u.email || '').toLowerCase() === ident ||
+          String(u.username || '').toLowerCase() === ident
+        )
+      );
+      if (!user) throw new Error('Usuario no encontrado.');
+      const validHash = (user.password_sha256 && user.password_sha256 === hash) ||
+                        (user.legacy_pin_sha256 && user.legacy_pin_sha256 === hash);
+      if (!validHash) throw new Error('PIN o contraseña incorrectos.');
+      const isAdmin = (user.role_codes || []).includes('ADMIN') || (user.role_ids || []).includes('role_admin');
+      if (!isAdmin) throw new Error('Tu cuenta no tiene permisos de Administrador.');
+      return { access_token: 'cloud-static-admin', can_access_admin: true, user, offline_mode: true };
+    }
+
+    if (path === '/api/v2/auth/me') {
+      const raw = sessionStorage.getItem('sifu_rbac_offline_session');
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.can_access_admin && parsed.user) return parsed;
+        } catch (_) {}
+      }
+      if (accessToken === 'cloud-static-admin' && currentUser) {
+        return { user: currentUser, can_access_admin: true, offline_mode: true };
+      }
+      throw new Error('Sesión no iniciada');
+    }
+
+    if (path === '/api/v2/auth/refresh' || path === '/api/v2/auth/logout') {
+      return {};
+    }
+
+    if (method !== 'GET') {
+      throw new Error('Modo consulta Web (GitHub Pages): para guardar cambios en usuarios o permisos ejecuta Abrir_App_SIFU.bat en tu PC.');
+    }
+
+    const users = store.users || [];
+    const roles = store.roles || [];
+    const perms = store.permissions || [];
+    const modules = store.modules || [];
+    const audit = store.audit_log || [];
+
+    if (path === '/api/v2/admin/summary') {
+      return {
+        users_total: users.length,
+        users_active: users.filter(u => u.is_active !== 0).length,
+        roles_total: roles.length,
+        sessions_active: 1,
+        workers_ho: 'Web',
+        services_ho: 'Web',
+        audit_events: audit.length,
+      };
+    }
+    if (path === '/api/v2/admin/roles') return { roles };
+    if (path === '/api/v2/admin/permissions') return { permissions: perms, modules };
+    if (path === '/api/v2/admin/users') {
+      const roleMap = new Map(roles.map(r => [r.id, r]));
+      return {
+        users: users.map(u => ({
+          ...u,
+          roles: (u.role_ids || []).map(rid => roleMap.get(rid)).filter(Boolean),
+        })),
+      };
+    }
+    if (path === '/api/v2/admin/ho-catalog') return { gestores: [], clientes: [], proyectos: [] };
+    if (path === '/api/v2/admin/sessions') return { sessions: [] };
+    if (path.startsWith('/api/v2/admin/audit')) return { logs: audit, events: audit };
+    return {};
+  }
+
   async function api(path, opts = {}) {
+    if (IS_STATIC_HOST || _isCloudReadOnly) {
+      return staticApiFallback(path, opts);
+    }
     const headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
     if (accessToken) headers['Authorization'] = `Bearer ${accessToken}`;
     const fetchOpts = { ...opts, headers };
@@ -156,7 +258,7 @@
     try {
       res = await fetch(`${API_BASE}${path}`, fetchOpts);
     } catch (netErr) {
-      throw new Error(`No se puede conectar con el servidor SIFU (${API_BASE}). Ejecuta Abrir_App_SIFU.bat o abre http://127.0.0.1:5010/admin.`);
+      return staticApiFallback(path, opts);
     }
     const txt = await res.text();
     let json = {};
@@ -168,6 +270,18 @@
   }
 
   async function initAdmin() {
+    // Si ya inició sesión como Admin en la app web (GitHub Pages), entrar directo
+    const offlineRaw = sessionStorage.getItem('sifu_rbac_offline_session');
+    if (IS_STATIC_HOST && offlineRaw) {
+      try {
+        const parsed = JSON.parse(offlineRaw);
+        if (parsed && parsed.can_access_admin && parsed.user) {
+          accessToken = 'cloud-static-admin';
+          enterShell(parsed);
+          return;
+        }
+      } catch (_) {}
+    }
     if (accessToken) {
       try {
         const me = await api('/api/v2/auth/me');
@@ -177,6 +291,7 @@
         }
       } catch (e) {}
     }
+    if (IS_STATIC_HOST) return;
     try {
       const ref = await api('/api/v2/auth/refresh', { method: 'POST' });
       if (ref.access_token && ref.can_access_admin) {
