@@ -21,7 +21,7 @@
   const AppState = {
     activeTab: 'todos', // todos | guardia | limpieza | auxiliares | personal | ho_sync | historicos | estudio_ec | cmh | fichajes | clientes | indra
     viewMode: window.innerWidth > 900 ? 'table' : 'cards', // table | cards | kanban
-    gestorFilter: '00062620', // Cartera principal: Alejandro Coscolín (BCN 0801 + Girona 1701)
+    gestorFilter: 'todos', // Vista global por defecto para Super Admin (RBAC filtra automáticamente para gestores restringidos)
     modoCartera: 'activos', // 'activos' (Operativa Diaria) | 'historicos' (Sin Imputación) | 'todos'
     modoAgrupacion: 'trabajadores', // 'trabajadores' (1 fila por trabajador · BCN + Girona) | 'servicios' (Por Puesto / Centro)
     empresaFilter: 'todas', // 'todas' | 'SIFU' | 'BCL'
@@ -430,22 +430,23 @@
       });
     }
 
-    const curNorm = normalizeString(currentFilter || (list[0] && list[0].id) || '00062620');
+    const curNorm = normalizeString(currentFilter || 'todos');
     let out = '';
+    if (!isRestrictedUser) {
+      out += `<option value="todos" ${(currentFilter === 'todos' || !currentFilter) ? 'selected' : ''}>👥 Todos los Gestores (Delegación 0801 + 1701)</option>`;
+    }
     list.forEach(g => {
       const isAle = (g.id === '00062620' || /COSCOLIN/i.test(String(g.nombre || '')));
-      const isSel = (currentFilter === g.id ||
+      const isSel = (currentFilter !== 'todos' && (
+                     currentFilter === g.id ||
                      currentFilter === g.nombre ||
                      currentFilter === g.nombre_corto ||
                      curNorm === normalizeString(g.nombre || '') ||
                      curNorm === normalizeString(g.nombre_corto || '') ||
-                     curNorm === normalizeString(g.id || ''));
+                     curNorm === normalizeString(g.id || '')));
       const name = isAle ? '⭐ Alejandro Coscolin (BCN 0801 + Girona 1701)' : (g.nombre_corto || g.nombre);
       out += `<option value="${g.id}" ${isSel ? 'selected' : ''}>${name}</option>`;
     });
-    if (!isRestrictedUser) {
-      out += `<option value="todos" ${(currentFilter === 'todos') ? 'selected' : ''}>👥 Todos los Gestores (Delegación 0801 + 1701)</option>`;
-    }
     return out;
   }
 

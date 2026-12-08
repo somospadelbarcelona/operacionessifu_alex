@@ -6378,3 +6378,287 @@
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+
+
+/* ==========================================================================
+   HEADER EJECUTIVO v3 — COMPACTO, LIMPIO Y MODERNO
+   ========================================================================== */
+.ent-header.ent-header-v3 {
+  padding: 8px 18px 0 !important;
+  gap: 8px 14px !important;
+  background: linear-gradient(180deg, #0b162c 0%, #091326 100%) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+  box-shadow: 0 4px 20px rgba(2, 6, 23, 0.25) !important;
+}
+
+.ent-header-v3 .ent-brand-accent {
+  font-weight: 500;
+  color: #7dd3fc;
+  letter-spacing: 0.4px;
+}
+
+.ent-header-v3 .ent-badge-suite {
+  background: rgba(56, 189, 248, 0.12) !important;
+  color: #bae6fd !important;
+  border: 1px solid rgba(56, 189, 248, 0.25) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  letter-spacing: 0.4px !important;
+}
+
+.ent-header-v3 .ent-logo-img {
+  height: 28px !important;
+  padding: 3px 8px !important;
+  border-radius: 7px !important;
+}
+
+.ent-header-v3 .ent-header-center {
+  padding-top: 6px !important;
+  padding-bottom: 0 !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.12) !important;
+  align-items: flex-end !important;
+  gap: 14px !important;
+}
+
+.ent-header-v3 .ent-header-quick-nav {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  gap: 4px !important;
+  border-radius: 0 !important;
+}
+
+.ent-header-v3 .ent-quick-nav-btn {
+  position: relative;
+  padding: 7px 12px 9px !important;
+  border-radius: 8px 8px 0 0 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #94a3b8 !important;
+  background: transparent !important;
+  transition: color 0.15s ease, background-color 0.15s ease !important;
+}
+
+.ent-header-v3 .ent-quick-nav-btn:hover {
+  color: #f8fafc !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.ent-header-v3 .ent-quick-nav-btn.active {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  background: rgba(56, 189, 248, 0.10) !important;
+  box-shadow: none !important;
+}
+
+.ent-header-v3 .ent-quick-nav-btn.active::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 2.5px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+}
+
+.ent-header-v3 .ent-global-search {
+  margin-bottom: 6px;
+  max-width: 310px;
+}
+
+.ent-header-v3 .ent-global-search input {
+  padding: 6px 56px 6px 34px !important;
+  border-radius: 9px !important;
+  font-size: 12px !important;
+  background: rgba(15, 23, 42, 0.65) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+
+.ent-search-kbd {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(148, 163, 184, 0.16);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #cbd5e1;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  line-height: 1.2;
+}
+.ent-search-kbd:hover {
+  background: rgba(56, 189, 248, 0.22);
+  color: #fff;
+}
+
+.ent-header-v3 .ent-header-right {
+  gap: 8px !important;
+}
+
+.ent-header-v3 .ent-telemetry-pill {
+  padding: 4px 10px !important;
+  font-size: 11px !important;
+  color: #cbd5e1;
+  background: rgba(16, 185, 129, 0.10) !important;
+  border-color: rgba(16, 185, 129, 0.28) !important;
+}
+
+.ent-header-v3 .ent-btn-sync-live {
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+}
+
+.ent-btn-admin-quick {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.ent-btn-admin-quick:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: #38bdf8;
+}
+
+.ent-header-v3 .ent-user-chip {
+  padding: 3px 10px 3px 4px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+}
+
+
+/* ==========================================================================
+   HEADER EJECUTIVO v4 — COLORIDO, PRÁCTICO E INTELIGENTE
+   ========================================================================== */
+.ent-header.ent-header-v4 {
+  background: linear-gradient(105deg, #0b132b 0%, #172554 42%, #1e1b4b 72%, #0c4a6e 100%) !important;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.22) !important;
+}
+
+.ent-header-v4 .ent-brand-accent {
+  background: linear-gradient(90deg, #38bdf8, #a78bfa, #34d399);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  font-weight: 800 !important;
+}
+
+/* Colores vivos por módulo en pestañas */
+.ent-header-v4 .ent-quick-nav-btn {
+  --tab-color: #38bdf8;
+  --tab-bg: rgba(56, 189, 248, 0.16);
+  color: #cbd5e1 !important;
+  gap: 6px !important;
+}
+.ent-header-v4 .ent-quick-nav-btn .ent-quick-icon {
+  color: var(--tab-color);
+  display: inline-flex;
+  align-items: center;
+}
+.ent-header-v4 .ent-accent-indigo  { --tab-color: #60a5fa; --tab-bg: rgba(96, 165, 250, 0.18); }
+.ent-header-v4 .ent-accent-emerald { --tab-color: #34d399; --tab-bg: rgba(52, 211, 153, 0.18); }
+.ent-header-v4 .ent-accent-violet  { --tab-color: #c084fc; --tab-bg: rgba(192, 132, 252, 0.18); }
+.ent-header-v4 .ent-accent-amber   { --tab-color: #fbbf24; --tab-bg: rgba(251, 191, 36, 0.18); }
+.ent-header-v4 .ent-accent-cyan    { --tab-color: #22d3ee; --tab-bg: rgba(34, 211, 238, 0.18); }
+.ent-header-v4 .ent-accent-orange  { --tab-color: #fb923c; --tab-bg: rgba(251, 146, 60, 0.18); }
+.ent-header-v4 .ent-accent-pink    { --tab-color: #f472b6; --tab-bg: rgba(244, 114, 182, 0.18); }
+
+.ent-header-v4 .ent-quick-nav-btn:hover {
+  background: var(--tab-bg) !important;
+  color: #ffffff !important;
+}
+.ent-header-v4 .ent-quick-nav-btn.active {
+  background: var(--tab-bg) !important;
+  color: #ffffff !important;
+}
+.ent-header-v4 .ent-quick-nav-btn.active::after {
+  background: var(--tab-color) !important;
+  height: 3px !important;
+  box-shadow: 0 0 10px var(--tab-color);
+}
+
+/* Badges inteligentes vivos dentro de cada pestaña */
+.ent-nav-smart-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  line-height: 1.35;
+  align-items: center;
+  justify-content: center;
+}
+.ent-nav-smart-badge.crit {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #ffffff;
+  box-shadow: 0 1px 6px rgba(239, 68, 68, 0.45);
+}
+.ent-nav-smart-badge.warn {
+  background: rgba(245, 158, 11, 0.24);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+}
+.ent-nav-smart-badge.ok {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+}
+.ent-nav-smart-badge.info {
+  background: rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+}
+
+/* Píldora inteligente de Foco Prioritario */
+.ent-smart-focus-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  transition: transform 0.15s ease, filter 0.15s ease;
+  white-space: nowrap;
+}
+.ent-smart-focus-pill:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+.ent-smart-focus-pill.is-crit {
+  background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+  border-color: rgba(254, 202, 202, 0.5);
+  box-shadow: 0 2px 12px rgba(239, 68, 68, 0.35);
+}
+.ent-smart-focus-pill.is-warn {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  border-color: rgba(253, 230, 138, 0.5);
+}
+.ent-smart-focus-pill.is-ok {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-color: rgba(167, 243, 208, 0.5);
+}
+.ent-smart-focus-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+}

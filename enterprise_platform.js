@@ -120,7 +120,7 @@
     activeModule: 'war_room',
     activeSubModule: null,
     sidebarCollapsed: false,
-    warRoomGestorFilter: 'Alejandro Coscolin',
+    warRoomGestorFilter: 'todos',
     warRoomTerritorioFilter: 'todos',
     warRoomAlertFilter: 'todos',
     warRoomAlertSearch: '',
@@ -1613,9 +1613,23 @@
       if (!root) return;
       const headerUser = this.getActiveHeaderUser();
 
+      const _rbacCan = (modId) => !window.SifuRBAC || !window.SifuRBAC.isAuthenticated() || window.SifuRBAC.canAccessModule(modId);
+      const _rbacIsAdmin = Boolean(window.SifuRBAC && window.SifuRBAC.canAccessAdmin && window.SifuRBAC.canAccessAdmin());
+      const _adminHref = window.location.hostname.endsWith('github.io') ? 'admin.html' : '/admin';
+      const _cleanUserName = String(headerUser.name || '').replace(/\s*\(Modo Local\)/i, '').trim() || headerUser.name;
+      const _quickNavItems = [
+        { id: 'war_room', label: 'Centro de Control', accent: 'indigo', title: 'Centro de Control Ejecutivo (War Room)' },
+        { id: 'operations', label: '1. Cartera', accent: 'emerald', title: 'Sección 1: Cartera Operativa (0801 BCN + 1701 GIR)' },
+        { id: 'sap_ho', label: '2. SAP HO', accent: 'violet', title: 'Sección 2: SAP S/4HANA HO Suite' },
+        { id: 'cmh', label: '3. CMH', accent: 'amber', title: 'Sección 3: Control Mensual de Horas' },
+        { id: 'time_tracking', label: '4. Control Horario', accent: 'cyan', title: 'Sección 4: Control Horario & Fichajes' },
+        { id: 'brigada_bcn', label: '5. Brigada BCN', accent: 'orange', title: 'Sección 5: Brigadas Barcelona' },
+        { id: 'censo_gestores', label: 'Censo', accent: 'pink', title: 'Censo por Gestor (10 Gestores)' }
+      ].filter(item => _rbacCan(item.id));
+
       root.innerHTML = `
-        <!-- TOP EXECUTIVE HEADER -->
-        <header class="ent-header">
+        <!-- TOP EXECUTIVE HEADER v4 (COLORIDO, PRÁCTICO E INTELIGENTE) -->
+        <header class="ent-header ent-header-v3 ent-header-v4">
           <div class="ent-header-left">
             <button class="ent-sidebar-toggle" id="ent-btn-toggle-sidebar" title="Alternar menú lateral">
               <span>☰</span>
@@ -1624,55 +1638,52 @@
               <img src="img/logo sifu.png" alt="Grupo SIFU" class="ent-logo-img">
               <div class="ent-brand-text">
                 <div class="ent-brand-title">
-                  SIFU ENTERPRISE
-                  <span class="ent-badge-suite">PLATAFORMA INTEGRAL</span>
-                </div>
-                <div class="ent-brand-subtitle">
-                  Delegación Barcelona (0801) &amp; Girona (1701) · SAP S/4HANA Gateway
+                  SIFU <span class="ent-brand-accent">ENTERPRISE</span>
+                  <span class="ent-badge-suite">BCN 0801 · GIR 1701</span>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="ent-header-center">
-            <div class="ent-header-quick-nav">
-              <button class="ent-quick-nav-btn ${EnterpriseState.activeModule === 'war_room' ? 'active' : ''}" data-nav-module="war_room" title="Centro de Control Ejecutivo (War Room)">
-                <span class="ent-quick-icon">${MODULE_ICONS_SVG.war_room}</span> Centro de Control
-              </button>
-              <button class="ent-quick-nav-btn ${EnterpriseState.activeModule === 'operations' ? 'active' : ''}" data-nav-module="operations" title="Sección 1: Cartera Operativa (0801 BCN + 1701 GIR)">
-                <span class="ent-quick-icon">${MODULE_ICONS_SVG.operations}</span> 1. Cartera Operativa
-              </button>
-              <button class="ent-quick-nav-btn ${EnterpriseState.activeModule === 'sap_ho' ? 'active' : ''}" data-nav-module="sap_ho" title="Sección 2: SAP S/4HANA HO Suite">
-                <span class="ent-quick-icon">${MODULE_ICONS_SVG.sap_ho}</span> 2. SAP HO
-              </button>
-              <button class="ent-quick-nav-btn ${EnterpriseState.activeModule === 'cmh' ? 'active' : ''}" data-nav-module="cmh" title="Sección 3: Control Mensual de Horas">
-                <span class="ent-quick-icon">${MODULE_ICONS_SVG.cmh}</span> 3. CMH
-              </button>
-              <button class="ent-quick-nav-btn ${EnterpriseState.activeModule === 'time_tracking' ? 'active' : ''}" data-nav-module="time_tracking" title="Sección 4: Control Horario & Fichajes">
-                <span class="ent-quick-icon">${MODULE_ICONS_SVG.time_tracking}</span> 4. Control Horario
-              </button>
-            </div>
+            <nav class="ent-header-quick-nav" aria-label="Navegación principal">
+              ${_quickNavItems.map(item => `
+                <button class="ent-quick-nav-btn ent-accent-${item.accent} ${EnterpriseState.activeModule === item.id ? 'active' : ''}" data-nav-module="${item.id}" title="${item.title}">
+                  <span class="ent-quick-icon">${MODULE_ICONS_SVG[item.id] || ''}</span>
+                  <span>${item.label}</span>
+                  <span class="ent-nav-smart-badge" id="ent-smart-badge-${item.id}" style="display:none;"></span>
+                </button>
+              `).join('')}
+            </nav>
             <div class="ent-global-search">
               <span class="ent-search-icon">🔍</span>
-              <input type="text" id="ent-search-input" placeholder="Buscar operario, DNI o centro (BCN + GIR)...">
+              <input type="text" id="ent-search-input" placeholder="Buscar operario, DNI o centro...">
+              <kbd class="ent-search-kbd" title="Abrir paleta rápida (Ctrl + K)" onclick="window.SifuRevolutionSuite && window.SifuRevolutionSuite.openCmdPalette && window.SifuRevolutionSuite.openCmdPalette()">Ctrl K</kbd>
             </div>
           </div>
 
           <div class="ent-header-right">
+            <button type="button" class="ent-smart-focus-pill" id="ent-smart-focus-btn" title="Ir directamente al foco operativo prioritario de hoy" onclick="SifuEnterprisePlatform.goToSmartFocus()">
+              <span class="ent-smart-focus-dot"></span>
+              <span id="ent-smart-focus-text">⚡ Analizando...</span>
+            </button>
+
             <div class="ent-telemetry-pill" title="Enlace en vivo con SAP S/4HANA (ZPS_HOPER_SRV)">
               <span class="ent-pulse-dot"></span>
-              <span id="ent-latency-display">SAP S/4HANA: ${EnterpriseState.sync.latencyMs}ms</span>
+              <span id="ent-latency-display">SAP Live</span>
             </div>
 
             <button class="ent-btn-sync-live" id="ent-btn-global-sync" title="Forzar sincronización inmediata">
               <span class="ent-sync-icon">🔄</span>
-              <span id="ent-sync-btn-text">SINCRONIZAR</span>
+              <span id="ent-sync-btn-text">Sync</span>
             </button>
+
+            ${_rbacIsAdmin ? `<a href="${_adminHref}" target="_blank" class="ent-btn-admin-quick" title="Abrir Panel de Administración">⚙️</a>` : ''}
 
             <div class="ent-user-chip" id="ent-header-user-chip" title="${escHtml(headerUser.tooltip)}">
               <div class="ent-user-avatar" id="ent-header-user-avatar">${escHtml(headerUser.initials)}</div>
               <div class="ent-user-details">
-                <div class="ent-user-name" id="ent-header-user-name">${escHtml(headerUser.name)}</div>
+                <div class="ent-user-name" id="ent-header-user-name">${escHtml(_cleanUserName)}</div>
                 <div class="ent-user-role" id="ent-header-user-role">${escHtml(headerUser.role)}</div>
               </div>
             </div>
@@ -1807,6 +1818,69 @@
         <!-- CONTENEDOR DE TOASTS -->
         <div class="ent-toast-container" id="ent-toast-box"></div>
       `;
+      setTimeout(() => this.updateSmartMenuBadges(), 350);
+    },
+
+    updateSmartMenuBadges() {
+      try {
+        const workers = (typeof DataAdapter !== 'undefined' && DataAdapter.getConsolidatedWorkers)
+          ? (DataAdapter.getConsolidatedWorkers() || [])
+          : [];
+        const setBadge = (id, text, level) => {
+          const el = document.getElementById(`ent-smart-badge-${id}`);
+          if (!el) return;
+          if (!text) {
+            el.style.display = 'none';
+            return;
+          }
+          el.textContent = text;
+          el.className = `ent-nav-smart-badge ${level || 'info'}`;
+          el.style.display = 'inline-flex';
+        };
+
+        let noFichados = 0;
+        let bajasIt = 0;
+        workers.forEach(w => {
+          const est = String(w.estado_hoy || w.estadoHoyGcalidad || '').toUpperCase();
+          const isB = Boolean(w.isBajaIT || w.en_baja || w.isBaja || est === 'BAJA_IT');
+          const isV = Boolean(w.isVacaciones || w.de_vacaciones || est === 'VACACIONES');
+          if (isB) bajasIt++;
+          else if (!isV && (est === 'NO_FICHADO' || est === 'DESCUBIERTO' || w.estado_semaforo === 'noficha')) noFichados++;
+        });
+
+        let cmhInc = 0;
+        if (window.CMHModule && typeof window.CMHModule.getIncidenciasCMH === 'function') {
+          try { cmhInc = Number(window.CMHModule.getIncidenciasCMH().total || 0); } catch (_) {}
+        }
+
+        setBadge('time_tracking', noFichados > 0 ? String(noFichados) : '', noFichados > 0 ? 'crit' : 'ok');
+        setBadge('operations', bajasIt > 0 ? `${bajasIt} IT` : '', bajasIt > 0 ? 'warn' : 'ok');
+        setBadge('cmh', cmhInc > 0 ? String(cmhInc) : '', cmhInc > 0 ? 'warn' : 'ok');
+        setBadge('censo_gestores', workers.length > 0 ? String(workers.length) : '', 'info');
+
+        const focusBtn = document.getElementById('ent-smart-focus-btn');
+        const focusTxt = document.getElementById('ent-smart-focus-text');
+        if (focusBtn && focusTxt) {
+          if (noFichados > 0) {
+            this._smartFocusTarget = { mod: 'time_tracking', sub: 'operarios' };
+            focusTxt.textContent = `⚡ ${noFichados} No Fichados`;
+            focusBtn.className = 'ent-smart-focus-pill is-crit';
+          } else if (cmhInc > 0) {
+            this._smartFocusTarget = { mod: 'cmh', sub: null };
+            focusTxt.textContent = `⚡ ${cmhInc} Incid. CMH`;
+            focusBtn.className = 'ent-smart-focus-pill is-warn';
+          } else {
+            this._smartFocusTarget = { mod: 'war_room', sub: null };
+            focusTxt.textContent = '✨ Operativa OK';
+            focusBtn.className = 'ent-smart-focus-pill is-ok';
+          }
+        }
+      } catch (_) {}
+    },
+
+    goToSmartFocus() {
+      const target = this._smartFocusTarget || { mod: 'war_room', sub: null };
+      this.switchModule(target.mod, target.sub);
     },
 
     renderSidebarItems() {
@@ -2048,6 +2122,9 @@
       document.querySelectorAll('.ent-quick-nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-nav-module') === moduleId);
       });
+      if (typeof this.updateSmartMenuBadges === 'function') {
+        requestAnimationFrame(() => this.updateSmartMenuBadges());
+      }
 
       const viewport = document.getElementById('ent-main-viewport');
       if (!viewport) return;
@@ -2865,7 +2942,7 @@
     renderModuleWarRoom(viewport) {
       const workers = this.getWarRoomBaseWorkers();
       const gestores = DataAdapter.getGestoresList();
-      const currentGestor = EnterpriseState.warRoomGestorFilter || 'Alejandro Coscolin';
+      const currentGestor = EnterpriseState.warRoomGestorFilter || 'todos';
       const currentTerr = EnterpriseState.warRoomTerritorioFilter || 'todos';
       const analytics = this.computeWarRoomAnalytics(workers, currentGestor, currentTerr);
       const scopeByGestor = currentGestor === 'todos' ? workers : workers.filter(w => w.gestor_corto === currentGestor || w.gestor_nombre === currentGestor || w.manager === currentGestor);
@@ -4021,7 +4098,8 @@
     // ========================================================================
     renderModuleOperations(viewport, subMode) {
       if (window.AppState) {
-        if (!window.AppState.gestorFilter) window.AppState.gestorFilter = '00062620';
+        const isSuperAdmin = !window.SifuRBAC || !window.SifuRBAC.isAuthenticated() || window.SifuRBAC.isUnrestricted();
+        if (!window.AppState.gestorFilter) window.AppState.gestorFilter = isSuperAdmin ? 'todos' : '00062620';
         window.AppState.sectorFilter = 'todos';
         if (subMode === 'urgencias' || subMode === 'guardia') {
           window.AppState.activeTab = 'guardia';

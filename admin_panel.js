@@ -236,6 +236,7 @@
           permission_ids: r.permission_ids || [],
           permission_codes: r.permission_codes || [],
           user_count: roleUserCount[r.id] || 0,
+          users_count: roleUserCount[r.id] || 0,
         })),
       };
     }
