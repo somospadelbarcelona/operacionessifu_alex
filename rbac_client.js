@@ -89,8 +89,9 @@
     const badge = document.getElementById('user-security-badge');
     if (badge) {
       const roleName = (state.roles[0] && state.roles[0].name) || state.roleCodes[0] || 'Usuario';
+      const adminUrl = window.location.hostname.endsWith('github.io') ? 'admin.html' : `${API_BASE}/admin`;
       const adminBtn = state.canAccessAdmin
-        ? `<a href="${API_BASE}/admin" target="_blank" style="background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700;text-decoration:none;">⚙️ Admin</a>`
+        ? `<a href="${adminUrl}" target="_blank" style="background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700;text-decoration:none;">⚙️ Admin</a>`
         : '';
       badge.innerHTML = `
         <div style="display:flex;align-items:center;gap:8px;font-family:Inter,system-ui,sans-serif;">
@@ -1053,7 +1054,7 @@
             <div style="color:#60a5fa;font-weight:600;margin-top:2px;">${esc(roleName)}</div>
             <div style="color:#94a3b8;font-size:10.5px;margin-top:4px;line-height:1.35;">${esc(scopeLabel)}</div>
             <div style="display:flex;gap:6px;margin-top:10px;">
-              ${state.canAccessAdmin ? `<a href="${API_BASE}/admin" target="_blank" style="flex:1;text-align:center;background:#0ea5e9;color:#0f172a;font-weight:800;padding:6px 8px;border-radius:7px;text-decoration:none;font-size:11px;">⚙️ Admin</a>` : ''}
+              ${state.canAccessAdmin ? `<a href="${window.location.hostname.endsWith('github.io') ? 'admin.html' : `${API_BASE}/admin`}" target="_blank" style="flex:1;text-align:center;background:#0ea5e9;color:#0f172a;font-weight:800;padding:6px 8px;border-radius:7px;text-decoration:none;font-size:11px;">⚙️ Admin</a>` : ''}
               <button onclick="window.SifuRBAC.logout()" style="flex:1;background:rgba(239,68,68,0.18);color:#fca5a5;border:1px solid rgba(239,68,68,0.35);padding:6px 8px;border-radius:7px;font-weight:700;cursor:pointer;font-size:11px;">Salir</button>
             </div>
           </div>
