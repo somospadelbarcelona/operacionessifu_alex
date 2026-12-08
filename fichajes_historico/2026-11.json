@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "fecha_sincronizacion": "08/12/2026, 21:46:54",
-  "generado_iso": "2026-12-08T21:46:54.210272",
+  "fecha_sincronizacion": "08/12/2026, 21:59:11",
+  "generado_iso": "2026-12-08T21:59:11.287805",
   "duracion_seg": 0.04,
   "mes_actual": "2026-11",
   "meses_disponibles": [
@@ -27,7 +27,7 @@
     "vacaciones": 167,
     "descanso_hoy": 359,
     "incidencias_hoy": 3,
-    "horas_mes_total": 41503.39
+    "horas_mes_total": 41507.6
   },
   "total_trabajadores": 683,
   "total_fichajes": 392,
@@ -5805,7 +5805,7 @@
                   "origen": "APP"
                 }
               ],
-              "horas_trabajadas": 0.41,
+              "horas_trabajadas": 0.62,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -5845,7 +5845,7 @@
           },
           "resumen": {
             "dias_trabajados": 16,
-            "horas_totales": 5.34,
+            "horas_totales": 5.55,
             "incidencias": 0
           }
         },
@@ -66024,7 +66024,7 @@
                   "origen": "APP"
                 }
               ],
-              "horas_trabajadas": 4.32,
+              "horas_trabajadas": 4.52,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -66054,7 +66054,7 @@
           },
           "resumen": {
             "dias_trabajados": 25,
-            "horas_totales": 173.83,
+            "horas_totales": 174.03,
             "incidencias": 0
           }
         },
@@ -70411,7 +70411,7 @@
                   "origen": "CTI"
                 }
               ],
-              "horas_trabajadas": 0,
+              "horas_trabajadas": 0.15,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -70442,7 +70442,7 @@
           },
           "resumen": {
             "dias_trabajados": 21,
-            "horas_totales": 8.23,
+            "horas_totales": 8.38,
             "incidencias": 0
           }
         },
@@ -75631,7 +75631,7 @@
                   "origen": "CTI"
                 }
               ],
-              "horas_trabajadas": 0.59,
+              "horas_trabajadas": 0.79,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -75651,7 +75651,7 @@
           },
           "resumen": {
             "dias_trabajados": 10,
-            "horas_totales": 0.59,
+            "horas_totales": 0.79,
             "incidencias": 0
           }
         },
@@ -209020,7 +209020,7 @@
                   "origen": "APP"
                 }
               ],
-              "horas_trabajadas": 0.43,
+              "horas_trabajadas": 0.63,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -209059,7 +209059,7 @@
           },
           "resumen": {
             "dias_trabajados": 23,
-            "horas_totales": 10.23,
+            "horas_totales": 10.43,
             "incidencias": 0
           }
         },
@@ -284327,7 +284327,7 @@
                   "origen": "APP"
                 }
               ],
-              "horas_trabajadas": 4.23,
+              "horas_trabajadas": 4.43,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -284357,7 +284357,7 @@
           },
           "resumen": {
             "dias_trabajados": 14,
-            "horas_totales": 7.16,
+            "horas_totales": 7.36,
             "incidencias": 0
           }
         },
@@ -288310,7 +288310,7 @@
                   "origen": "CTI"
                 }
               ],
-              "horas_trabajadas": 0.5,
+              "horas_trabajadas": 0.71,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -288331,7 +288331,7 @@
           },
           "resumen": {
             "dias_trabajados": 4,
-            "horas_totales": 0.5,
+            "horas_totales": 0.71,
             "incidencias": 0
           }
         },
@@ -313703,7 +313703,7 @@
                   "origen": "APP"
                 }
               ],
-              "horas_trabajadas": 12.74,
+              "horas_trabajadas": 12.95,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -313743,7 +313743,7 @@
           },
           "resumen": {
             "dias_trabajados": 25,
-            "horas_totales": 122.56,
+            "horas_totales": 122.77,
             "incidencias": 0
           }
         },
@@ -369488,7 +369488,7 @@
                   "origen": "CTI"
                 }
               ],
-              "horas_trabajadas": 4.4,
+              "horas_trabajadas": 4.6,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -369518,7 +369518,7 @@
           },
           "resumen": {
             "dias_trabajados": 12,
-            "horas_totales": 7.66,
+            "horas_totales": 7.86,
             "incidencias": 0
           }
         },
@@ -392311,7 +392311,7 @@
                   "origen": "CTI"
                 }
               ],
-              "horas_trabajadas": 0.49,
+              "horas_trabajadas": 0.69,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -392350,7 +392350,7 @@
           },
           "resumen": {
             "dias_trabajados": 20,
-            "horas_totales": 31.38,
+            "horas_totales": 31.58,
             "incidencias": 0
           }
         },
@@ -403706,7 +403706,7 @@
                   "origen": "APP"
                 }
               ],
-              "horas_trabajadas": 2.89,
+              "horas_trabajadas": 3.09,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -403737,7 +403737,7 @@
           },
           "resumen": {
             "dias_trabajados": 14,
-            "horas_totales": 3.95,
+            "horas_totales": 4.15,
             "incidencias": 0
           }
         },
@@ -441109,7 +441109,7 @@
                   "origen": "CTI"
                 }
               ],
-              "horas_trabajadas": 0.67,
+              "horas_trabajadas": 0.87,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -441130,7 +441130,7 @@
           },
           "resumen": {
             "dias_trabajados": 16,
-            "horas_totales": 16.22,
+            "horas_totales": 16.42,
             "incidencias": 0
           }
         },
@@ -462141,7 +462141,7 @@
                   "origen": "APP"
                 }
               ],
-              "horas_trabajadas": 0.17,
+              "horas_trabajadas": 0.37,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -462181,7 +462181,7 @@
           },
           "resumen": {
             "dias_trabajados": 24,
-            "horas_totales": 8.38,
+            "horas_totales": 8.58,
             "incidencias": 0
           }
         },
@@ -571679,7 +571679,7 @@
                   "origen": "APP"
                 }
               ],
-              "horas_trabajadas": 12.85,
+              "horas_trabajadas": 13.05,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -571719,7 +571719,7 @@
           },
           "resumen": {
             "dias_trabajados": 20,
-            "horas_totales": 121.64,
+            "horas_totales": 121.84,
             "incidencias": 0
           }
         },
@@ -577397,7 +577397,7 @@
                   "origen": "APP"
                 }
               ],
-              "horas_trabajadas": 4.45,
+              "horas_trabajadas": 4.66,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -577428,7 +577428,7 @@
           },
           "resumen": {
             "dias_trabajados": 19,
-            "horas_totales": 131.7,
+            "horas_totales": 131.91,
             "incidencias": 0
           }
         },
@@ -643713,7 +643713,7 @@
                   "origen": "APP"
                 }
               ],
-              "horas_trabajadas": 4.38,
+              "horas_trabajadas": 4.59,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -643744,7 +643744,7 @@
           },
           "resumen": {
             "dias_trabajados": 18,
-            "horas_totales": 21.04,
+            "horas_totales": 21.25,
             "incidencias": 0
           }
         },
@@ -667175,7 +667175,7 @@
                   "origen": "CTI"
                 }
               ],
-              "horas_trabajadas": 8.66,
+              "horas_trabajadas": 8.86,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -667206,7 +667206,7 @@
           },
           "resumen": {
             "dias_trabajados": 17,
-            "horas_totales": 38.63,
+            "horas_totales": 38.83,
             "incidencias": 0
           }
         },
@@ -716685,7 +716685,7 @@
                   "origen": "CTI"
                 }
               ],
-              "horas_trabajadas": 1.13,
+              "horas_trabajadas": 1.33,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -716716,7 +716716,7 @@
           },
           "resumen": {
             "dias_trabajados": 25,
-            "horas_totales": 19.47,
+            "horas_totales": 19.67,
             "incidencias": 0
           }
         },
@@ -723202,7 +723202,7 @@
                   "origen": "CTI"
                 }
               ],
-              "horas_trabajadas": 0.16,
+              "horas_trabajadas": 0.36,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -723233,7 +723233,7 @@
           },
           "resumen": {
             "dias_trabajados": 18,
-            "horas_totales": 28.76,
+            "horas_totales": 28.96,
             "incidencias": 0
           }
         },
@@ -744402,7 +744402,7 @@
                   "origen": "CTI"
                 }
               ],
-              "horas_trabajadas": 0.57,
+              "horas_trabajadas": 0.77,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -744422,7 +744422,7 @@
           },
           "resumen": {
             "dias_trabajados": 7,
-            "horas_totales": 6.59,
+            "horas_totales": 6.79,
             "incidencias": 0
           }
         },
@@ -774250,7 +774250,7 @@
                   "origen": "CTI"
                 }
               ],
-              "horas_trabajadas": 8.26,
+              "horas_trabajadas": 8.47,
               "estado": "EN_CURSO",
               "turno_previsto": null,
               "canal_preferente": "PORTAL",
@@ -774271,7 +774271,7 @@
           },
           "resumen": {
             "dias_trabajados": 9,
-            "horas_totales": 19.5,
+            "horas_totales": 19.71,
             "incidencias": 0
           }
         },

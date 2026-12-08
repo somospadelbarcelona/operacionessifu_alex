@@ -1353,11 +1353,10 @@
             if (prpid) allowedIds.add(prpid);
             if (pgn) allowedNames.add(pgn);
             if (p.id) allowedProjIds.add(String(p.id).trim().toUpperCase());
-            if (p.cliente) allowedClients.add(normR(p.cliente));
-            if (p.denominacion) allowedClients.add(normR(p.denominacion));
           }
         });
 
+        const isClientScopedOnly = Boolean(sc && sc.scope_type === 'ASSIGNED_CLIENTS');
         const nameList = Array.from(allowedNames).filter(Boolean).map(n => ({ n, w: n.split(' ').filter(x => x.length >= 4) }));
         const matchesGestorStr = (gStr) => {
           const gn = normR(gStr);
@@ -1380,10 +1379,12 @@
           if (matchesGestorStr(w.gestor_nombre || w.gestor_corto || w.manager || w.responsable_rrhh || '')) return true;
           const wProj = String(w.id_proyecto || w.proyecto || '').trim().toUpperCase();
           if (wProj && allowedProjIds.has(wProj)) return true;
-          const wCli = normR(w.cliente || '');
-          const wSrv = normR(w.servicio || w.centroServicio || '');
-          if (wCli && allowedClients.has(wCli)) return true;
-          if (wSrv && allowedClients.has(wSrv)) return true;
+          if (isClientScopedOnly && allowedClients.size > 0) {
+            const wCli = normR(w.cliente || '');
+            const wSrv = normR(w.servicio || w.centroServicio || '');
+            if (wCli && allowedClients.has(wCli)) return true;
+            if (wSrv && allowedClients.has(wSrv)) return true;
+          }
           return false;
         });
       }
@@ -1604,8 +1605,24 @@
       const roleEl = document.getElementById('ent-header-user-role');
       if (chip) chip.title = info.tooltip;
       if (avatarEl) avatarEl.textContent = info.initials;
-      if (nameEl) nameEl.textContent = info.name;
+      if (nameEl) nameEl.textContent = String(info.name || '').replace(/\s*\(Modo Local\)/i, '').trim() || info.name;
       if (roleEl) roleEl.textContent = info.role;
+
+      // Sincronizar pestañas visibles del menú superior con los permisos RBAC del usuario autenticado
+      if (window.SifuRBAC && window.SifuRBAC.isAuthenticated && window.SifuRBAC.isAuthenticated()) {
+        document.querySelectorAll('.ent-quick-nav-btn[data-nav-module]').forEach(btn => {
+          const mid = btn.getAttribute('data-nav-module');
+          const allowed = window.SifuRBAC.canAccessModule(mid);
+          btn.style.display = allowed ? '' : 'none';
+        });
+        const adminQuick = document.querySelector('.ent-btn-admin-quick');
+        if (adminQuick) {
+          adminQuick.style.display = (window.SifuRBAC.canAccessAdmin && window.SifuRBAC.canAccessAdmin()) ? '' : 'none';
+        }
+        if (typeof this.updateSmartMenuBadges === 'function') {
+          setTimeout(() => this.updateSmartMenuBadges(), 150);
+        }
+      }
     },
 
     renderMasterLayout() {
@@ -1848,27 +1865,32 @@
           else if (!isV && (est === 'NO_FICHADO' || est === 'DESCUBIERTO' || w.estado_semaforo === 'noficha')) noFichados++;
         });
 
+        const canMod = (mid) => !window.SifuRBAC || !window.SifuRBAC.isAuthenticated() || window.SifuRBAC.canAccessModule(mid);
         let cmhInc = 0;
-        if (window.CMHModule && typeof window.CMHModule.getIncidenciasCMH === 'function') {
+        if (canMod('cmh') && window.CMHModule && typeof window.CMHModule.getIncidenciasCMH === 'function') {
           try { cmhInc = Number(window.CMHModule.getIncidenciasCMH().total || 0); } catch (_) {}
         }
 
-        setBadge('time_tracking', noFichados > 0 ? String(noFichados) : '', noFichados > 0 ? 'crit' : 'ok');
-        setBadge('operations', bajasIt > 0 ? `${bajasIt} IT` : '', bajasIt > 0 ? 'warn' : 'ok');
-        setBadge('cmh', cmhInc > 0 ? String(cmhInc) : '', cmhInc > 0 ? 'warn' : 'ok');
-        setBadge('censo_gestores', workers.length > 0 ? String(workers.length) : '', 'info');
+        setBadge('time_tracking', canMod('time_tracking') && noFichados > 0 ? String(noFichados) : '', noFichados > 0 ? 'crit' : 'ok');
+        setBadge('operations', canMod('operations') && bajasIt > 0 ? `${bajasIt} IT` : '', bajasIt > 0 ? 'warn' : 'ok');
+        setBadge('cmh', canMod('cmh') && cmhInc > 0 ? String(cmhInc) : '', cmhInc > 0 ? 'warn' : 'ok');
+        setBadge('censo_gestores', canMod('censo_gestores') && workers.length > 0 ? String(workers.length) : '', 'info');
 
         const focusBtn = document.getElementById('ent-smart-focus-btn');
         const focusTxt = document.getElementById('ent-smart-focus-text');
         if (focusBtn && focusTxt) {
-          if (noFichados > 0) {
+          if (canMod('time_tracking') && noFichados > 0) {
             this._smartFocusTarget = { mod: 'time_tracking', sub: 'operarios' };
             focusTxt.textContent = `⚡ ${noFichados} No Fichados`;
             focusBtn.className = 'ent-smart-focus-pill is-crit';
-          } else if (cmhInc > 0) {
+          } else if (canMod('cmh') && cmhInc > 0) {
             this._smartFocusTarget = { mod: 'cmh', sub: null };
             focusTxt.textContent = `⚡ ${cmhInc} Incid. CMH`;
             focusBtn.className = 'ent-smart-focus-pill is-warn';
+          } else if (canMod('operations')) {
+            this._smartFocusTarget = { mod: 'operations', sub: 'todos' };
+            focusTxt.textContent = bajasIt > 0 ? `💼 ${bajasIt} Bajas IT` : '✨ Cartera OK';
+            focusBtn.className = bajasIt > 0 ? 'ent-smart-focus-pill is-warn' : 'ent-smart-focus-pill is-ok';
           } else {
             this._smartFocusTarget = { mod: 'war_room', sub: null };
             focusTxt.textContent = '✨ Operativa OK';

@@ -13596,6 +13596,18 @@
           "nombre": "JOSUE RAMON CASTILLO MOLINA",
           "dias_trabajados_mes": 1,
           "en_baja_hoy": false
+        },
+        {
+          "id": "00062828",
+          "nombre": "JOSUE RAMON CASTILLO MOLINA",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00062828",
+          "nombre": "JOSUE RAMON CASTILLO MOLINA",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         }
       ],
       "n_plantilla": 1,
@@ -13699,6 +13711,18 @@
           "vac_tomados": 13,
           "vac_totales": 13,
           "apoyo_externo": false
+        },
+        {
+          "id": "00062808",
+          "nombre": "SARAI PONCE MORENO",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00062808",
+          "nombre": "SARAI PONCE MORENO",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         },
         {
           "id": "00062808",
@@ -14329,6 +14353,42 @@
           "vac_tomados": 0,
           "vac_totales": 6,
           "apoyo_externo": false
+        },
+        {
+          "id": "00051151",
+          "nombre": "ALEXIA DOMINGUEZ MARSIÑACH",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
+        },
+        {
+          "id": "00066114",
+          "nombre": "CARLA MASSANELLAS SAURA",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00066939",
+          "nombre": "BLAS RAMON CARVAJAL AVENDAÑO",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00051151",
+          "nombre": "ALEXIA DOMINGUEZ MARSIÑACH",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
+        },
+        {
+          "id": "00066114",
+          "nombre": "CARLA MASSANELLAS SAURA",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00066939",
+          "nombre": "BLAS RAMON CARVAJAL AVENDAÑO",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         },
         {
           "id": "00051151",
@@ -16659,6 +16719,18 @@
           "nombre": "LAMYAA RAJEB",
           "dias_trabajados_mes": 1,
           "en_baja_hoy": false
+        },
+        {
+          "id": "00062365",
+          "nombre": "LAMYAA RAJEB",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00062365",
+          "nombre": "LAMYAA RAJEB",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         }
       ],
       "n_plantilla": 1,
@@ -16800,6 +16872,42 @@
           "vac_tomados": 6,
           "vac_totales": 6,
           "apoyo_externo": false
+        },
+        {
+          "id": "00040710",
+          "nombre": "JORGE LUIS RAMIREZ SALAS",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
+        },
+        {
+          "id": "00066993",
+          "nombre": "JOSE LUIS HERNANDEZ TORRES",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00047211",
+          "nombre": "JUAN BONADA GONZALEZ",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00040710",
+          "nombre": "JORGE LUIS RAMIREZ SALAS",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
+        },
+        {
+          "id": "00066993",
+          "nombre": "JOSE LUIS HERNANDEZ TORRES",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00047211",
+          "nombre": "JUAN BONADA GONZALEZ",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         },
         {
           "id": "00040710",
@@ -18657,6 +18765,18 @@
           "nombre": "MERCE PLANAS HERAS",
           "dias_trabajados_mes": 1,
           "en_baja_hoy": false
+        },
+        {
+          "id": "00029243",
+          "nombre": "MERCE PLANAS HERAS",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00029243",
+          "nombre": "MERCE PLANAS HERAS",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         }
       ],
       "n_plantilla": 1,
@@ -18760,6 +18880,18 @@
           "vac_tomados": 2,
           "vac_totales": 21,
           "apoyo_externo": false
+        },
+        {
+          "id": "00063866",
+          "nombre": "MOHAMMED ETTMALAH",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00063866",
+          "nombre": "MOHAMMED ETTMALAH",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         },
         {
           "id": "00063866",
@@ -19670,6 +19802,18 @@
           "nombre": "MOHAMED UAHLET",
           "dias_trabajados_mes": 1,
           "en_baja_hoy": false
+        },
+        {
+          "id": "00066736",
+          "nombre": "MOHAMED UAHLET",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00066736",
+          "nombre": "MOHAMED UAHLET",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         }
       ],
       "n_plantilla": 1,
@@ -19740,6 +19884,18 @@
           "vac_tomados": 14,
           "vac_totales": 24,
           "apoyo_externo": true
+        },
+        {
+          "id": "00063395",
+          "nombre": "CARMEN ALSINA MENA",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00063395",
+          "nombre": "CARMEN ALSINA MENA",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         },
         {
           "id": "00063395",
@@ -20440,6 +20596,18 @@
           "vac_tomados": 13,
           "vac_totales": 13,
           "apoyo_externo": false
+        },
+        {
+          "id": "00054220",
+          "nombre": "JOSE MANUEL GUTIERREZ PACHECO",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
+        },
+        {
+          "id": "00054220",
+          "nombre": "JOSE MANUEL GUTIERREZ PACHECO",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
         },
         {
           "id": "00054220",
@@ -21844,6 +22012,30 @@
           "nombre": "SAHIL SINGH ARORA",
           "dias_trabajados_mes": 1,
           "en_baja_hoy": false
+        },
+        {
+          "id": "00059393",
+          "nombre": "ERNESTO MALO HERRERO",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
+        },
+        {
+          "id": "00062813",
+          "nombre": "SAHIL SINGH ARORA",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00059393",
+          "nombre": "ERNESTO MALO HERRERO",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
+        },
+        {
+          "id": "00062813",
+          "nombre": "SAHIL SINGH ARORA",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         }
       ],
       "n_plantilla": 2,
@@ -22371,6 +22563,18 @@
           "nombre": "FIDEL CASTILLO CANAL",
           "dias_trabajados_mes": 1,
           "en_baja_hoy": true
+        },
+        {
+          "id": "00050904",
+          "nombre": "FIDEL CASTILLO CANAL",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
+        },
+        {
+          "id": "00050904",
+          "nombre": "FIDEL CASTILLO CANAL",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
         }
       ],
       "n_plantilla": 1,
@@ -22443,6 +22647,18 @@
           "vac_tomados": 0,
           "vac_totales": 18,
           "apoyo_externo": false
+        },
+        {
+          "id": "00061994",
+          "nombre": "MONICA LOPEZ CEBALLOS",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00061994",
+          "nombre": "MONICA LOPEZ CEBALLOS",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         },
         {
           "id": "00061994",
@@ -23388,6 +23604,18 @@
           "nombre": "JOSE MONTERO RODRIGUEZ",
           "dias_trabajados_mes": 1,
           "en_baja_hoy": false
+        },
+        {
+          "id": "00050972",
+          "nombre": "JOSE MONTERO RODRIGUEZ",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00050972",
+          "nombre": "JOSE MONTERO RODRIGUEZ",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         }
       ],
       "n_plantilla": 1,
@@ -23458,6 +23686,18 @@
           "vac_tomados": 18,
           "vac_totales": 18,
           "apoyo_externo": false
+        },
+        {
+          "id": "00064242",
+          "nombre": "MALIKA CHRIF",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00064242",
+          "nombre": "MALIKA CHRIF",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         },
         {
           "id": "00064242",
@@ -23982,6 +24222,18 @@
           "vac_tomados": 0,
           "vac_totales": 10,
           "apoyo_externo": false
+        },
+        {
+          "id": "00065951",
+          "nombre": "MONICA GALA SEGURA",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00065951",
+          "nombre": "MONICA GALA SEGURA",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         },
         {
           "id": "00065951",
@@ -26843,6 +27095,54 @@
           "nombre": "JOSEP MADI ARIZA",
           "dias_trabajados_mes": 1,
           "en_baja_hoy": false
+        },
+        {
+          "id": "00061213",
+          "nombre": "JUAN JOSE GARCIA MANZANEQUE",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
+        },
+        {
+          "id": "00063291",
+          "nombre": "IRENE MASSANET MASPOCH",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00000823",
+          "nombre": "JULIAN CANO GALLEGO",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
+        },
+        {
+          "id": "00066485",
+          "nombre": "JOSEP MADI ARIZA",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00061213",
+          "nombre": "JUAN JOSE GARCIA MANZANEQUE",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
+        },
+        {
+          "id": "00063291",
+          "nombre": "IRENE MASSANET MASPOCH",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00000823",
+          "nombre": "JULIAN CANO GALLEGO",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
+        },
+        {
+          "id": "00066485",
+          "nombre": "JOSEP MADI ARIZA",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         }
       ],
       "n_plantilla": 3,
@@ -26883,6 +27183,18 @@
       "ultima_imputacion": "2026-11-25",
       "dias_sin_imputar": 12,
       "plantilla": [
+        {
+          "id": "00010908",
+          "nombre": "MOHAMED BELLAHCEN",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00010908",
+          "nombre": "MOHAMED BELLAHCEN",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
         {
           "id": "00010908",
           "nombre": "MOHAMED BELLAHCEN",
@@ -27403,6 +27715,18 @@
           "vac_tomados": 22,
           "vac_totales": 25,
           "apoyo_externo": false
+        },
+        {
+          "id": "00054935",
+          "nombre": "NADIA IULIANA GOAGA SUCEVEANU",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00054935",
+          "nombre": "NADIA IULIANA GOAGA SUCEVEANU",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         },
         {
           "id": "00054935",
@@ -31146,6 +31470,90 @@
           "nombre": "JOSE MANUEL CARRERA MATEOS",
           "dias_trabajados_mes": 1,
           "en_baja_hoy": false
+        },
+        {
+          "id": "00060931",
+          "nombre": "CARLOS MARTINEZ VILANOVA",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
+        },
+        {
+          "id": "00060949",
+          "nombre": "CRISTIAN BRUNET MENDEZ",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00060952",
+          "nombre": "RAUL GONZALEZ EXPOSITO",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
+        },
+        {
+          "id": "00060930",
+          "nombre": "MANUEL QUESADA AGUDO",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00063897",
+          "nombre": "NIL BAZAN SERES",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00060932",
+          "nombre": "MARIANO SEQUERA VACAS",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00060933",
+          "nombre": "JOSE MANUEL CARRERA MATEOS",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00060931",
+          "nombre": "CARLOS MARTINEZ VILANOVA",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
+        },
+        {
+          "id": "00060949",
+          "nombre": "CRISTIAN BRUNET MENDEZ",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00060952",
+          "nombre": "RAUL GONZALEZ EXPOSITO",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
+        },
+        {
+          "id": "00060930",
+          "nombre": "MANUEL QUESADA AGUDO",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00063897",
+          "nombre": "NIL BAZAN SERES",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00060932",
+          "nombre": "MARIANO SEQUERA VACAS",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00060933",
+          "nombre": "JOSE MANUEL CARRERA MATEOS",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         }
       ],
       "n_plantilla": 9,
@@ -31327,6 +31735,18 @@
           "vac_tomados": 2,
           "vac_totales": 22,
           "apoyo_externo": false
+        },
+        {
+          "id": "00062782",
+          "nombre": "LAURA PARDILLO LOPEZ",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
+        },
+        {
+          "id": "00062782",
+          "nombre": "LAURA PARDILLO LOPEZ",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": true
         },
         {
           "id": "00062782",
@@ -32270,6 +32690,18 @@
           "nombre": "MARIA MOLINA PEREZ",
           "dias_trabajados_mes": 1,
           "en_baja_hoy": false
+        },
+        {
+          "id": "00019144",
+          "nombre": "MARIA MOLINA PEREZ",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00019144",
+          "nombre": "MARIA MOLINA PEREZ",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
         }
       ],
       "n_plantilla": 1,
@@ -32410,6 +32842,18 @@
       "ultima_imputacion": null,
       "dias_sin_imputar": null,
       "plantilla": [
+        {
+          "id": "00067261",
+          "nombre": "ANTONIO REY PEREZ",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
+        {
+          "id": "00067261",
+          "nombre": "ANTONIO REY PEREZ",
+          "dias_trabajados_mes": 1,
+          "en_baja_hoy": false
+        },
         {
           "id": "00067261",
           "nombre": "ANTONIO REY PEREZ",

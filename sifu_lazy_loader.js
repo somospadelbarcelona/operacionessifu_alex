@@ -101,8 +101,8 @@
         return ['cmh'];
       case 'war_room':
       case 'censo_gestores':
-        return ['carteras', 'fichajes_contraste'];
       case 'operations':
+        return ['carteras', 'fichajes_contraste'];
       case 'estudio_economico':
       case 'clientes':
         return ['carteras'];
