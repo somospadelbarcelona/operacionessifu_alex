@@ -158,7 +158,7 @@ def get_scoped_control_horario(
 ):
     """
     Módulo 4 - Control Horario.
-    Solo accesible para roles con time_tracking:view (Admin, Coordinador, Gestor de Servicios).
+    Habilitado para todos los roles autenticados con time_tracking:view (acotado al alcance RBAC de cada cuenta).
     """
     effective_gestor = enforce_gestor_access(ctx, gestor)
     conn = get_conn()

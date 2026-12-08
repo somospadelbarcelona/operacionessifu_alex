@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-07T13:39:39",
+  "updated_at": "2026-12-08T22:35:59",
   "modules": [
     {
       "code": "war_room",
@@ -475,7 +475,7 @@
       "id": "role_basic_manager",
       "code": "BASIC_MANAGER",
       "name": "Gestor Básico",
-      "description": "Acceso operativo simplificado a sus clientes asignados y trabajadores vinculados (M1 y M5). Sin Control Horario.",
+      "description": "Acceso operativo simplificado a sus clientes asignados y trabajadores vinculados (M1, M4 Control Horario y M5).",
       "default_scope_type": "ASSIGNED_CLIENTS",
       "is_system": 1,
       "priority": 40,
@@ -483,34 +483,50 @@
         "perm_2d6f140e5c9d",
         "perm_3d0189c94b19",
         "perm_42cc0d61fb29",
+        "perm_44e79ecaf07d",
+        "perm_8e9422f6c097",
         "perm_af7accba63c3",
-        "perm_c5fccd18bf6a"
+        "perm_c5fccd18bf6a",
+        "perm_edf0e2d00286",
+        "perm_f047c626b8f4"
       ],
       "permission_codes": [
         "operations:edit",
         "brigada_bcn:view",
         "brigada_bcn:create",
+        "time_tracking:edit",
+        "time_tracking:create",
         "brigada_bcn:edit",
-        "operations:view"
+        "operations:view",
+        "time_tracking:view",
+        "time_tracking:export"
       ]
     },
     {
       "id": "role_supervisor",
       "code": "SUPERVISOR",
       "name": "Supervisor",
-      "description": "Acceso exclusivo para supervisión operativa en Módulo 5 - Brigada BCN.",
+      "description": "Acceso operativo en Módulo 4 - Control Horario y Módulo 5 - Brigada BCN.",
       "default_scope_type": "BRIGADA_ONLY",
       "is_system": 1,
       "priority": 20,
       "permission_ids": [
         "perm_3d0189c94b19",
         "perm_42cc0d61fb29",
-        "perm_af7accba63c3"
+        "perm_44e79ecaf07d",
+        "perm_8e9422f6c097",
+        "perm_af7accba63c3",
+        "perm_edf0e2d00286",
+        "perm_f047c626b8f4"
       ],
       "permission_codes": [
         "brigada_bcn:view",
         "brigada_bcn:create",
-        "brigada_bcn:edit"
+        "time_tracking:edit",
+        "time_tracking:create",
+        "brigada_bcn:edit",
+        "time_tracking:view",
+        "time_tracking:export"
       ]
     }
   ],

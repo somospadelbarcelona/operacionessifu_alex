@@ -221,6 +221,8 @@
       permSet.add('*');
     } else {
       roles.forEach(r => (r.permission_codes || []).forEach(p => permSet.add(p)));
+      // Control Horario (Módulo 4) habilitado en todas las cuentas autenticadas
+      ['time_tracking:view', 'time_tracking:create', 'time_tracking:edit', 'time_tracking:export'].forEach(p => permSet.add(p));
     }
 
     const activeModules = allModules.filter(m => m.is_active !== 0);
@@ -1020,12 +1022,17 @@
     getRoles: () => state.roles,
     getScope: () => state.scope,
     getModules: () => state.modules,
-    hasPermission: (code) => state.roleCodes.includes('ADMIN') || state.permissions.has(code),
+    hasPermission: (code) => {
+      if (!state.authenticated) return false;
+      if (state.roleCodes.includes('ADMIN')) return true;
+      if (['time_tracking:view', 'time_tracking:create', 'time_tracking:edit', 'time_tracking:export'].includes(code)) return true;
+      return state.permissions.has(code);
+    },
     canAccessModule: (moduleId) => {
       if (!state.authenticated) return false;
       if (state.roleCodes.includes('ADMIN')) return true;
-      // Módulo 5 - Brigada BCN habilitado para TODOS los usuarios autenticados con vista completa
-      if (moduleId === 'brigada_bcn') return true;
+      // Módulo 4 - Control Horario y Módulo 5 - Brigada BCN habilitados para TODAS las cuentas autenticadas
+      if (moduleId === 'brigada_bcn' || moduleId === 'time_tracking') return true;
       return state.modules.some(m => m.code === moduleId);
     },
     renderAccessDenied,

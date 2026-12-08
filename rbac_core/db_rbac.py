@@ -113,23 +113,25 @@ DEFAULT_ROLES = [
     {
         "code": "BASIC_MANAGER",
         "name": "Gestor Básico",
-        "description": "Acceso operativo simplificado a sus clientes asignados y trabajadores vinculados (M1 y M5). Sin Control Horario.",
+        "description": "Acceso operativo simplificado a sus clientes asignados y trabajadores vinculados (M1, M4 Control Horario y M5).",
         "default_scope_type": "ASSIGNED_CLIENTS",
         "is_system": 1,
         "priority": 40,
         "permissions": [
             "operations:view", "operations:edit",
+            "time_tracking:view", "time_tracking:create", "time_tracking:edit", "time_tracking:export",
             "brigada_bcn:view", "brigada_bcn:create", "brigada_bcn:edit",
         ],
     },
     {
         "code": "SUPERVISOR",
         "name": "Supervisor",
-        "description": "Acceso exclusivo para supervisión operativa en Módulo 5 - Brigada BCN.",
+        "description": "Acceso operativo en Módulo 4 - Control Horario y Módulo 5 - Brigada BCN.",
         "default_scope_type": "BRIGADA_ONLY",
         "is_system": 1,
         "priority": 20,
         "permissions": [
+            "time_tracking:view", "time_tracking:create", "time_tracking:edit", "time_tracking:export",
             "brigada_bcn:view", "brigada_bcn:create", "brigada_bcn:edit",
         ],
     },
@@ -337,6 +339,23 @@ def init_rbac_db(conn: sqlite3.Connection) -> None:
                         (rid, pid),
                     )
         role_code_to_id[r_def["code"]] = rid
+
+    # 3b. Garantizar Módulo 4 (Control Horario) habilitado en TODOS los roles existentes
+    tt_universal_perms = [
+        "time_tracking:view",
+        "time_tracking:create",
+        "time_tracking:edit",
+        "time_tracking:export",
+    ]
+    all_role_rows = cur.execute("SELECT id FROM roles").fetchall()
+    for (rid_any,) in all_role_rows:
+        for p_code in tt_universal_perms:
+            pid = perm_code_to_id.get(p_code)
+            if pid:
+                cur.execute(
+                    "INSERT OR IGNORE INTO role_permissions (role_id, permission_id) VALUES (?, ?)",
+                    (rid_any, pid),
+                )
 
     # 4. Seed de usuario Administrador inicial (solo si no existe ningún usuario aún)
     user_count = cur.execute("SELECT COUNT(*) FROM users").fetchone()[0]

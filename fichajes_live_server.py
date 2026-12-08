@@ -468,9 +468,18 @@ class FichajesLiveHandler(http.server.SimpleHTTPRequestHandler):
         if clean_path == "/api/fichajes":
             query_str = self.path.split("?")[1] if "?" in self.path else ""
             target_file = JSON_FILE
+            bcn_12_hist = os.path.join(BASE_DIR, "fichajes_historico", "2026-12.json")
+            bcn_12 = os.path.join(BASE_DIR, "ho_diciembre_real.json")
             bcn_11 = os.path.join(BASE_DIR, "ho_noviembre_real.json")
             bcn_fc = os.path.join(BASE_DIR, "fichajes_contraste_bcn.json")
-            if ("2026-11" in query_str or "noviembre" in query_str.lower()) and os.path.exists(bcn_11):
+            if "2026-12" in query_str or "diciembre" in query_str.lower():
+                if os.path.exists(bcn_12):
+                    target_file = bcn_12
+                elif os.path.exists(bcn_12_hist):
+                    target_file = bcn_12_hist
+                elif os.path.exists(bcn_fc):
+                    target_file = bcn_fc
+            elif ("2026-11" in query_str or "noviembre" in query_str.lower()) and os.path.exists(bcn_11):
                 target_file = bcn_11
             elif ("0801" in query_str or "bcn" in query_str.lower() or "barcelona" in query_str.lower()) and os.path.exists(bcn_fc):
                 target_file = bcn_fc

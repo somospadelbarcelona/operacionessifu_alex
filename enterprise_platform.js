@@ -15,7 +15,29 @@
   // Helper de fechas dinámico para sincronización en tiempo real
   const _dateNow = new Date();
   const _initDayStr = String(_dateNow.getDate()).padStart(2, '0');
-  const _initMonthStr = (typeof window !== 'undefined' && window.FICHAJES_CONTRASTE_PAYLOAD && window.FICHAJES_CONTRASTE_PAYLOAD.mes_actual) ? window.FICHAJES_CONTRASTE_PAYLOAD.mes_actual : '2026-10';
+  const _initMonthStr = (typeof window !== 'undefined' && window.FICHAJES_CONTRASTE_PAYLOAD && window.FICHAJES_CONTRASTE_PAYLOAD.mes_actual) ? window.FICHAJES_CONTRASTE_PAYLOAD.mes_actual : '2026-12';
+  const TRACKED_MONTHS = ['2026-10', '2026-11', '2026-12'];
+  const DEFAULT_ACTIVE_MONTH = '2026-12';
+
+  function normFastStr(val) {
+    return String(val || '').toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function formatMonthFull(m) {
+    if (m === '2026-12') return 'Diciembre 2026';
+    if (m === '2026-11') return 'Noviembre 2026';
+    if (m === '2026-10') return 'Octubre 2026';
+    if (m === 'all_history') return 'Histórico Continuo (Oct + Nov + Dic)';
+    return m || 'Diciembre 2026';
+  }
+
+  function formatMonthShort(m) {
+    if (m === '2026-12') return 'Dic 2026';
+    if (m === '2026-11') return 'Nov 2026';
+    if (m === '2026-10') return 'Oct 2026';
+    if (m === 'all_history') return 'Histórico';
+    return m || 'Dic 2026';
+  }
 
   function getSystemDateInfo() {
     const now = new Date();
@@ -130,8 +152,16 @@
     })(),
     warRoomAutonomousLog: [],
     warRoomLastCycleTs: null,
-    selectedMonth: '2026-11', // Noviembre 2026 en curso (con trazabilidad continua desde Octubre)
-    availableMonths: ['2026-11', '2026-10', 'all_history'],
+    selectedMonth: DEFAULT_ACTIVE_MONTH, // Diciembre 2026 en curso (con trazabilidad continua desde Octubre y Noviembre)
+    availableMonths: ['2026-12', '2026-11', '2026-10', 'all_history'],
+    _timeCacheVersion: 1,
+    _timeCache: {
+      telemetryKey: null,
+      processed: null,
+      lastTelemetryChartKey: null,
+      monthActivityKey: null,
+      monthActivity: null
+    },
     
     // Sub-pestañas operativas
     timeViewMode: 'audit', // 'audit' (Multi-Mes con 7 reglas) | 'live' (Visor en vivo gcalidad)
@@ -546,6 +576,7 @@
       });
 
       // Intentar enriquecer en vivo con port 5006 solo en entorno local
+      let _liveUpdated = false;
       if (isLocalHost) try {
         const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
         const timer = controller ? setTimeout(() => controller.abort(), 1800) : null;
@@ -559,6 +590,7 @@
           const json = await response5006.json();
           const liveList = json ? (json.data || json.records || json.trabajadores) : null;
           if (Array.isArray(liveList)) {
+            _liveUpdated = true;
             EnterpriseState.sync.status = 'online';
             EnterpriseState.sync.sapStatus = 'online';
             liveList.forEach(liveW => {
@@ -608,7 +640,8 @@
       return {
         mes_actual: month,
         total_trabajadores: consolidated.length,
-        trabajadores: consolidated
+        trabajadores: consolidated,
+        _liveUpdated
       };
     },
 
@@ -619,6 +652,14 @@
       this._consolidatedCache = null;
       this._consolidatedCacheKey = '';
       this._bajasLookupCache = null;
+      EnterpriseState._timeCacheVersion = (EnterpriseState._timeCacheVersion || 0) + 1;
+      if (EnterpriseState._timeCache) {
+        EnterpriseState._timeCache.telemetryKey = null;
+        EnterpriseState._timeCache.processed = null;
+        EnterpriseState._timeCache.lastTelemetryChartKey = null;
+        EnterpriseState._timeCache.monthActivityKey = null;
+        EnterpriseState._timeCache.monthActivity = null;
+      }
     },
 
     _buildBajasLookup() {
@@ -1047,12 +1088,16 @@
             }
           } else {
             const keyH = validDniH ? dniH : `HO_${gResolved.id}_${idH || idx}`;
+            const cMatch = (validDniH && contrastMap.get(dniH)) || (idH && idH !== '00000000' ? contrastIdMap.get(idH) : null) || (validDniH && novMap.get(dniH)) || null;
+            const uMatch = (validDniH && unifiedMap.get(dniH)) || null;
+            const rawList = (validDniH && rawPunchesMap.get(dniH)) || (idH && rawPunchesCodMap.get(idH)) || [];
+            const srcMeses = (cMatch && cMatch.meses) || (uMatch && uMatch.meses) || { '2026-11': { dias: {}, resumen: { horas_totales: 0, dias_trabajados: 0 } } };
             const newW = {
               id: idH || `HO_${idx}`,
               id_empleado: idH || `HO_${idx}`,
               nombre: hw.nombre || `Operario ${gResolved.nombre_corto}`,
               dni: validDniH ? dniH : 'N/D (SAP HO)',
-              servicio: hw.proyecto_principal_nombre || hw.cliente_principal || (isGirH ? 'Servicio Girona (1701)' : 'Servicio Barcelona (0801)'),
+              servicio: hw.proyecto_principal_nombre || hw.cliente_principal || (cMatch && cMatch.servicio) || (isGirH ? 'Servicio Girona (1701)' : 'Servicio Barcelona (0801)'),
               sector: isGirH ? 'SERVICIOS GIRONA' : 'LIMPIEZA',
               es_brigada: false,
               fin_suplencia: false,
@@ -1070,22 +1115,22 @@
               es_girona: isGirH,
               sociedad: hw.sociedad || 'SIFU, S.L.',
               contrato: Number(hw.horas_semana || 0) * 4.33,
-              consumidas: 0,
-              horas_mes: 0,
-              dias_fichados: 0,
-              ultimo_fichaje: null,
-              estado_hoy: hw.en_baja ? 'BAJA_IT' : (hw.de_vacaciones ? 'VACACIONES' : (hw.estado_hoy || 'DESCANSO')),
-              estadoHoyGcalidad: hw.estado_hoy || 'DESCANSO',
+              consumidas: Number((cMatch && cMatch.horas_mes) || 0),
+              horas_mes: Number((cMatch && cMatch.horas_mes) || 0),
+              dias_fichados: Number((cMatch && cMatch.dias_fichados) || 0),
+              ultimo_fichaje: (cMatch && cMatch.ultimo_fichaje) || null,
+              estado_hoy: hw.en_baja ? 'BAJA_IT' : (hw.de_vacaciones ? 'VACACIONES' : ((cMatch && cMatch.estado_hoy) || hw.estado_hoy || 'DESCANSO')),
+              estadoHoyGcalidad: (cMatch && cMatch.estado_hoy) || hw.estado_hoy || 'DESCANSO',
               isBaja: !!hw.en_baja,
               isBajaIT: !!hw.en_baja,
               isVacaciones: !!hw.de_vacaciones,
-              horario_habitual: hw.horario_habitual || '',
-              meses: { '2026-11': { dias: {}, resumen: { horas_totales: 0, dias_trabajados: 0 } } },
-              fichajes: [],
-              total_fichajes_reales: 0,
-              calendar_days: null,
+              horario_habitual: hw.horario_habitual || (cMatch && cMatch.horario_habitual) || '',
+              meses: srcMeses,
+              fichajes: (cMatch && cMatch.fichajes) || rawList || [],
+              total_fichajes_reales: Number((cMatch && cMatch.total_fichajes_reales) || rawList.length || 0),
+              calendar_days: (cMatch && cMatch.calendar_days) || null,
               diagnostico: hw.en_baja ? '🩺 BAJA MÉDICA IT EN SAP' : (hw.de_vacaciones ? '🏖️ VACACIONES EN HO' : `Cartera ${gResolved.nombre_corto} (SAP HO)`),
-              source: 'ho_carteras_sync'
+              source: cMatch ? 'ho_carteras_contraste' : 'ho_carteras_sync'
             };
             workersMap.set(keyH, newW);
             if (idH && idH !== '00000000') workersById.set(idH, newW);
@@ -1180,13 +1225,97 @@
         if (stored) userRegs = JSON.parse(stored);
       } catch (e) {}
 
-      // Generar y consolidar calendario real de Noviembre (sin inventar marcajes ficticios)
+      // Generar y consolidar calendario real de Noviembre y Diciembre (sin inventar marcajes ficticios)
       const now = new Date();
       const currentDay = now.getDate();
+      const currentMonthStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+      const ensureMonthCalendar = (w, targetM, daysCount) => {
+        const diasObj = (w.meses[targetM] && w.meses[targetM].dias) ? w.meses[targetM].dias : {};
+        const hasReal = Object.keys(diasObj).length > 0;
+        if (!w.meses[targetM] || !hasReal) {
+          w.meses[targetM] = {
+            dias: diasObj,
+            resumen: {
+              horas_totales: (w.meses[targetM] && w.meses[targetM].resumen && w.meses[targetM].resumen.horas_totales) || 0,
+              dias_trabajados: (w.meses[targetM] && w.meses[targetM].resumen && w.meses[targetM].resumen.dias_trabajados) || 0
+            }
+          };
+
+          const isBaja = w.isBaja || w.isBajaIT || w.en_baja || w.estado_hoy === 'BAJA_IT';
+          const isVac = w.isVacaciones || w.estado_hoy === 'VACACIONES';
+          const isSinTurno = w.fin_suplencia || w.sin_cuadrante_activo || w.estado_hoy === 'SIN_TURNO_ASIGNADO' || w.posible_baja_empresa;
+          const isFutureMonth = targetM > currentMonthStr;
+          const isCurMonth = targetM === currentMonthStr;
+
+          for (let d = 1; d <= daysCount; d++) {
+            const dStr = String(d).padStart(2, '0');
+            if (w.meses[targetM].dias[dStr]) continue;
+
+            if (isSinTurno) {
+              w.meses[targetM].dias[dStr] = {
+                estado: 'SIN_TURNO_ASIGNADO',
+                horas_trabajadas: 0,
+                horaEntrada: '--:--',
+                horaSalida: '--:--',
+                marcajes: [],
+                canal: '⚪ Cuadrante'
+              };
+            } else if (isBaja) {
+              w.meses[targetM].dias[dStr] = {
+                estado: 'BAJA_IT',
+                horas_trabajadas: 0,
+                horaEntrada: '--:--',
+                horaSalida: '--:--',
+                marcajes: [],
+                canal: '🩺 SAP IT'
+              };
+            } else if (isVac) {
+              w.meses[targetM].dias[dStr] = {
+                estado: 'VACACIONES',
+                horas_trabajadas: 0,
+                horaEntrada: '--:--',
+                horaSalida: '--:--',
+                marcajes: [],
+                canal: '🏖️ HO Plan'
+              };
+            } else if (isFutureMonth || (isCurMonth && d > currentDay)) {
+              w.meses[targetM].dias[dStr] = {
+                estado: 'PLANIFICADO',
+                horas_trabajadas: 0,
+                horaEntrada: '--:--',
+                horaSalida: '--:--',
+                marcajes: [],
+                canal: '⚪ Cuadrante'
+              };
+            } else {
+              w.meses[targetM].dias[dStr] = {
+                estado: 'DESCANSO',
+                horas_trabajadas: 0,
+                horaEntrada: '--:--',
+                horaSalida: '--:--',
+                marcajes: [],
+                canal: w.es_girona ? '📋 Cuadrante HO' : '⚪ Cuadrante'
+              };
+            }
+          }
+        }
+      };
 
       workers.forEach(w => {
         w.meses = w.meses || {};
         w.fichajes = w.fichajes || [];
+
+        // Pre-normalización de campos para filtrado instantáneo en Control Horario
+        w._normGestorId = (w.gestor_id || '').toLowerCase().trim();
+        w._normGestorCorto = normFastStr(w.gestor_corto);
+        w._normGestorNombre = normFastStr(w.gestor_nombre || w.manager);
+        w._normSearch = `${w.nombre || ''} ${w.dni || ''} ${w.servicio || ''} ${w.gestor_nombre || ''} ${w.gestor_corto || ''}`.toLowerCase();
+        w._normOperario = `${w.nombre || ''} ${w.dni || ''} ${w.id_empleado || ''}`.toLowerCase();
+        w._normServicio = `${w.servicio || ''} ${w.sector || ''}`.toLowerCase();
+        w._sectorUp = (w.sector || '').toUpperCase();
+        w._isGirona = Boolean(w.es_girona || (w.delegacion && w.delegacion.includes('1701')));
+        w._isBrigada = /BRIGADA/i.test(`${w.tipo_servicio || ''} ${w.sector || ''} ${w.servicio || ''} ${w.cliente || ''} ${w.centroServicio || ''}`);
 
         // 1. Asegurar mes de Octubre (2026-10)
         if (!w.meses['2026-10']) {
@@ -1199,75 +1328,9 @@
           };
         }
 
-        // 2. Asegurar estructura del mes de Noviembre (2026-11) sin fabricar marcajes falsos por hash
-        const novDiasObj = (w.meses['2026-11'] && w.meses['2026-11'].dias) ? w.meses['2026-11'].dias : {};
-        const hasNovReal = Object.keys(novDiasObj).length > 0;
-        if (!w.meses['2026-11'] || !hasNovReal) {
-          w.meses['2026-11'] = {
-            dias: novDiasObj,
-            resumen: {
-              horas_totales: (w.meses['2026-11'] && w.meses['2026-11'].resumen && w.meses['2026-11'].resumen.horas_totales) || 0,
-              dias_trabajados: (w.meses['2026-11'] && w.meses['2026-11'].resumen && w.meses['2026-11'].resumen.dias_trabajados) || 0
-            }
-          };
-
-          const isBaja = w.isBaja || w.isBajaIT || w.en_baja || w.estado_hoy === 'BAJA_IT';
-          const isVac = w.isVacaciones || w.estado_hoy === 'VACACIONES';
-          const isSinTurno = w.fin_suplencia || w.sin_cuadrante_activo || w.estado_hoy === 'SIN_TURNO_ASIGNADO' || w.posible_baja_empresa;
-          const daysInNov = 30;
-
-          for (let d = 1; d <= daysInNov; d++) {
-            const dStr = String(d).padStart(2, '0');
-            if (w.meses['2026-11'].dias[dStr]) continue;
-
-            if (isSinTurno) {
-              w.meses['2026-11'].dias[dStr] = {
-                estado: 'SIN_TURNO_ASIGNADO',
-                horas_trabajadas: 0,
-                horaEntrada: '--:--',
-                horaSalida: '--:--',
-                marcajes: [],
-                canal: '⚪ Cuadrante'
-              };
-            } else if (isBaja) {
-              w.meses['2026-11'].dias[dStr] = {
-                estado: 'BAJA_IT',
-                horas_trabajadas: 0,
-                horaEntrada: '--:--',
-                horaSalida: '--:--',
-                marcajes: [],
-                canal: '🩺 SAP IT'
-              };
-            } else if (isVac) {
-              w.meses['2026-11'].dias[dStr] = {
-                estado: 'VACACIONES',
-                horas_trabajadas: 0,
-                horaEntrada: '--:--',
-                horaSalida: '--:--',
-                marcajes: [],
-                canal: '🏖️ HO Plan'
-              };
-            } else if (d > currentDay) {
-              w.meses['2026-11'].dias[dStr] = {
-                estado: 'PLANIFICADO',
-                horas_trabajadas: 0,
-                horaEntrada: '--:--',
-                horaSalida: '--:--',
-                marcajes: [],
-                canal: '⚪ Cuadrante'
-              };
-            } else {
-              w.meses['2026-11'].dias[dStr] = {
-                estado: 'DESCANSO',
-                horas_trabajadas: 0,
-                horaEntrada: '--:--',
-                horaSalida: '--:--',
-                marcajes: [],
-                canal: w.es_girona ? '📋 Cuadrante HO' : '⚪ Cuadrante'
-              };
-            }
-          }
-        }
+        // 2. Asegurar estructura de Noviembre (2026-11) y Diciembre (2026-12) sin fabricar marcajes falsos
+        ensureMonthCalendar(w, '2026-11', 30);
+        ensureMonthCalendar(w, '2026-12', 31);
 
         // 3. Aplicar regularizaciones auditadas que el usuario haya hecho (soporta múltiples fechas por trabajador)
         const dniClean = (w.dni || '').toUpperCase().trim();
@@ -1336,35 +1399,9 @@
         if (sc && Array.isArray(sc.allowed_gestor_names)) sc.allowed_gestor_names.forEach(x => { if (x) allowedNames.add(normR(x)); });
         if (sc && Array.isArray(sc.allowed_clients)) sc.allowed_clients.forEach(x => { if (x) allowedClients.add(normR(x)); });
 
-        // Enriquecer con nombres de gestor y clientes/proyectos propios desde HO_CARTERAS_PAYLOAD
-        const hoProjs = Array.isArray(_hoPayload.proyectos) ? _hoPayload.proyectos : [];
-        const allowedProjIds = new Set();
-        hoProjs.forEach(p => {
-          if (!p) return;
-          const pgid = String(p.gestor_id || '').trim();
-          const prpid = String(p.id_responsable_proyecto || '').trim();
-          const pgn = normR(p.gestor_nombre || p.gestor_corto || '');
-          const matchById = (pgid && allowedIds.has(pgid)) || (prpid && allowedIds.has(prpid));
-          let matchByName = false;
-          if (!matchById && pgn) {
-            for (const an of allowedNames) {
-              const aw = an.split(' ').filter(x => x.length >= 4);
-              const pw = pgn.split(' ').filter(x => x.length >= 4);
-              if (pgn.includes(an) || an.includes(pgn) || (aw.length >= 2 && aw.filter(x => pw.includes(x)).length >= 2)) {
-                matchByName = true;
-                break;
-              }
-            }
-          }
-          if (matchById || matchByName) {
-            if (pgid) allowedIds.add(pgid);
-            if (prpid) allowedIds.add(prpid);
-            if (pgn) allowedNames.add(pgn);
-            if (p.id) allowedProjIds.add(String(p.id).trim().toUpperCase());
-          }
-        });
-
+        // Para SAP_GESTOR, NO contaminar allowedIds/allowedNames con responsables de otros gestores
         const isClientScopedOnly = Boolean(sc && sc.scope_type === 'ASSIGNED_CLIENTS');
+        const isBrigadaScoped = Boolean(sc && sc.scope_type === 'BRIGADA_ONLY');
         const nameList = Array.from(allowedNames).filter(Boolean).map(n => ({ n, w: n.split(' ').filter(x => x.length >= 4) }));
         const matchesGestorStr = (gStr) => {
           const gn = normR(gStr);
@@ -1381,12 +1418,10 @@
         };
 
         finalWorkers = workers.filter(w => {
-          const wGid = String(w.gestor_id || w.gestor_empleado_id || '').trim();
-          const wPgid = String(w.gestor_proyecto_id || '').trim();
-          if ((wGid && allowedIds.has(wGid)) || (wPgid && allowedIds.has(wPgid))) return true;
+          const wGid = String(w.gestor_id || w.gestor_empleado_id || '').trim().padStart(8, '0');
+          if (wGid && wGid !== '00000000' && allowedIds.has(wGid)) return true;
           if (matchesGestorStr(w.gestor_nombre || w.gestor_corto || w.manager || w.responsable_rrhh || '')) return true;
-          const wProj = String(w.id_proyecto || w.proyecto || '').trim().toUpperCase();
-          if (wProj && allowedProjIds.has(wProj)) return true;
+          if (isBrigadaScoped && w._isBrigada) return true;
           if (isClientScopedOnly && allowedClients.size > 0) {
             const wCli = normR(w.cliente || '');
             const wSrv = normR(w.servicio || w.centroServicio || '');
@@ -2343,7 +2378,9 @@
 
     computeWarRoomAnalytics(workers, gestorFilter, territorioFilter) {
       const { now, todayDay, monthStr } = getSystemDateInfo();
-      const activeMonth = (EnterpriseState.selectedMonth === '2026-10') ? '2026-10' : '2026-11';
+      const activeMonth = (EnterpriseState.selectedMonth && EnterpriseState.selectedMonth !== 'all_history')
+        ? EnterpriseState.selectedMonth
+        : (TRACKED_MONTHS.includes(monthStr) ? monthStr : DEFAULT_ACTIVE_MONTH);
       const terrWorkers = this.getWorkersByTerritorio(workers, territorioFilter);
       const filteredWorkers = this.getWorkersByGestor(terrWorkers, gestorFilter);
 
@@ -2580,7 +2617,7 @@
       const todayISO = `${monthStr}-${todayDay}`;
       const todayNum = parseInt(todayDay, 10) || 23;
       const workers = analytics.filteredWorkers || [];
-      const activeMonth = analytics.activeMonth || '2026-11';
+      const activeMonth = analytics.activeMonth || DEFAULT_ACTIVE_MONTH;
       const weekDayShort = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
       // 1. Cierres SAP HO inminentes (fecha_fin_empresa > hoy)
@@ -4399,12 +4436,7 @@
       const dayActivity = this.getMonthlyDayActivity(EnterpriseState.selectedMonth);
       const todayNum = parseInt(todayDay, 10);
 
-      let monthLabel = 'Noviembre 2026';
-      if (EnterpriseState.selectedMonth === '2026-10') {
-        monthLabel = 'Octubre 2026';
-      } else if (EnterpriseState.selectedMonth === 'all_history') {
-        monthLabel = 'Histórico Continuo (Octubre + Noviembre)';
-      }
+      const monthLabel = formatMonthFull(EnterpriseState.selectedMonth);
 
       let daysOptions = '';
       let dayPillsHtml = '';
@@ -4464,6 +4496,17 @@
         EnterpriseState.timeViewMode = 'operarios';
       }
 
+      // Ajustar filtro de gestor por defecto cuando la cuenta autenticada no es Alejandro Coscolin
+      if (window.SifuRBAC && window.SifuRBAC.isAuthenticated && window.SifuRBAC.isAuthenticated()) {
+        const rbUser = window.SifuRBAC.getUser ? window.SifuRBAC.getUser() : null;
+        const isUnres = window.SifuRBAC.isUnrestricted && window.SifuRBAC.isUnrestricted();
+        const userNorm = normFastStr((rbUser && rbUser.full_name) || '');
+        if ((!isUnres || (userNorm && !userNorm.includes('coscolin'))) && EnterpriseState.timeFilters.gestor === 'Alejandro Coscolin') {
+          EnterpriseState.timeFilters.gestor = 'todos';
+          if (EnterpriseState.timeColumnFilters) EnterpriseState.timeColumnFilters.gestor = 'todos';
+        }
+      }
+
       if (!EnterpriseState.currentWorkersData || EnterpriseState.currentWorkersData.length === 0) {
         EnterpriseState.currentWorkersData = this.getConsolidatedWorkers();
       }
@@ -4507,14 +4550,17 @@
         <div class="ent-time-header-bar">
           <div class="ent-month-selector">
             <span style="font-size:12.5px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Periodo Operativo:</span>
-            <button class="ent-month-btn ${EnterpriseState.selectedMonth === '2026-11' ? 'active' : ''}" onclick="SifuEnterprisePlatform.selectMonth('2026-11')" title="Mes en curso actual (con fichajes día a día en vivo)">
-              ⭐ Noviembre 2026 (En Curso · Hoy Día ${todayDay})
+            <button class="ent-month-btn ${EnterpriseState.selectedMonth === '2026-12' ? 'active' : ''}" onclick="SifuEnterprisePlatform.selectMonth('2026-12')" title="Mes en curso actual (Diciembre 2026 con fichajes día a día en vivo)">
+              ⭐ Diciembre 2026 (En Curso · Hoy Día ${todayDay})
+            </button>
+            <button class="ent-month-btn ${EnterpriseState.selectedMonth === '2026-11' ? 'active' : ''}" onclick="SifuEnterprisePlatform.selectMonth('2026-11')" title="Mes anterior auditado (Noviembre 2026)">
+              📁 Noviembre 2026 (Auditado)
             </button>
             <button class="ent-month-btn ${EnterpriseState.selectedMonth === '2026-10' ? 'active' : ''}" onclick="SifuEnterprisePlatform.selectMonth('2026-10')" title="Mes anterior auditado con 14.400 marcajes">
               📁 Octubre 2026 (Auditado Completo)
             </button>
-            <button class="ent-month-btn ${EnterpriseState.selectedMonth === 'all_history' ? 'active' : ''}" onclick="SifuEnterprisePlatform.selectMonth('all_history')" title="Histórico Continuo Acumulado desde Octubre hasta hoy">
-              📈 Histórico Continuo (Octubre + Noviembre)
+            <button class="ent-month-btn ${EnterpriseState.selectedMonth === 'all_history' ? 'active' : ''}" onclick="SifuEnterprisePlatform.selectMonth('all_history')" title="Histórico Continuo Acumulado desde Octubre hasta Diciembre">
+              📈 Histórico Continuo (Oct + Nov + Dic)
             </button>
           </div>
 
@@ -4583,7 +4629,7 @@
               <button class="ent-day-toggle-btn ${f.selectedDay === 'all' ? 'active' : ''}" data-day-toggle="all" onclick="SifuEnterprisePlatform.selectDay('all')" title="Ver todos los días del mes (${isCurMonth ? `01 al ${todayDay}` : 'mes completo'})">
                 <span>📅</span> <b>Todo el Mes</b>
               </button>
-              ${(isCurMonth || EnterpriseState.selectedMonth === '2026-11') ? `
+              ${(isCurMonth || EnterpriseState.selectedMonth === DEFAULT_ACTIVE_MONTH) ? `
                 <button class="ent-day-toggle-btn today ${!isMultiActive && singleDay === todayDay ? 'active' : ''}" data-day-toggle="${todayDay}" onclick="SifuEnterprisePlatform.selectDay('${todayDay}')" title="Jornada de Hoy (Día ${todayDay})">
                   <span>⭐</span> <b>Hoy (Día ${todayDay})</b>
                 </button>
@@ -4770,7 +4816,8 @@
 
       this.bindTimeTrackingEvents();
       this.applyTimeFilters();
-      await this.loadTimeTrackingData();
+      // Enriquecer en vivo en segundo plano sin bloquear la fluidez inicial
+      this.loadTimeTrackingData(true);
     },
 
     bindTimeTrackingEvents() {
@@ -4784,20 +4831,26 @@
             EnterpriseState.timeFilters.search = val;
             EnterpriseState.timeFilters.page = 1;
             this.applyTimeFilters();
-          }, 180);
+          }, 90);
         });
       }
     },
 
-    async loadTimeTrackingData() {
+    async loadTimeTrackingData(background = false) {
+      const prevLen = (EnterpriseState.currentWorkersData || []).length;
+      const prevSync = EnterpriseState.sync.status;
       const data = await DataAdapter.fetchTimeTrackingData(EnterpriseState.selectedMonth);
       const workers = (data && data.trabajadores && data.trabajadores.length >= 680) 
         ? data.trabajadores 
         : DataAdapter.getConsolidatedWorkers();
+      const changed = !background || workers.length !== prevLen || EnterpriseState.sync.status !== prevSync || data._liveUpdated;
       EnterpriseState.currentWorkersData = workers;
-      this.refreshDayPillsStrip();
-      this.applyTimeFilters();
-      notifyFichajesModule();
+      if (changed) {
+        EnterpriseState._timeCacheVersion = (EnterpriseState._timeCacheVersion || 0) + 1;
+        this.refreshDayPillsStrip();
+        this.applyTimeFilters();
+        notifyFichajesModule();
+      }
     },
 
     refreshDayPillsStrip() {
@@ -4820,54 +4873,56 @@
       if (toSel) toSel.innerHTML = stripData.rangeOptionsTo;
     },
 
-    matchesWorkerGestor(w, targetGestor) {
+    matchesWorkerGestor(w, targetGestor, _preNormTarget) {
       if (!targetGestor || targetGestor === 'todos') return true;
-      const target = String(targetGestor).toLowerCase().trim();
-      const cleanTarget = target.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      const wId = (w.gestor_id || '').toLowerCase().trim();
-      const wCorto = (w.gestor_corto || '').toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      const wNombre = (w.gestor_nombre || w.manager || '').toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      return (wId === target) ||
-             (wCorto && (wCorto.includes(cleanTarget) || cleanTarget.includes(wCorto))) ||
-             (wNombre && (wNombre.includes(cleanTarget) || cleanTarget.includes(wNombre)));
+      const target = _preNormTarget ? _preNormTarget.raw : String(targetGestor).toLowerCase().trim();
+      const cleanTarget = _preNormTarget ? _preNormTarget.clean : normFastStr(target);
+      const wId = w._normGestorId !== undefined ? w._normGestorId : (w.gestor_id || '').toLowerCase().trim();
+      if (wId === target) return true;
+      const wCorto = w._normGestorCorto !== undefined ? w._normGestorCorto : normFastStr(w.gestor_corto);
+      if (wCorto && (wCorto.includes(cleanTarget) || cleanTarget.includes(wCorto))) return true;
+      const wNombre = w._normGestorNombre !== undefined ? w._normGestorNombre : normFastStr(w.gestor_nombre || w.manager);
+      return Boolean(wNombre && (wNombre.includes(cleanTarget) || cleanTarget.includes(wNombre)));
     },
 
-    matchesWorkerScope(w, f, cf, includeTextFilters = true) {
-      if (!this.matchesWorkerGestor(w, f.gestor)) return false;
+    matchesWorkerScope(w, f, cf, includeTextFilters = true, _ctx) {
+      const preGestor = _ctx ? _ctx.gestor : null;
+      if (!this.matchesWorkerGestor(w, f.gestor, preGestor)) return false;
 
       if (EnterpriseState.territorioFilter && EnterpriseState.territorioFilter !== 'todos') {
+        const isGir = w._isGirona !== undefined ? w._isGirona : Boolean(w.es_girona || (w.delegacion && w.delegacion.includes('1701')));
         if (EnterpriseState.territorioFilter === 'barcelona') {
-          if (w.es_girona || (w.delegacion && w.delegacion.includes('1701'))) return false;
+          if (isGir) return false;
         } else if (EnterpriseState.territorioFilter === 'girona') {
-          if (!w.es_girona && !(w.delegacion && w.delegacion.includes('1701'))) return false;
+          if (!isGir) return false;
         }
       }
 
       if (f.sector && f.sector !== 'todos') {
-        const sec = (w.sector || '').toUpperCase();
+        const sec = w._sectorUp !== undefined ? w._sectorUp : (w.sector || '').toUpperCase();
         if (!sec.includes(f.sector)) return false;
       }
 
-      if (cf && cf.gestor && cf.gestor !== 'todos' && !this.matchesWorkerGestor(w, cf.gestor)) {
+      if (cf && cf.gestor && cf.gestor !== 'todos' && !this.matchesWorkerGestor(w, cf.gestor, _ctx ? _ctx.cfGestor : null)) {
         return false;
       }
 
       if (!includeTextFilters) return true;
 
       if (f.search) {
-        const s = `${w.nombre || ''} ${w.dni || ''} ${w.servicio || ''} ${w.gestor_nombre || ''} ${w.gestor_corto || ''}`.toLowerCase();
+        const s = w._normSearch !== undefined ? w._normSearch : `${w.nombre || ''} ${w.dni || ''} ${w.servicio || ''} ${w.gestor_nombre || ''} ${w.gestor_corto || ''}`.toLowerCase();
         if (!s.includes(f.search)) return false;
       }
 
       if (cf && cf.operario) {
-        const q = cf.operario.toLowerCase().trim();
-        const target = `${w.nombre || ''} ${w.dni || ''} ${w.id_empleado || ''}`.toLowerCase();
+        const q = _ctx ? _ctx.cfOperario : cf.operario.toLowerCase().trim();
+        const target = w._normOperario !== undefined ? w._normOperario : `${w.nombre || ''} ${w.dni || ''} ${w.id_empleado || ''}`.toLowerCase();
         if (!target.includes(q)) return false;
       }
 
       if (cf && cf.servicio) {
-        const q = cf.servicio.toLowerCase().trim();
-        const target = `${w.servicio || ''} ${w.sector || ''}`.toLowerCase();
+        const q = _ctx ? _ctx.cfServicio : cf.servicio.toLowerCase().trim();
+        const target = w._normServicio !== undefined ? w._normServicio : `${w.servicio || ''} ${w.sector || ''}`.toLowerCase();
         if (!target.includes(q)) return false;
       }
 
@@ -4875,9 +4930,9 @@
     },
 
     getWorkerMonthHours(worker, monthStr) {
-      const targetMonth = monthStr || EnterpriseState.selectedMonth || '2026-11';
+      const targetMonth = monthStr || EnterpriseState.selectedMonth || DEFAULT_ACTIVE_MONTH;
       if (targetMonth === 'all_history') {
-        return this.getWorkerMonthHours(worker, '2026-10') + this.getWorkerMonthHours(worker, '2026-11');
+        return TRACKED_MONTHS.reduce((acc, m) => acc + this.getWorkerMonthHours(worker, m), 0);
       }
       const mObj = worker.meses && worker.meses[targetMonth];
       if (mObj) {
@@ -4900,8 +4955,8 @@
 
     getActiveMonthDayPairs() {
       const f = EnterpriseState.timeFilters || {};
-      const selMonth = EnterpriseState.selectedMonth || '2026-11';
-      const targetMonths = selMonth === 'all_history' ? ['2026-10', '2026-11'] : [selMonth];
+      const selMonth = EnterpriseState.selectedMonth || DEFAULT_ACTIVE_MONTH;
+      const targetMonths = selMonth === 'all_history' ? TRACKED_MONTHS : [selMonth];
       const { todayDay, monthStr: curMonthStr } = getSystemDateInfo();
       const todayNum = parseInt(todayDay, 10);
       const selectedDays = getNormalizedSelectedDays(f);
@@ -4958,7 +5013,7 @@
     },
 
     getWorkerMultiDaySummary(w, selectedDays, monthStr) {
-      const targetMonths = monthStr === 'all_history' ? ['2026-10', '2026-11'] : [monthStr || '2026-11'];
+      const targetMonths = monthStr === 'all_history' ? TRACKED_MONTHS : [monthStr || DEFAULT_ACTIVE_MONTH];
       let hasIssue = false, hasInProgress = false, hasOk = false, hasBaja = false, hasVac = false;
       let sampleRec = null;
 
@@ -4994,29 +5049,52 @@
       const isSingleDay = f.selectedDay !== 'all' && selectedDays.length === 1;
       const isMultiOrAllDaily = isRowDaily && !isSingleDay;
 
-      // 1. Preprocesamiento para Telemetría de Gestores (1 registro por operario)
-      const processedForTelemetry = workers.map(w => {
-        const val = ValidationEngine.validateWorkerTimeRecord(w);
-        let dayRecord = null;
-        if (isSingleDay) {
-          dayRecord = this.getWorkerDayRecord(w, selectedDays[0], EnterpriseState.selectedMonth === 'all_history' ? '2026-11' : EnterpriseState.selectedMonth);
-        } else if (f.selectedDay !== 'all' && selectedDays.length > 1) {
-          dayRecord = this.getWorkerMultiDaySummary(w, selectedDays, EnterpriseState.selectedMonth);
-        } else {
-          dayRecord = this.getWorkerDayRecord(w, getSystemDateInfo().todayDay, EnterpriseState.selectedMonth === 'all_history' ? '2026-11' : EnterpriseState.selectedMonth);
+      // 1. Preprocesamiento cacheado para Telemetría de Gestores (evita recalcular en búsquedas/filtros/paginación)
+      const selDaysKey = f.selectedDay === 'all' ? 'all' : selectedDays.join(',');
+      const telemetryCacheKey = `${workers.length}|${EnterpriseState.selectedMonth}|${selDaysKey}|${EnterpriseState._timeCacheVersion || 0}`;
+      let processedForTelemetry;
+      if (EnterpriseState._timeCache && EnterpriseState._timeCache.telemetryKey === telemetryCacheKey && EnterpriseState._timeCache.processed) {
+        processedForTelemetry = EnterpriseState._timeCache.processed;
+      } else {
+        const activeMonthFallback = EnterpriseState.selectedMonth === 'all_history' ? DEFAULT_ACTIVE_MONTH : EnterpriseState.selectedMonth;
+        const todayD = getSystemDateInfo().todayDay;
+        processedForTelemetry = new Array(workers.length);
+        for (let i = 0; i < workers.length; i++) {
+          const w = workers[i];
+          const val = ValidationEngine.validateWorkerTimeRecord(w);
+          let dayRecord = null;
+          if (isSingleDay) {
+            dayRecord = this.getWorkerDayRecord(w, selectedDays[0], activeMonthFallback);
+          } else if (f.selectedDay !== 'all' && selectedDays.length > 1) {
+            dayRecord = this.getWorkerMultiDaySummary(w, selectedDays, EnterpriseState.selectedMonth);
+          } else {
+            dayRecord = this.getWorkerDayRecord(w, todayD, activeMonthFallback);
+          }
+          w.validation = val;
+          w.dayRecord = dayRecord;
+          processedForTelemetry[i] = w;
         }
-        return { ...w, validation: val, dayRecord: dayRecord };
-      });
-
-      if (typeof this.renderGestoresTelemetriaChart === 'function') {
-        this.renderGestoresTelemetriaChart(processedForTelemetry, f.selectedDay, EnterpriseState.selectedMonth);
+        if (EnterpriseState._timeCache) {
+          EnterpriseState._timeCache.telemetryKey = telemetryCacheKey;
+          EnterpriseState._timeCache.processed = processedForTelemetry;
+        }
       }
 
-      // 2. Conteo base de operarios en el ámbito Gestor / Territorio / Sector (sin texto)
-      const scopedWorkersNoText = processedForTelemetry.filter(w => this.matchesWorkerScope(w, f, cf, false));
+      if (typeof this.renderGestoresTelemetriaChart === 'function') {
+        this.renderGestoresTelemetriaChart(processedForTelemetry, f.selectedDay, EnterpriseState.selectedMonth, telemetryCacheKey);
+      }
+
+      // 2. Conteo base de operarios en el ámbito Gestor / Territorio / Sector (con pre-normalización de filtros)
+      const scopeCtx = {
+        gestor: (f.gestor && f.gestor !== 'todos') ? { raw: String(f.gestor).toLowerCase().trim(), clean: normFastStr(f.gestor) } : null,
+        cfGestor: (cf && cf.gestor && cf.gestor !== 'todos') ? { raw: String(cf.gestor).toLowerCase().trim(), clean: normFastStr(cf.gestor) } : null,
+        cfOperario: (cf && cf.operario) ? cf.operario.toLowerCase().trim() : '',
+        cfServicio: (cf && cf.servicio) ? cf.servicio.toLowerCase().trim() : ''
+      };
+      const scopedWorkersNoText = processedForTelemetry.filter(w => this.matchesWorkerScope(w, f, cf, false, scopeCtx));
       const hasTextScope = !!(f.search || (cf && (cf.operario || cf.servicio || (cf.gestor && cf.gestor !== 'todos'))));
       const scopedWorkers = hasTextScope
-        ? scopedWorkersNoText.filter(w => this.matchesWorkerScope(w, f, cf, true))
+        ? scopedWorkersNoText.filter(w => this.matchesWorkerScope(w, f, cf, true, scopeCtx))
         : scopedWorkersNoText;
 
       let counts;
@@ -5024,51 +5102,102 @@
       const monthDayPairs = isRowDaily ? this.getActiveMonthDayPairs() : [];
 
       if (isRowDaily) {
-        scopedWorkers.forEach((w, wIdx) => {
-          monthDayPairs.forEach(pair => {
-            const rec = this.getWorkerDayRecord(w, pair.dayStr, pair.monthStr);
-            if (f.onlyWithActivity && this.isPassiveDayRecord(rec)) return;
+        counts = {
+          total: 0,
+          workersTotal: scopedWorkersNoText.length,
+          ok: 0,
+          in_progress: 0,
+          issue: 0,
+          baja_it: 0,
+          vacaciones: 0,
+          descanso: 0,
+          no_exit: 0,
+          no_entry: 0,
+          overtime: 0,
+          duplicate: 0
+        };
+        const onlyAct = Boolean(f.onlyWithActivity);
+        const singlePair = monthDayPairs.length === 1;
+        for (let wIdx = 0; wIdx < scopedWorkers.length; wIdx++) {
+          const w = scopedWorkers[wIdx];
+          for (let pIdx = 0; pIdx < monthDayPairs.length; pIdx++) {
+            const pair = monthDayPairs[pIdx];
+            const rec = (singlePair && isSingleDay && pair.monthStr === (EnterpriseState.selectedMonth === 'all_history' ? DEFAULT_ACTIVE_MONTH : EnterpriseState.selectedMonth) && pair.dayStr === selectedDays[0] && w.dayRecord)
+              ? w.dayRecord
+              : this.getWorkerDayRecord(w, pair.dayStr, pair.monthStr);
+            if (onlyAct && this.isPassiveDayRecord(rec)) continue;
+            // Objeto ligero sin clonar las 40+ propiedades del trabajador
             scopedRows.push({
-              ...w,
               _workerRef: w,
               _workerOrder: wIdx,
               rowMonth: pair.monthStr,
               rowDay: pair.dayStr,
-              dayRecord: rec
+              dayRecord: rec,
+              nombre: w.nombre,
+              dni: w.dni,
+              id_empleado: w.id_empleado,
+              id: w.id,
+              servicio: w.servicio,
+              gestor_corto: w.gestor_corto,
+              gestor_nombre: w.gestor_nombre,
+              ultimo_fichaje: w.ultimo_fichaje,
+              fichajes: w.fichajes,
+              validation: w.validation,
+              isBaja: w.isBaja,
+              isBajaIT: w.isBajaIT,
+              isVacaciones: w.isVacaciones
             });
-          });
-        });
-
-        counts = {
-          total: scopedRows.length,
-          workersTotal: scopedWorkersNoText.length,
-          ok: scopedRows.filter(r => this.dayRecordMatchesStatus(r.dayRecord, 'ok')).length,
-          in_progress: scopedRows.filter(r => this.dayRecordMatchesStatus(r.dayRecord, 'in_progress')).length,
-          issue: scopedRows.filter(r => this.dayRecordMatchesStatus(r.dayRecord, 'issue')).length,
-          baja_it: scopedRows.filter(r => this.dayRecordMatchesStatus(r.dayRecord, 'baja_it')).length,
-          vacaciones: scopedRows.filter(r => this.dayRecordMatchesStatus(r.dayRecord, 'vacaciones')).length,
-          descanso: scopedRows.filter(r => this.dayRecordMatchesStatus(r.dayRecord, 'descanso')).length,
-          no_exit: scopedRows.filter(r => this.dayRecordMatchesStatus(r.dayRecord, 'NO_EXIT')).length,
-          no_entry: scopedRows.filter(r => this.dayRecordMatchesStatus(r.dayRecord, 'NO_ENTRY')).length,
-          overtime: scopedRows.filter(r => this.dayRecordMatchesStatus(r.dayRecord, 'OVERTIME')).length,
-          duplicate: scopedRows.filter(r => this.dayRecordMatchesStatus(r.dayRecord, 'DUPLICATE')).length
-        };
+            counts.total++;
+            const st = (rec && rec.estado) || '';
+            const hrs = rec ? (typeof rec.horas === 'number' ? rec.horas : parseFloat(rec.horas) || 0) : 0;
+            if (st === '🟢 Completo' || st === '🛠️ Subsanado') counts.ok++;
+            else if (st === '🔵 En Curso') counts.in_progress++;
+            if (rec && (rec.badgeClass === 'danger' || st.includes('No Fichó') || st.includes('Sin Salida'))) counts.issue++;
+            if (st.includes('Baja')) counts.baja_it++;
+            if (st.includes('Vacaciones')) counts.vacaciones++;
+            if (st.includes('Descanso') || st.includes('Sin Turno') || st.includes('No Contratado') || st.includes('Planificado') || st.includes('Pendiente')) counts.descanso++;
+            if (st.includes('Sin Salida')) counts.no_exit++;
+            if (st.includes('No Fichó Entrada')) counts.no_entry++;
+            if (hrs > 9) counts.overtime++;
+            if (rec && rec.hasDuplicate) counts.duplicate++;
+          }
+        }
       } else {
         scopedRows = scopedWorkers;
         counts = {
           total: scopedRows.length,
           workersTotal: scopedWorkersNoText.length,
-          ok: scopedRows.filter(w => w.validation.status === 'ok').length,
-          in_progress: scopedRows.filter(w => w.validation.status === 'in_progress').length,
-          issue: scopedRows.filter(w => w.validation.status === 'issue').length,
-          baja_it: scopedRows.filter(w => w.validation.status === 'baja_it' || w.isBaja || w.isBajaIT).length,
-          vacaciones: scopedRows.filter(w => w.validation.status === 'vacaciones' || w.isVacaciones).length,
-          no_exit: scopedRows.filter(w => w.validation.issues.some(i => i.code === 'NO_EXIT')).length,
-          no_entry: scopedRows.filter(w => w.validation.issues.some(i => i.code === 'NO_ENTRY')).length,
-          overtime: scopedRows.filter(w => w.validation.issues.some(i => i.code === 'OVERTIME')).length,
-          duplicate: scopedRows.filter(w => w.validation.issues.some(i => i.code === 'DUPLICATE')).length,
-          unrecorded: scopedRows.filter(w => w.validation.issues.some(i => i.code === 'UNRECORDED')).length
+          ok: 0,
+          in_progress: 0,
+          issue: 0,
+          baja_it: 0,
+          vacaciones: 0,
+          no_exit: 0,
+          no_entry: 0,
+          overtime: 0,
+          duplicate: 0,
+          unrecorded: 0
         };
+        for (let i = 0; i < scopedRows.length; i++) {
+          const w = scopedRows[i];
+          const v = w.validation;
+          const vst = v ? v.status : '';
+          if (vst === 'ok') counts.ok++;
+          else if (vst === 'in_progress') counts.in_progress++;
+          else if (vst === 'issue') counts.issue++;
+          if (vst === 'baja_it' || w.isBaja || w.isBajaIT) counts.baja_it++;
+          if (vst === 'vacaciones' || w.isVacaciones) counts.vacaciones++;
+          if (v && v.issues && v.issues.length > 0) {
+            for (let j = 0; j < v.issues.length; j++) {
+              const code = v.issues[j].code;
+              if (code === 'NO_EXIT') counts.no_exit++;
+              else if (code === 'NO_ENTRY') counts.no_entry++;
+              else if (code === 'OVERTIME') counts.overtime++;
+              else if (code === 'DUPLICATE') counts.duplicate++;
+              else if (code === 'UNRECORDED') counts.unrecorded++;
+            }
+          }
+        }
       }
 
       const badgesContainer = document.getElementById('ent-validation-filters');
@@ -5368,10 +5497,10 @@
 
       tbody.innerHTML = rows.map(row => {
         const w = row._workerRef || row;
-        const rowMonth = row.rowMonth || (EnterpriseState.selectedMonth === 'all_history' ? '2026-11' : EnterpriseState.selectedMonth);
+        const rowMonth = row.rowMonth || (EnterpriseState.selectedMonth === 'all_history' ? DEFAULT_ACTIVE_MONTH : EnterpriseState.selectedMonth);
         const rowDay = row.rowDay || selectedDay;
         const isCurMonthRow = rowMonth === monthStr;
-        const mesBadgeText = rowMonth === '2026-11' ? 'Nov 2026' : (rowMonth === '2026-10' ? 'Oct 2026' : (EnterpriseState.selectedMonth === 'all_history' ? 'Histórico' : rowMonth));
+        const mesBadgeText = EnterpriseState.selectedMonth === 'all_history' && !row.rowMonth ? 'Histórico' : formatMonthShort(rowMonth);
 
         const fList = w.fichajes || [];
         const workerKey = String(w.id_empleado || w.id || w.dni || '').replace(/'/g, "\\'");
@@ -5552,8 +5681,8 @@
 
         const horasTotal = this.getWorkerMonthHours(w, EnterpriseState.selectedMonth);
         let labelMes = EnterpriseState.selectedMonth === 'all_history'
-          ? 'Acumulado Total (Oct + Nov)'
-          : (EnterpriseState.selectedMonth === '2026-11' ? 'Total Noviembre 2026' : `Total Mes ${EnterpriseState.selectedMonth}`);
+          ? 'Acumulado Total (Oct + Nov + Dic)'
+          : `Total ${formatMonthFull(EnterpriseState.selectedMonth)}`;
         const diasTrab = this.getWorkerWorkedDays(w, EnterpriseState.selectedMonth);
 
         return `
@@ -5672,59 +5801,99 @@
       }
     },
 
-    renderGestoresTelemetriaChart(processed, selectedDay, monthStr) {
+    renderGestoresTelemetriaChart(processed, selectedDay, monthStr, _telemetryKey) {
       const container = document.getElementById('ent-telemetria-gestores-container');
       if (!container) return;
 
       const f = EnterpriseState.timeFilters;
+      const chartKey = `${_telemetryKey || ''}|${selectedDay}|${monthStr}|${f.gestor || 'todos'}|${processed.length}`;
+      if (EnterpriseState._timeCache && EnterpriseState._timeCache.lastTelemetryChartKey === chartKey && container.childElementCount > 0) {
+        return;
+      }
+      if (EnterpriseState._timeCache) {
+        EnterpriseState._timeCache.lastTelemetryChartKey = chartKey;
+      }
+
       const isDailyView = selectedDay !== 'all';
       const activeDayLabel = formatDaySelectionSummary(f, monthStr);
 
-      // 1. Agrupación matemática exacta (para usuarios restringidos RBAC, mostrar SOLO su cartera)
+      // 1. Agrupación matemática exacta en UNA sola pasada O(N) (sin .normalize() ni 70 .filter())
       const _rbacTel = window.SifuRBAC;
       const _isRestrictedTel = Boolean(_rbacTel && _rbacTel.isAuthenticated && _rbacTel.isAuthenticated() && _rbacTel.isUnrestricted && !_rbacTel.isUnrestricted());
-      const gestoresStatsAll = GESTORES_BCN_OFICIALES.map(g => {
-        const cleanG = g.nombre_corto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-        const list = processed.filter(w => {
-          const wCorto = (w.gestor_corto || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-          const wNombre = (w.gestor_nombre || w.manager || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-          return w.gestor_id === g.id || wCorto.includes(cleanG) || cleanG.includes(wCorto) || wNombre.includes(cleanG) || cleanG.includes(wNombre);
-        });
+      const gestoresBuckets = GESTORES_BCN_OFICIALES.map(g => ({
+        id: g.id,
+        idLow: String(g.id || '').toLowerCase(),
+        nombre_corto: g.nombre_corto,
+        cleanG: normFastStr(g.nombre_corto),
+        total: 0,
+        completo: 0,
+        enCurso: 0,
+        incidencias: 0,
+        bajas: 0,
+        vacaciones: 0,
+        descanso: 0,
+        pendientes: 0
+      }));
 
-        const total = list.length;
-        let completo = 0, enCurso = 0, incidencias = 0, bajas = 0, vacaciones = 0, descanso = 0, pendientes = 0;
+      for (let i = 0; i < processed.length; i++) {
+        const w = processed[i];
+        const wId = w._normGestorId !== undefined ? w._normGestorId : (w.gestor_id || '').toLowerCase().trim();
+        const wCorto = w._normGestorCorto !== undefined ? w._normGestorCorto : normFastStr(w.gestor_corto);
+        const wNombre = w._normGestorNombre !== undefined ? w._normGestorNombre : normFastStr(w.gestor_nombre || w.manager);
 
+        let isComp = false, isEnC = false, isInc = false, isBaj = false, isVac = false, isPend = false, isDesc = false;
         if (isDailyView) {
-          completo = list.filter(w => w.dayRecord && (w.dayRecord.estado === '🟢 Completo' || w.dayRecord.estado === '🛠️ Subsanado')).length;
-          enCurso = list.filter(w => w.dayRecord && w.dayRecord.estado === '🔵 En Curso').length;
-          incidencias = list.filter(w => w.dayRecord && (w.dayRecord.estado.includes('No Fichó') || w.dayRecord.estado.includes('Incidencia') || w.dayRecord.badgeClass === 'danger')).length;
-          bajas = list.filter(w => w.dayRecord && w.dayRecord.estado.includes('Baja')).length;
-          vacaciones = list.filter(w => w.dayRecord && w.dayRecord.estado.includes('Vacaciones')).length;
-          pendientes = list.filter(w => w.dayRecord && (w.dayRecord.estado.includes('Planificado') || w.dayRecord.estado.includes('Pendiente'))).length;
-          descanso = list.filter(w => w.dayRecord && (w.dayRecord.estado.includes('Descanso') || w.dayRecord.estado.includes('Sin Turno') || w.dayRecord.estado.includes('No Contratado'))).length;
+          const dr = w.dayRecord;
+          const st = (dr && dr.estado) || '';
+          if (st === '🟢 Completo' || st === '🛠️ Subsanado') isComp = true;
+          else if (st === '🔵 En Curso') isEnC = true;
+          if (dr && (st.includes('No Fichó') || st.includes('Incidencia') || dr.badgeClass === 'danger')) isInc = true;
+          if (st.includes('Baja')) isBaj = true;
+          if (st.includes('Vacaciones')) isVac = true;
+          if (st.includes('Planificado') || st.includes('Pendiente')) isPend = true;
+          if (st.includes('Descanso') || st.includes('Sin Turno') || st.includes('No Contratado')) isDesc = true;
         } else {
-          completo = list.filter(w => w.validation && w.validation.status === 'ok').length;
-          enCurso = list.filter(w => w.validation && w.validation.status === 'in_progress').length;
-          incidencias = list.filter(w => w.validation && w.validation.status === 'issue').length;
-          bajas = list.filter(w => (w.validation && w.validation.status === 'baja_it') || w.isBaja || w.isBajaIT).length;
-          vacaciones = list.filter(w => (w.validation && w.validation.status === 'vacaciones') || w.isVacaciones).length;
-          descanso = 0;
+          const vst = w.validation ? w.validation.status : '';
+          if (vst === 'ok') isComp = true;
+          else if (vst === 'in_progress') isEnC = true;
+          else if (vst === 'issue') isInc = true;
+          if (vst === 'baja_it' || w.isBaja || w.isBajaIT) isBaj = true;
+          if (vst === 'vacaciones' || w.isVacaciones) isVac = true;
         }
 
-        const operativos = Math.max(0, total - bajas - vacaciones - descanso - pendientes);
-        const fichados = completo + enCurso;
-        const ratioSLA = operativos > 0 ? Math.min(100, Math.round((fichados / operativos) * 100)) : (fichados > 0 ? 100 : 0);
+        for (let j = 0; j < gestoresBuckets.length; j++) {
+          const gb = gestoresBuckets[j];
+          if (
+            wId === gb.idLow ||
+            (wCorto && (wCorto.includes(gb.cleanG) || gb.cleanG.includes(wCorto))) ||
+            (wNombre && (wNombre.includes(gb.cleanG) || gb.cleanG.includes(wNombre)))
+          ) {
+            gb.total++;
+            if (isComp) gb.completo++;
+            if (isEnC) gb.enCurso++;
+            if (isInc) gb.incidencias++;
+            if (isBaj) gb.bajas++;
+            if (isVac) gb.vacaciones++;
+            if (isPend) gb.pendientes++;
+            if (isDesc) gb.descanso++;
+          }
+        }
+      }
 
+      const gestoresStatsAll = gestoresBuckets.map(gb => {
+        const operativos = Math.max(0, gb.total - gb.bajas - gb.vacaciones - gb.descanso - gb.pendientes);
+        const fichados = gb.completo + gb.enCurso;
+        const ratioSLA = operativos > 0 ? Math.min(100, Math.round((fichados / operativos) * 100)) : (fichados > 0 ? 100 : 0);
         return {
-          id: g.id,
-          nombre_corto: g.nombre_corto,
-          total,
-          completo,
-          enCurso,
-          incidencias,
-          bajas,
-          vacaciones,
-          descanso: descanso + pendientes,
+          id: gb.id,
+          nombre_corto: gb.nombre_corto,
+          total: gb.total,
+          completo: gb.completo,
+          enCurso: gb.enCurso,
+          incidencias: gb.incidencias,
+          bajas: gb.bajas,
+          vacaciones: gb.vacaciones,
+          descanso: gb.descanso + gb.pendientes,
           operativos,
           fichados,
           ratioSLA
@@ -6149,12 +6318,10 @@
     },
 
     getWorkerWorkedDays(worker, monthStr) {
-      const targetMonth = monthStr || EnterpriseState.selectedMonth || '2026-11';
+      const targetMonth = monthStr || EnterpriseState.selectedMonth || DEFAULT_ACTIVE_MONTH;
       
       if (targetMonth === 'all_history') {
-        const dOct = this.getWorkerWorkedDays(worker, '2026-10');
-        const dNov = this.getWorkerWorkedDays(worker, '2026-11');
-        return dOct + dNov;
+        return TRACKED_MONTHS.reduce((acc, m) => acc + this.getWorkerWorkedDays(worker, m), 0);
       }
 
       const [y, m] = targetMonth.split('-');
@@ -6200,10 +6367,14 @@
     },
 
     getMonthlyDayActivity(monthStr) {
-      const targetMonth = monthStr || EnterpriseState.selectedMonth || '2026-11';
-      const targetMonths = targetMonth === 'all_history' ? ['2026-10', '2026-11'] : [targetMonth];
-      const activityMap = {};
+      const targetMonth = monthStr || EnterpriseState.selectedMonth || DEFAULT_ACTIVE_MONTH;
       const workers = EnterpriseState.currentWorkersData || [];
+      const cacheKey = `${targetMonth}|${workers.length}|${EnterpriseState._timeCacheVersion || 0}`;
+      if (EnterpriseState._timeCache && EnterpriseState._timeCache.monthActivityKey === cacheKey && EnterpriseState._timeCache.monthActivity) {
+        return EnterpriseState._timeCache.monthActivity;
+      }
+      const targetMonths = targetMonth === 'all_history' ? TRACKED_MONTHS : [targetMonth];
+      const activityMap = {};
 
       workers.forEach(w => {
         targetMonths.forEach(tm => {
@@ -6246,6 +6417,10 @@
           });
         });
       });
+      if (EnterpriseState._timeCache) {
+        EnterpriseState._timeCache.monthActivityKey = cacheKey;
+        EnterpriseState._timeCache.monthActivity = activityMap;
+      }
       return activityMap;
     },
 
@@ -6305,7 +6480,7 @@
     },
 
     getWorkerDayRecord(worker, dayStr, monthStr) {
-      const safeMonth = (monthStr && monthStr.includes('-')) ? monthStr : '2026-11';
+      const safeMonth = (monthStr && monthStr.includes('-')) ? monthStr : DEFAULT_ACTIVE_MONTH;
       const dTarget = String(dayStr).padStart(2, '0');
       const mParts = safeMonth.split('-');
       const yTarget = mParts[0];
@@ -6779,16 +6954,31 @@
     },
 
     changePage(newPage) {
-      EnterpriseState.timeFilters.page = newPage;
+      const f = EnterpriseState.timeFilters;
+      f.page = newPage;
+      if (EnterpriseState.timeViewMode === 'operarios' && Array.isArray(EnterpriseState._lastFilteredWorkers)) {
+        const filtered = EnterpriseState._lastFilteredWorkers;
+        const start = (f.page - 1) * f.pageSize;
+        const paginated = filtered.slice(start, start + f.pageSize);
+        this.renderTimeTableRows(paginated, this.isDailyRowsView(), f.selectedDay);
+        this.renderTimePagination(filtered.length);
+        return;
+      }
       this.applyTimeFilters();
-      notifyFichajesModule();
     },
 
     changePageSize(newSize) {
-      EnterpriseState.timeFilters.pageSize = parseInt(newSize, 10) || 25;
-      EnterpriseState.timeFilters.page = 1;
+      const f = EnterpriseState.timeFilters;
+      f.pageSize = parseInt(newSize, 10) || 25;
+      f.page = 1;
+      if (EnterpriseState.timeViewMode === 'operarios' && Array.isArray(EnterpriseState._lastFilteredWorkers)) {
+        const filtered = EnterpriseState._lastFilteredWorkers;
+        const paginated = filtered.slice(0, f.pageSize);
+        this.renderTimeTableRows(paginated, this.isDailyRowsView(), f.selectedDay);
+        this.renderTimePagination(filtered.length);
+        return;
+      }
       this.applyTimeFilters();
-      notifyFichajesModule();
     },
 
     syncDayControlsUI(refreshTableHead = true) {
@@ -7114,9 +7304,10 @@
           <tr class="ent-col-filter-row">
             <th>
               <select id="ent-colfilter-mes" class="ent-col-filter-select active" onchange="SifuEnterprisePlatform.selectMonth(this.value)" title="Filtrar por Mes">
-                <option value="2026-11" ${EnterpriseState.selectedMonth === '2026-11' ? 'selected' : ''}>⭐ Nov 2026</option>
+                <option value="2026-12" ${EnterpriseState.selectedMonth === '2026-12' ? 'selected' : ''}>⭐ Dic 2026</option>
+                <option value="2026-11" ${EnterpriseState.selectedMonth === '2026-11' ? 'selected' : ''}>📁 Nov 2026</option>
                 <option value="2026-10" ${EnterpriseState.selectedMonth === '2026-10' ? 'selected' : ''}>📁 Oct 2026</option>
-                <option value="all_history" ${EnterpriseState.selectedMonth === 'all_history' ? 'selected' : ''}>📈 Oct + Nov</option>
+                <option value="all_history" ${EnterpriseState.selectedMonth === 'all_history' ? 'selected' : ''}>📈 Oct + Nov + Dic</option>
               </select>
             </th>
             <th>
@@ -7200,9 +7391,10 @@
           <tr class="ent-col-filter-row">
             <th>
               <select id="ent-colfilter-mes" class="ent-col-filter-select active" onchange="SifuEnterprisePlatform.selectMonth(this.value)" title="Filtrar por Mes">
-                <option value="2026-11" ${EnterpriseState.selectedMonth === '2026-11' ? 'selected' : ''}>⭐ Nov 2026</option>
+                <option value="2026-12" ${EnterpriseState.selectedMonth === '2026-12' ? 'selected' : ''}>⭐ Dic 2026</option>
+                <option value="2026-11" ${EnterpriseState.selectedMonth === '2026-11' ? 'selected' : ''}>📁 Nov 2026</option>
                 <option value="2026-10" ${EnterpriseState.selectedMonth === '2026-10' ? 'selected' : ''}>📁 Oct 2026</option>
-                <option value="all_history" ${EnterpriseState.selectedMonth === 'all_history' ? 'selected' : ''}>📈 Oct + Nov</option>
+                <option value="all_history" ${EnterpriseState.selectedMonth === 'all_history' ? 'selected' : ''}>📈 Oct + Nov + Dic</option>
               </select>
             </th>
             <th>
@@ -7377,10 +7569,14 @@
         const clamped = f.selectedDays.filter(d => parseInt(d, 10) <= maxD);
         f.selectedDays = clamped.length > 0 ? clamped : [month === monthStr ? todayDay : '28'];
         f.selectedDay = f.selectedDays.length > 1 ? 'multi' : f.selectedDays[0];
-      } else if (month === monthStr || month === '2026-11') {
+      } else if (month === monthStr || month === DEFAULT_ACTIVE_MONTH) {
         f.selectedDay = todayDay;
         f.selectedDays = [todayDay];
         f._lastAnchorDay = todayDay;
+      } else if (month === '2026-11') {
+        f.selectedDay = '28';
+        f.selectedDays = ['28'];
+        f._lastAnchorDay = '28';
       } else if (month === '2026-10') {
         f.selectedDay = '28';
         f.selectedDays = ['28'];
@@ -7389,7 +7585,8 @@
         f.selectedDay = 'all';
         f.selectedDays = [];
       }
-      await this.renderModuleTimeTracking(document.getElementById('ent-main-viewport'), 'time_audit');
+      EnterpriseState._timeCacheVersion = (EnterpriseState._timeCacheVersion || 0) + 1;
+      await this.renderModuleTimeTracking(document.getElementById('ent-main-viewport'), EnterpriseState.timeViewMode || 'operarios');
       notifyFichajesModule();
     },
 
@@ -7783,6 +7980,7 @@
       if (fecha) {
         EnterpriseState.regularizaciones[`${dniUpper}_${fecha}`] = record;
       }
+      EnterpriseState._timeCacheVersion = (EnterpriseState._timeCacheVersion || 0) + 1;
       localStorage.setItem('sifu_ent_regularizaciones', JSON.stringify(EnterpriseState.regularizaciones));
 
       // Re-sincronizar los trabajadores en memoria para reflejar inmediatamente el cambio
@@ -8279,18 +8477,18 @@
         const isRowDaily = this.isDailyRowsView();
         const selectedDays = getNormalizedSelectedDays(f);
         const fallbackDay = selectedDays[0] || String(new Date().getDate()).padStart(2, '0');
-        const fallbackMonth = EnterpriseState.selectedMonth === 'all_history' ? '2026-11' : (EnterpriseState.selectedMonth || '2026-11');
+        const fallbackMonth = EnterpriseState.selectedMonth === 'all_history' ? DEFAULT_ACTIVE_MONTH : (EnterpriseState.selectedMonth || DEFAULT_ACTIVE_MONTH);
 
         const rows = rowsSource.map(item => {
           const w = item._workerRef || item;
           const rowMonth = item.rowMonth || fallbackMonth;
           const rowDay = item.rowDay || fallbackDay;
-          const mesBadgeText = rowMonth === '2026-11' ? 'Nov 2026' : (rowMonth === '2026-10' ? 'Oct 2026' : (EnterpriseState.selectedMonth === 'all_history' ? 'Histórico' : rowMonth));
+          const mesBadgeText = EnterpriseState.selectedMonth === 'all_history' && !item.rowMonth ? 'Histórico' : formatMonthShort(rowMonth);
 
           if (isRowDaily) {
             const day = item.dayRecord || this.getWorkerDayRecord(w, rowDay, rowMonth);
             const estadoClean = (day && day.estado ? day.estado : 'OK').replace(/^[^\s]+\s*/, '');
-            const mParts = (rowMonth && rowMonth.includes('-')) ? rowMonth.split('-') : ['2026', '11'];
+            const mParts = (rowMonth && rowMonth.includes('-')) ? rowMonth.split('-') : ['2026', '12'];
             const fechaExacta = `${String(rowDay).padStart(2, '0')}/${mParts[1]}/${mParts[0]}`;
             const horasMesVal = this.getWorkerMonthHours(w, EnterpriseState.selectedMonth === 'all_history' ? 'all_history' : rowMonth);
             return {
@@ -8340,20 +8538,20 @@
           };
         });
 
-        let filename = `SIFU_Control_Horario_${EnterpriseState.selectedMonth || '2026-11'}`;
+        let filename = `SIFU_Control_Horario_${EnterpriseState.selectedMonth || DEFAULT_ACTIVE_MONTH}`;
         let sheetName = 'Fichajes_Filtrados';
         if (isRowDaily) {
           if (f.selectedDay === 'all') {
-            filename = `SIFU_Control_Horario_Desglose_${EnterpriseState.selectedMonth || '2026-11'}`;
+            filename = `SIFU_Control_Horario_Desglose_${EnterpriseState.selectedMonth || DEFAULT_ACTIVE_MONTH}`;
             sheetName = 'Desglose_Mes';
           } else if (selectedDays.length === 1) {
-            filename = `SIFU_Control_Horario_Dia_${selectedDays[0]}_${EnterpriseState.selectedMonth || '2026-11'}`;
+            filename = `SIFU_Control_Horario_Dia_${selectedDays[0]}_${EnterpriseState.selectedMonth || DEFAULT_ACTIVE_MONTH}`;
             sheetName = `Dia_${selectedDays[0]}`;
           } else if (selectedDays.length > 1) {
             const tag = isContiguousDayRange(selectedDays)
               ? `${selectedDays[0]}_al_${selectedDays[selectedDays.length - 1]}`
               : selectedDays.slice(0, 5).join('-');
-            filename = `SIFU_Control_Horario_Dias_${tag}_${EnterpriseState.selectedMonth || '2026-11'}`;
+            filename = `SIFU_Control_Horario_Dias_${tag}_${EnterpriseState.selectedMonth || DEFAULT_ACTIVE_MONTH}`;
             sheetName = 'Varios_Dias';
           }
         }
@@ -8416,8 +8614,8 @@
         const isRowDaily = this.isDailyRowsView();
         const selectedDays = getNormalizedSelectedDays(f);
         const fallbackDay = selectedDays[0] || String(new Date().getDate()).padStart(2, '0');
-        const fallbackMonth = EnterpriseState.selectedMonth === 'all_history' ? '2026-11' : (EnterpriseState.selectedMonth || '2026-11');
-        const monthLabel = EnterpriseState.selectedMonth === '2026-11' ? 'Noviembre 2026' : (EnterpriseState.selectedMonth === '2026-10' ? 'Octubre 2026' : 'Histórico Consolidado');
+        const fallbackMonth = EnterpriseState.selectedMonth === 'all_history' ? DEFAULT_ACTIVE_MONTH : (EnterpriseState.selectedMonth || DEFAULT_ACTIVE_MONTH);
+        const monthLabel = formatMonthFull(EnterpriseState.selectedMonth);
         const dayFilterLabel = formatDaySelectionSummary(f, EnterpriseState.selectedMonth);
         const gestorLabel = (!f.gestor || f.gestor === 'all' || f.gestor === 'todos') ? 'Todos los Gestores' : f.gestor;
         const rawStatus = f.validationStatus || f.status || 'todos';
@@ -8435,7 +8633,7 @@
           const w = item._workerRef || item;
           const rowMonth = item.rowMonth || fallbackMonth;
           const rowDay = item.rowDay || fallbackDay;
-          let colMes = rowMonth === '2026-11' ? 'Nov 2026' : (rowMonth === '2026-10' ? 'Oct 2026' : 'Histórico');
+          let colMes = EnterpriseState.selectedMonth === 'all_history' && !item.rowMonth ? 'Histórico' : formatMonthShort(rowMonth);
           let colDia = isRowDaily ? `Día ${rowDay}` : 'Todo el mes';
           let colEstado = '';
           let colEntrada = '--:--';
@@ -9042,6 +9240,7 @@
 
       EnterpriseState.regularizaciones[targetDni] = record;
       EnterpriseState.regularizaciones[originalDni] = { ...record, status: 'CUBIERTO_POR_SUPLENTE' };
+      EnterpriseState._timeCacheVersion = (EnterpriseState._timeCacheVersion || 0) + 1;
       localStorage.setItem('sifu_ent_regularizaciones', JSON.stringify(EnterpriseState.regularizaciones));
 
       EnterpriseState.auditLog.unshift({
