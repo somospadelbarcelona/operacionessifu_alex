@@ -41,12 +41,33 @@ def _load_existing_store() -> Dict[str, Any]:
         return {}
 
 
+def _find_git_exe() -> str:
+    """Resuelve git.exe incluso si solo está instalado vía GitHub Desktop."""
+    import glob
+    import shutil
+    found = shutil.which("git")
+    if found:
+        return found
+    candidates = [
+        r"C:\Program Files\Git\cmd\git.exe",
+        r"C:\Program Files (x86)\Git\cmd\git.exe",
+        os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "Git", "cmd", "git.exe"),
+    ]
+    ghd_glob = os.path.join(os.environ.get("LOCALAPPDATA", ""), "GitHubDesktop", "app-*", "resources", "app", "git", "cmd", "git.exe")
+    candidates.extend(sorted(glob.glob(ghd_glob), reverse=True))
+    for path in candidates:
+        if path and os.path.isfile(path):
+            return path
+    return "git"
+
+
 def _git_push_rbac_store(reason: str) -> None:
     """Hace commit y push únicamente de rbac_store.json en segundo plano."""
     if os.environ.get("SIFU_DISABLE_AUTO_GIT_PUSH", "").strip() in ("1", "true", "yes"):
         return
     with _GIT_LOCK:
         try:
+            git_exe = _find_git_exe()
             creationflags = 0x08000000 if os.name == "nt" else 0  # CREATE_NO_WINDOW
             run_kw = dict(
                 cwd=BASE_DIR,
@@ -56,9 +77,9 @@ def _git_push_rbac_store(reason: str) -> None:
                 timeout=35,
                 creationflags=creationflags,
             )
-            subprocess.run(["git", "add", "--", "rbac_store.json"], **run_kw)
+            subprocess.run([git_exe, "add", "--", "rbac_store.json"], **run_kw)
             diff_res = subprocess.run(
-                ["git", "diff", "--cached", "--quiet", "--", "rbac_store.json"],
+                [git_exe, "diff", "--cached", "--quiet", "--", "rbac_store.json"],
                 **run_kw,
             )
             if diff_res.returncode == 0:
@@ -66,22 +87,22 @@ def _git_push_rbac_store(reason: str) -> None:
 
             msg = f"Auto-sync RBAC: {reason}".strip() if reason else "Auto-sync RBAC"
             commit_res = subprocess.run(
-                ["git", "commit", "-m", msg, "--", "rbac_store.json"],
+                [git_exe, "commit", "-m", msg, "--", "rbac_store.json"],
                 **run_kw,
             )
             if commit_res.returncode != 0:
                 print(f"[RBAC-SYNC] git commit falló: {commit_res.stderr.strip()}")
                 return
 
-            push_res = subprocess.run(["git", "push", "origin", "main"], **run_kw)
+            push_res = subprocess.run([git_exe, "push", "origin", "main"], **run_kw)
             if push_res.returncode != 0:
                 # Reintento tras pull --rebase --autostash si el remoto avanzó
                 pull_res = subprocess.run(
-                    ["git", "pull", "--rebase", "--autostash", "origin", "main"],
+                    [git_exe, "pull", "--rebase", "--autostash", "origin", "main"],
                     **run_kw,
                 )
                 if pull_res.returncode == 0:
-                    push_res = subprocess.run(["git", "push", "origin", "main"], **run_kw)
+                    push_res = subprocess.run([git_exe, "push", "origin", "main"], **run_kw)
             if push_res.returncode == 0:
                 print(f"[RBAC-SYNC] rbac_store.json publicado en GitHub ({msg})")
             else:
