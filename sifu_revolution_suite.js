@@ -92,12 +92,268 @@
   }
 
   // ==========================================================================
-  // FALLBACK LOCAL EN MEMORIA (si el usuario abre index.html sin arrancar :5010)
+  // FALLBACK LOCAL EN MEMORIA (100% OPERATIVO EN INTERNET / GITHUB PAGES)
   // ==========================================================================
+  function _normStr(s) {
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  }
+
+  function _matchesGestorFilter(workerGestor, filterVal) {
+    const f = _normStr(filterVal);
+    if (!f || f === 'todos') return true;
+    const g = _normStr(workerGestor);
+    if (!g) return false;
+    if (g.includes(f) || f.includes(g)) return true;
+    // Coincidencia por apellido principal (ej. "Coscolin", "Garayshina", "Serra")
+    const fTokens = f.split(/\s+/).filter(t => t.length >= 4);
+    return fTokens.length > 0 && fTokens.every(t => g.includes(t));
+  }
+
+  async function ensureLocalDatasetsLoaded() {
+    if (window.SifuLazyLoader && typeof window.SifuLazyLoader.ensureForModule === 'function') {
+      try {
+        await window.SifuLazyLoader.ensureForModule('war_room');
+      } catch (e) {}
+    }
+  }
+
+  function getLocalHoWorkers() {
+    const hc = window.HO_CARTERAS_PAYLOAD;
+    if (hc && Array.isArray(hc.trabajadores) && hc.trabajadores.length) return hc.trabajadores;
+    return [];
+  }
+
+  function getLocalFichajesWorkers() {
+    const fc = window.FICHAJES_CONTRASTE_PAYLOAD;
+    if (fc && Array.isArray(fc.trabajadores) && fc.trabajadores.length) return fc.trabajadores;
+    return [];
+  }
+
+  function computeLocalLiveSnapshot(gestorFilter) {
+    const hoWorkers = getLocalHoWorkers();
+    const fcWorkers = getLocalFichajesWorkers();
+
+    // 1. No fichados hoy (desde contraste real CTI/App)
+    const noFichadosList = fcWorkers.filter(w => {
+      const est = String(w.estado_hoy || '').toUpperCase();
+      if (est !== 'NO_FICHADO') return false;
+      const gName = w.gestor_corto || w.gestor_nombre || '';
+      return _matchesGestorFilter(gName, gestorFilter);
+    });
+
+    // 2. Vacaciones sin asignar HO (operarios activos sin baja con vac_restantes > 0)
+    const hoFiltered = hoWorkers.filter(w => {
+      const gName = w.responsable_corto || w.responsable_rrhh || w.gestor_proyecto_principal_nombre || '';
+      return _matchesGestorFilter(gName, gestorFilter);
+    });
+    const vacList = hoFiltered
+      .filter(w => !w.en_baja && Number(w.vac_restantes || 0) > 0)
+      .sort((a, b) => Number(b.vac_restantes || 0) - Number(a.vac_restantes || 0));
+    const diasPendSinBaja = Math.round(vacList.reduce((acc, w) => acc + Number(w.vac_restantes || 0), 0) * 10) / 10;
+    const opCeroImputados = vacList.filter(w => Number(w.vac_tomados || 0) <= 0).length;
+
+    // 3. Bajas IT sin suplente
+    const bajasSource = hoFiltered.length ? hoFiltered : getLocalWorkers().filter(w => _matchesGestorFilter(w.gestor_corto || w.manager, gestorFilter));
+    const bajasList = bajasSource.filter(w => {
+      const isBaja = Boolean(w.en_baja || w.isBajaIT || String(w.estado_hoy || '').toUpperCase().includes('BAJA'));
+      const sinSuplente = !String(w.suplente || '').trim();
+      return isBaja && sinSuplente;
+    });
+
+    // 4. Contratos a vencer (próximos 60 días o vencidos en los últimos 7 días)
+    const contratosList = hoFiltered
+      .filter(w => {
+        const d = w.dias_fin_contrato;
+        if (d === null || d === undefined || d === '') return false;
+        const n = Number(d);
+        return Number.isFinite(n) && n >= -7 && n <= 60;
+      })
+      .sort((a, b) => Number(a.dias_fin_contrato) - Number(b.dias_fin_contrato));
+
+    return {
+      ho_ts: (window.HO_CARTERAS_PAYLOAD && window.HO_CARTERAS_PAYLOAD.timestamp) || '',
+      fc_ts: (window.FICHAJES_CONTRASTE_PAYLOAD && window.FICHAJES_CONTRASTE_PAYLOAD.fecha_sincronizacion) || '',
+      noFichadosList,
+      vacList,
+      bajasList,
+      contratosList,
+      kpis: {
+        vac: {
+          dias_pendientes_sin_baja: diasPendSinBaja,
+          op_con_pendientes_sin_baja: vacList.length,
+          op_con_cero_imputados_sin_baja: opCeroImputados
+        },
+        ho_ts: (window.HO_CARTERAS_PAYLOAD && window.HO_CARTERAS_PAYLOAD.timestamp) || '',
+        no_fichados: noFichadosList.length,
+        bajas: bajasList.length,
+        contratos: contratosList.length
+      }
+    };
+  }
+
+  function buildLocalCopilotResponse(text, gestorFilter) {
+    const snap = computeLocalLiveSnapshot(gestorFilter);
+    const q = _normStr(text);
+    const gestorLabel = (!gestorFilter || gestorFilter === 'todos') ? 'Todos los Gestores' : gestorFilter;
+
+    if (q.includes('no ha fichado') || q.includes('no fichad') || q.includes('sin fichaje')) {
+      const rows = snap.noFichadosList.map(w => [
+        w.nombre || 'Sin nombre',
+        w.servicio || w.cliente || 'Sin servicio',
+        w.gestor_corto || w.gestor_nombre || '—',
+        w.diagnostico_hoy || w.estado_hoy || 'NO_FICHADO',
+        w.ultimo_fichaje || 'Sin registro'
+      ]);
+      return {
+        role: 'bot',
+        text: `### 🚨 No Fichados Hoy · ${gestorLabel}\nSe detectan **${rows.length} operarios** con turno planificado sin fichaje registrado en CTI/App${snap.fc_ts ? ` (sincronizado ${snap.fc_ts})` : ''}.`,
+        table: {
+          title: `No Fichados Hoy (${rows.length})`,
+          columns: ['Operario', 'Servicio / Centro', 'Gestor', 'Estado Hoy', 'Último Fichaje'],
+          rows
+        },
+        followups: ['¿Cuántas vacaciones pendientes sin asignar hay en HO?', '¿Qué bajas IT están sin suplente?', 'Contratos que vencen pronto'],
+        mode: '☁️ Modo Web Autónomo (Datos SAP HO + Fichajes en vivo)'
+      };
+    }
+
+    if (q.includes('vacacion')) {
+      const rows = snap.vacList.map(w => [
+        w.nombre || 'Sin nombre',
+        w.proyecto_principal_nombre || w.cliente_principal || w.nom_centro || 'Sin centro',
+        w.responsable_corto || w.responsable_rrhh || '—',
+        `${Number(w.vac_restantes || 0)} d`,
+        `${Number(w.vac_tomados || 0)} / ${Number(w.vac_totales || 0)} d`
+      ]);
+      return {
+        role: 'bot',
+        text: `### 🏖️ Vacaciones Sin Asignar HO · ${gestorLabel}\nTotal: **${snap.kpis.vac.dias_pendientes_sin_baja} días pendientes** repartidos en **${snap.kpis.vac.op_con_pendientes_sin_baja} operarios** activos sin baja (${snap.kpis.vac.op_con_cero_imputados_sin_baja} con 0 días disfrutados)${snap.ho_ts ? ` · Datos SAP HO: ${snap.ho_ts}` : ''}.`,
+        table: {
+          title: `Vacaciones Pendientes HO (${rows.length} operarios)`,
+          columns: ['Operario', 'Servicio / Centro', 'Gestor', 'Pendientes', 'Tomados / Totales'],
+          rows
+        },
+        followups: ['¿Quién no ha fichado hoy?', '¿Qué bajas IT están sin suplente?', 'Contratos que vencen pronto'],
+        mode: '☁️ Modo Web Autónomo (Datos SAP HO en vivo)'
+      };
+    }
+
+    if (q.includes('baja') || q.includes('suplente')) {
+      const rows = snap.bajasList.map(w => [
+        w.nombre || w.empleado || 'Sin nombre',
+        w.proyecto_principal_nombre || w.cliente_principal || w.servicio || w.nom_centro || 'Sin centro',
+        w.responsable_corto || w.gestor_corto || w.responsable_rrhh || '—',
+        w.horario_habitual || `${w.horas_semana || '—'} h/sem`,
+        w.telefono || '—'
+      ]);
+      return {
+        role: 'bot',
+        text: `### 🩺 Bajas IT Sin Suplente · ${gestorLabel}\nHay **${rows.length} operarios** en situación de Baja IT activa sin suplente asignado.`,
+        table: {
+          title: `Bajas IT Sin Suplente (${rows.length})`,
+          columns: ['Operario', 'Servicio / Centro', 'Gestor', 'Jornada / Horario', 'Teléfono'],
+          rows
+        },
+        followups: ['¿Quién no ha fichado hoy?', '¿Cuántas vacaciones pendientes sin asignar hay en HO?', 'Contratos que vencen pronto'],
+        mode: '☁️ Modo Web Autónomo (Datos SAP HO en vivo)'
+      };
+    }
+
+    if (q.includes('contrato') || q.includes('vence')) {
+      const rows = snap.contratosList.map(w => [
+        w.nombre || 'Sin nombre',
+        w.proyecto_principal_nombre || w.cliente_principal || w.nom_centro || 'Sin centro',
+        w.responsable_corto || w.responsable_rrhh || '—',
+        w.tipo_contrato || 'Temporal',
+        w.fin_contrato || '—',
+        `${w.dias_fin_contrato} d`
+      ]);
+      return {
+        role: 'bot',
+        text: `### 📅 Contratos Próximos a Vencer (≤ 60 días) · ${gestorLabel}\nSe detectan **${rows.length} contratos temporales** próximos a vencimiento.`,
+        table: {
+          title: `Contratos a Vencer (${rows.length})`,
+          columns: ['Operario', 'Servicio / Centro', 'Gestor', 'Tipo', 'Fin Contrato', 'Días'],
+          rows
+        },
+        followups: ['¿Quién no ha fichado hoy?', '¿Cuántas vacaciones pendientes sin asignar hay en HO?', '¿Qué bajas IT están sin suplente?'],
+        mode: '☁️ Modo Web Autónomo (Datos SAP HO en vivo)'
+      };
+    }
+
+    if (q.includes('compara gestor') || q.includes('gestores')) {
+      const byG = new Map();
+      getLocalHoWorkers().forEach(w => {
+        const g = (w.responsable_corto || w.responsable_rrhh || 'Sin gestor').trim();
+        if (!byG.has(g)) byG.set(g, { gestor: g, op: 0, bajas: 0, vacD: 0, cont: 0 });
+        const r = byG.get(g);
+        r.op += 1;
+        if (w.en_baja) r.bajas += 1;
+        else if (Number(w.vac_restantes || 0) > 0) r.vacD += Number(w.vac_restantes || 0);
+        if (w.dias_fin_contrato != null && Number(w.dias_fin_contrato) >= -7 && Number(w.dias_fin_contrato) <= 60) r.cont += 1;
+      });
+      const rows = Array.from(byG.values())
+        .sort((a, b) => b.op - a.op)
+        .map(r => [r.gestor, String(r.op), String(r.bajas), `${Math.round(r.vacD)} d`, String(r.cont)]);
+      return {
+        role: 'bot',
+        text: `### 📊 Comparativa de Gestores (SAP HO)\nResumen operativo consolidado de los **${rows.length} gestores** activos.`,
+        table: {
+          title: `Comparativa de Gestores (${rows.length})`,
+          columns: ['Gestor', 'Operarios', 'Bajas IT', 'Vac. Pendientes', 'Contratos ≤60d'],
+          rows
+        },
+        followups: ['¿Quién no ha fichado hoy?', '¿Cuántas vacaciones pendientes sin asignar hay en HO?'],
+        mode: '☁️ Modo Web Autónomo (Datos SAP HO en vivo)'
+      };
+    }
+
+    // Búsqueda libre en HO + Fichajes
+    const hoMatches = getLocalHoWorkers().filter(w => {
+      const gName = w.responsable_corto || w.responsable_rrhh || '';
+      if (!_matchesGestorFilter(gName, gestorFilter)) return false;
+      const hay = _normStr(`${w.nombre} ${w.dni} ${w.proyecto_principal_nombre} ${w.cliente_principal} ${w.nom_centro} ${gName} ${w.sociedad}`);
+      return hay.includes(q);
+    });
+    if (hoMatches.length) {
+      const rows = hoMatches.slice(0, 60).map(w => [
+        w.nombre || 'Sin nombre',
+        w.proyecto_principal_nombre || w.cliente_principal || w.nom_centro || 'Sin centro',
+        w.responsable_corto || w.responsable_rrhh || '—',
+        w.en_baja ? 'BAJA IT' : (w.de_vacaciones ? 'VACACIONES' : (w.estado_hoy || 'ACTIVO')),
+        `${Number(w.vac_restantes || 0)} d vac.`
+      ]);
+      return {
+        role: 'bot',
+        text: `### 🔍 Resultados para "${text}" · ${gestorLabel}\nEncontrados **${hoMatches.length} operarios** en cartera SAP HO.`,
+        table: {
+          title: `Coincidencias para "${text}" (${rows.length})`,
+          columns: ['Operario', 'Servicio / Centro', 'Gestor', 'Estado', 'Vacaciones'],
+          rows
+        },
+        followups: ['¿Quién no ha fichado hoy?', '¿Cuántas vacaciones pendientes sin asignar hay en HO?', '¿Qué bajas IT están sin suplente?'],
+        mode: '☁️ Modo Web Autónomo (Datos SAP HO en vivo)'
+      };
+    }
+
+    const hits = localSearchFallback(text).results;
+    return {
+      role: 'bot',
+      text: hits.length
+        ? `### 🔍 Resultados para "${text}"\n` + hits.slice(0, 10).map(h => `- **${h.title}** (${h.subtitle}) \`${h.badge}\``).join('\n')
+        : `No se encontraron coincidencias para **"${text}"** en ${gestorLabel}. Prueba con un nombre, servicio, "vacaciones", "no fichados", "bajas" o "contratos".`,
+      followups: ['¿Quién no ha fichado hoy?', '¿Cuántas vacaciones pendientes sin asignar hay en HO?', '¿Qué bajas IT están sin suplente?', 'Contratos que vencen pronto'],
+      mode: '☁️ Modo Web Autónomo'
+    };
+  }
+
   function getLocalWorkers() {
     if (window.SifuEnterprisePlatform && typeof window.SifuEnterprisePlatform.getConsolidatedWorkers === 'function') {
-      return window.SifuEnterprisePlatform.getConsolidatedWorkers() || [];
+      const w = window.SifuEnterprisePlatform.getConsolidatedWorkers();
+      if (Array.isArray(w) && w.length) return w;
     }
+    const ho = getLocalHoWorkers();
+    if (ho.length) return ho;
     if (Array.isArray(window.CMH_BCN_DATASET)) return window.CMH_BCN_DATASET;
     return [];
   }
@@ -206,7 +462,7 @@
         });
       }
       getLocalWorkers().forEach(w => {
-        const name = (w.gestor_corto || w.manager || '').trim();
+        const name = (w.responsable_corto || w.gestor_corto || w.manager || w.responsable_rrhh || '').trim();
         if (!name) return;
         const k = norm(name);
         if (!map.has(k)) map.set(k, { name, workers: 0, services: 0 });
@@ -1307,7 +1563,15 @@
   let _copilotLiveKpis = null;
 
   async function refreshCopilotLiveKpis() {
-    if (!State.apiOnline) return;
+    if (!State.apiOnline) {
+      await ensureLocalDatasetsLoaded();
+      populateManagersDropdown();
+      const snap = computeLocalLiveSnapshot(State.gestorFilter);
+      _copilotLiveKpis = snap.kpis;
+      const grid = document.getElementById('srev-clean-kpi-grid');
+      if (grid) grid.innerHTML = buildCleanKpiCardsHtml();
+      return;
+    }
     try {
       const [vac, unc, rad] = await Promise.all([
         apiFetch(`/api/v2/vacaciones/pendientes?gestor=${encodeURIComponent(State.gestorFilter)}`, { timeout: 4000 }),
@@ -1403,13 +1667,13 @@
       </div>
     `;
 
-    refreshCopilotLiveKpis();
-
-    // Auto-cargar Vacaciones Sin Asignar HO la primera vez para que nunca salga vacío
-    if (lastBotIdx < 0 && State.apiOnline && !State._autoLoadedClean) {
-      State._autoLoadedClean = true;
-      selectCleanCard('vacaciones', '¿Cuántas vacaciones pendientes sin asignar hay en HO?');
-    }
+    refreshCopilotLiveKpis().then(() => {
+      // Auto-cargar Vacaciones Sin Asignar HO la primera vez para que nunca salga vacío (tanto en :5010 como en web)
+      if (lastBotIdx < 0 && !State._autoLoadedClean) {
+        State._autoLoadedClean = true;
+        selectCleanCard('vacaciones', '¿Cuántas vacaciones pendientes sin asignar hay en HO?');
+      }
+    });
   }
 
   function toggleVoiceOut(enabled) {
@@ -1477,10 +1741,8 @@
           mode: res.mode || '⚡ Motor Agéntico Local (0 Tokens · Gratis)'
         };
       } else {
-        const hits = localSearchFallback(text).results;
-        botMsg.text = hits.length
-          ? `Resultados en memoria local para "${text}":\n` + hits.slice(0, 6).map(h => `- **${h.title}** (${h.subtitle}) \`${h.badge}\``).join('\n')
-          : 'Inicia el servidor SQLite (:5010) con Iniciar_SIFU_Unified_Pro.bat para habilitar todas las habilidades gratuitas del Copiloto.';
+        await ensureLocalDatasetsLoaded();
+        botMsg = buildLocalCopilotResponse(text, State.gestorFilter);
       }
     } catch (e) {
       botMsg.text = `⚠️ Error consultando al Copiloto: ${e.message}`;
@@ -1505,7 +1767,40 @@
   async function loadBriefingData() {
     const body = document.getElementById('srev-suite-body');
     if (!State.apiOnline) {
-      body.innerHTML = `<div class="srev-card"><h3>☀️ Morning Briefing requiere el Cerebro SQLite (:5010)</h3><p>Ejecuta <code>Iniciar_SIFU_Unified_Pro.bat</code> para generar el parte matinal automático.</p></div>`;
+      await ensureLocalDatasetsLoaded();
+      const snap = computeLocalLiveSnapshot(State.gestorFilter);
+      const gLabel = (!State.gestorFilter || State.gestorFilter === 'todos') ? 'Toda la Delegación' : State.gestorFilter;
+      const nowStr = new Date().toLocaleString('es-ES');
+      const report = [
+        `☀️ PARTE OPERATIVO SIFU · ${gLabel} (${nowStr})`,
+        `====================================================`,
+        `🚨 No fichados hoy (CTI/App): ${snap.kpis.no_fichados}`,
+        `🏖️ Vacaciones sin asignar HO: ${snap.kpis.vac.dias_pendientes_sin_baja} días (${snap.kpis.vac.op_con_pendientes_sin_baja} operarios sin baja)`,
+        `🩺 Bajas IT sin suplente: ${snap.kpis.bajas}`,
+        `📅 Contratos a vencer (≤ 60d): ${snap.kpis.contratos}`,
+        ``,
+        `Top No Fichados Hoy:`,
+        ...(snap.noFichadosList.slice(0, 10).map(w => ` - ${w.nombre} (${w.servicio || w.cliente || 'Sin servicio'}) · ${w.gestor_corto || ''}`)),
+        ``,
+        `Top Bajas IT sin Suplente:`,
+        ...(snap.bajasList.slice(0, 10).map(w => ` - ${w.nombre} (${w.proyecto_principal_nombre || w.nom_centro || 'Sin centro'}) · ${w.responsable_corto || ''}`))
+      ].join('\n');
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(report)}`;
+      const mailUrl = `mailto:?subject=${encodeURIComponent('Parte Operativo SIFU - ' + gLabel)}&body=${encodeURIComponent(report)}`;
+      State.briefingData = { generated_at: nowStr, text_report: report, whatsapp_url: waUrl, mailto_url: mailUrl };
+      body.innerHTML = `
+        <div class="srev-card">
+          <div class="srev-card-header">
+            <h3>☀️ Parte del Día (Modo Web) · ${esc(nowStr)}</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="srev-btn srev-btn-primary" onclick="SifuRevolutionSuite.copyBriefing()">📋 Copiar Informe</button>
+              <a class="srev-btn srev-btn-ghost" href="${esc(mailUrl)}">📧 Abrir en Email</a>
+              <a class="srev-btn srev-btn-wa" href="${esc(waUrl)}" target="_blank" rel="noopener">📲 Enviar WhatsApp</a>
+            </div>
+          </div>
+          <pre class="srev-briefing-pre">${esc(report)}</pre>
+        </div>
+      `;
       return;
     }
     body.innerHTML = `<div class="srev-card" style="text-align:center; padding:40px;">⏳ Compilando Morning Briefing ejecutivo...</div>`;
