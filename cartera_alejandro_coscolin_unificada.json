@@ -27163,7 +27163,7 @@
                   "origen": "APP"
                 }
               ],
-              "horas_trabajadas": 3.32,
+              "horas_trabajadas": 4.01,
               "estado": "EN_CURSO"
             },
             "06": {
@@ -27454,7 +27454,7 @@
           },
           "resumen": {
             "dias_trabajados": 18,
-            "horas_totales": 186.42,
+            "horas_totales": 187.11,
             "incidencias": 0
           }
         }
