@@ -2224,7 +2224,10 @@
         }
         // Módulo 5 - Brigadas BCN (mismo módulo completo para todos los roles autorizados)
         if (moduleId === 'brigada_bcn') {
-          if (window.SifuLazyLoader && !window.SifuLazyLoader.isReadyForModule(moduleId, subModuleId)) {
+          const _bLazyKey = `${moduleId}|${subModuleId || ''}`;
+          EnterpriseState._lazyAttempted = EnterpriseState._lazyAttempted || {};
+          if (window.SifuLazyLoader && !window.SifuLazyLoader.isReadyForModule(moduleId, subModuleId) && !EnterpriseState._lazyAttempted[_bLazyKey]) {
+            EnterpriseState._lazyAttempted[_bLazyKey] = true;
             EnterpriseState._lazyNavToken = (EnterpriseState._lazyNavToken || 0) + 1;
             const reqToken = EnterpriseState._lazyNavToken;
             viewport.classList.remove('no-padding');
@@ -2249,7 +2252,10 @@
       }
 
       // Lazy-loading de datasets pesados bajo demanda por módulo (Fase 3)
-      if (window.SifuLazyLoader && !window.SifuLazyLoader.isReadyForModule(moduleId, subModuleId)) {
+      const _lazyKey = `${moduleId}|${subModuleId || ''}`;
+      EnterpriseState._lazyAttempted = EnterpriseState._lazyAttempted || {};
+      if (window.SifuLazyLoader && !window.SifuLazyLoader.isReadyForModule(moduleId, subModuleId) && !EnterpriseState._lazyAttempted[_lazyKey]) {
+        EnterpriseState._lazyAttempted[_lazyKey] = true;
         EnterpriseState._lazyNavToken = (EnterpriseState._lazyNavToken || 0) + 1;
         const reqToken = EnterpriseState._lazyNavToken;
         viewport.classList.remove('no-padding');

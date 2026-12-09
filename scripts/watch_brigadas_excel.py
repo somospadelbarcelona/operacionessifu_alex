@@ -605,17 +605,20 @@ def push_sqlite_to_supabase(url, key, limit_uncovered=300):
 
 
 def main():
-    # Evitar instancias duplicadas cuando la Tarea Programada verifica cada 5 min
+    # Evitar instancias duplicadas con lock atómico de archivo (Windows msvcrt)
+    lock_file = os.path.join(BASE_DIR, ".brigadas_watcher.lock")
+    lock_fh = None
+    try:
+        import msvcrt
+        lock_fh = open(lock_file, "a+b")
+        lock_fh.seek(0)
+        msvcrt.locking(lock_fh.fileno(), msvcrt.LK_NBLCK, 1)
+    except OSError:
+        return  # Ya hay otra instancia corriendo sana
+    except Exception:
+        pass
     pid_file = os.path.join(BASE_DIR, ".brigadas_watcher.pid")
     try:
-        if os.path.exists(pid_file):
-            old_pid = int(open(pid_file, "r").read().strip() or "0")
-            if old_pid > 0 and old_pid != os.getpid():
-                try:
-                    os.kill(old_pid, 0)
-                    return  # Ya está corriendo sano
-                except OSError:
-                    pass
         with open(pid_file, "w") as pf:
             pf.write(str(os.getpid()))
     except Exception:

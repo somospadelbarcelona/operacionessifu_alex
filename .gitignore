@@ -19,3 +19,5 @@ venv/
 # Playwright
 .playwright/
 test-results/
+
+.brigadas_watcher.lock
