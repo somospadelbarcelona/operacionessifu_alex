@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "fecha_sincronizacion": "29/12/2026 14:16:48",
-  "generado_iso": "2026-12-29T14:16:48.688775",
-  "duracion_seg": 82.42,
+  "fecha_sincronizacion": "29/12/2026 21:25:49",
+  "generado_iso": "2026-12-29T21:25:49.327335",
+  "duracion_seg": 90.28,
   "mes_actual": "2026-12",
   "meses_disponibles": [
     "2026-12"
@@ -13,18 +13,18 @@
     "fallidos": 0,
     "sin_acceso": 0,
     "obsoletos": 0,
-    "proxima_sync_iso": "2026-12-29T14:31:48.688775",
+    "proxima_sync_iso": "2026-12-29T21:40:49.327335",
     "intervalo_min": 15,
     "en_curso": false
   },
   "kpis": {
-    "trabajando_ahora": 11,
-    "finalizados_hoy": 13,
-    "no_fichados_hoy_previstos": 31,
+    "trabajando_ahora": 4,
+    "finalizados_hoy": 25,
+    "no_fichados_hoy_previstos": 26,
     "bajas": 15,
     "vacaciones": 0,
     "incidencias_hoy": 0,
-    "horas_mes_total": 2697.14
+    "horas_mes_total": 2776.8
   },
   "total_trabajadores": 70,
   "trabajadores": [
@@ -51,7 +51,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:16:54.507773",
+      "ultima_consulta_ok": "2026-12-29T21:25:55.464684",
       "datos_obsoletos": false,
       "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
@@ -1164,7 +1164,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:00.185773",
+      "ultima_consulta_ok": "2026-12-29T21:26:01.021208",
       "datos_obsoletos": false,
       "estado_hoy": "BAJA_IT",
       "estado_semaforo": "baja",
@@ -1653,16 +1653,16 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:16:54.281689",
+      "ultima_consulta_ok": "2026-12-29T21:25:55.685710",
       "datos_obsoletos": false,
-      "estado_hoy": "TRABAJANDO",
+      "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (19 días, 37 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (19 días, 38 marcajes)",
       "ultimo_fichaje": {
         "fecha": "29/12/2026",
-        "hora": "14:37:40",
-        "tipo": "Entrada",
-        "isEntrada": true,
+        "hora": "20:54:30",
+        "tipo": "Salida",
+        "isEntrada": false,
         "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
         "descanso": false
       },
@@ -2106,10 +2106,16 @@
                   "tipo": "Entrada",
                   "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
                   "descanso": false
+                },
+                {
+                  "hora": "20:54:30",
+                  "tipo": "Salida",
+                  "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
+                  "descanso": false
                 }
               ],
-              "horas_trabajadas": 0.0,
-              "estado": "EN_CURSO",
+              "horas_trabajadas": 6.28,
+              "estado": "COMPLETO",
               "turno_previsto": null,
               "retraso_min": null
             },
@@ -2130,16 +2136,16 @@
           },
           "resumen": {
             "dias_fichados": 19,
-            "dias_completos": 18,
+            "dias_completos": 19,
             "dias_incompletos": 0,
-            "horas_totales": 103.3,
+            "horas_totales": 109.58,
             "dias_previstos": 22,
             "dias_previstos_sin_fichar": 0,
             "cumplimiento_pct": 86.4
           }
         }
       },
-      "total_fichajes": 37,
+      "total_fichajes": 38,
       "dias_fichados": [
         "01",
         "02",
@@ -2164,6 +2170,14 @@
       "dias_naranja_count": 19,
       "dias_sin_fichar_count": 12,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "20:54:30",
+          "tipo": "Salida",
+          "isEntrada": false,
+          "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
+          "descanso": false
+        },
         {
           "fecha": "29/12/2026",
           "hora": "14:37:40",
@@ -2706,7 +2720,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:16:54.429152",
+      "ultima_consulta_ok": "2026-12-29T21:25:56.433024",
       "datos_obsoletos": false,
       "estado_hoy": "BAJA_IT",
       "estado_semaforo": "baja",
@@ -3195,7 +3209,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:16:54.324402",
+      "ultima_consulta_ok": "2026-12-29T21:25:56.463357",
       "datos_obsoletos": false,
       "estado_hoy": "BAJA_IT",
       "estado_semaforo": "baja",
@@ -4083,7 +4097,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:16:58.717996",
+      "ultima_consulta_ok": "2026-12-29T21:26:00.071671",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "noficha",
@@ -4571,7 +4585,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:16:58.818743",
+      "ultima_consulta_ok": "2026-12-29T21:26:00.518641",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "noficha",
@@ -5059,7 +5073,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:16:58.791803",
+      "ultima_consulta_ok": "2026-12-29T21:26:01.270050",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "nook",
@@ -5586,7 +5600,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:06.335849",
+      "ultima_consulta_ok": "2026-12-29T21:26:09.036116",
       "datos_obsoletos": false,
       "estado_hoy": "BAJA_IT",
       "estado_semaforo": "baja",
@@ -6075,16 +6089,16 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:03.209788",
+      "ultima_consulta_ok": "2026-12-29T21:26:04.675261",
       "datos_obsoletos": false,
-      "estado_hoy": "FINALIZADO",
+      "estado_hoy": "TRABAJANDO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (17 días, 24 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (17 días, 25 marcajes)",
       "ultimo_fichaje": {
         "fecha": "29/12/2026",
-        "hora": "02:00:34",
-        "tipo": "Salida",
-        "isEntrada": false,
+        "hora": "19:00:22",
+        "tipo": "Entrada",
+        "isEntrada": true,
         "punto": "SVO06834-P1-C018 - (LIM) CASINO LLORET",
         "descanso": false
       },
@@ -6448,10 +6462,16 @@
                   "tipo": "Salida",
                   "punto": "SVO06834-P1-C018 - (LIM) CASINO LLORET",
                   "descanso": false
+                },
+                {
+                  "hora": "19:00:22",
+                  "tipo": "Entrada",
+                  "punto": "SVO06834-P1-C018 - (LIM) CASINO LLORET",
+                  "descanso": false
                 }
               ],
               "horas_trabajadas": 0.0,
-              "estado": "SOLO_SALIDA",
+              "estado": "COMPLETO",
               "turno_previsto": null,
               "retraso_min": null
             },
@@ -6472,8 +6492,8 @@
           },
           "resumen": {
             "dias_fichados": 17,
-            "dias_completos": 7,
-            "dias_incompletos": 10,
+            "dias_completos": 8,
+            "dias_incompletos": 9,
             "horas_totales": 0.0,
             "dias_previstos": 22,
             "dias_previstos_sin_fichar": 0,
@@ -6481,7 +6501,7 @@
           }
         }
       },
-      "total_fichajes": 24,
+      "total_fichajes": 25,
       "dias_fichados": [
         "04",
         "05",
@@ -6504,6 +6524,14 @@
       "dias_naranja_count": 17,
       "dias_sin_fichar_count": 14,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "19:00:22",
+          "tipo": "Entrada",
+          "isEntrada": true,
+          "punto": "SVO06834-P1-C018 - (LIM) CASINO LLORET",
+          "descanso": false
+        },
         {
           "fecha": "29/12/2026",
           "hora": "02:00:34",
@@ -6895,11 +6923,11 @@
           "status": "FICHO"
         },
         "29": {
-          "isOrange": false,
+          "isOrange": true,
           "isCyan": false,
           "isRed": true,
           "isNoContrato": false,
-          "status": "HOY"
+          "status": "FICHO"
         },
         "30": {
           "isOrange": false,
@@ -6942,7 +6970,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:11.138741",
+      "ultima_consulta_ok": "2026-12-29T21:26:13.325886",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "noficha",
@@ -7430,7 +7458,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:03.167219",
+      "ultima_consulta_ok": "2026-12-29T21:26:05.786564",
       "datos_obsoletos": false,
       "estado_hoy": "TRABAJANDO",
       "estado_semaforo": "ok",
@@ -8081,7 +8109,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:04.648602",
+      "ultima_consulta_ok": "2026-12-29T21:26:05.701380",
       "datos_obsoletos": false,
       "estado_hoy": "BAJA_IT",
       "estado_semaforo": "baja",
@@ -8570,16 +8598,16 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:07.438687",
+      "ultima_consulta_ok": "2026-12-29T21:26:09.371157",
       "datos_obsoletos": false,
-      "estado_hoy": "TRABAJANDO",
+      "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (19 días, 36 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (19 días, 37 marcajes)",
       "ultimo_fichaje": {
         "fecha": "29/12/2026",
-        "hora": "14:35:49",
-        "tipo": "Entrada",
-        "isEntrada": true,
+        "hora": "16:45:24",
+        "tipo": "Salida",
+        "isEntrada": false,
         "punto": "PROY08324-P2-C001 - FCC AQUALIA SANT FELIU DE GUÍXOLS",
         "descanso": false
       },
@@ -9017,10 +9045,16 @@
                   "tipo": "Entrada",
                   "punto": "PROY08324-P2-C001 - FCC AQUALIA SANT FELIU DE GUÍXOLS",
                   "descanso": false
+                },
+                {
+                  "hora": "16:45:24",
+                  "tipo": "Salida",
+                  "punto": "PROY08324-P2-C001 - FCC AQUALIA SANT FELIU DE GUÍXOLS",
+                  "descanso": false
                 }
               ],
-              "horas_trabajadas": 0.0,
-              "estado": "EN_CURSO",
+              "horas_trabajadas": 2.16,
+              "estado": "COMPLETO",
               "turno_previsto": null,
               "retraso_min": null
             },
@@ -9041,16 +9075,16 @@
           },
           "resumen": {
             "dias_fichados": 19,
-            "dias_completos": 17,
+            "dias_completos": 18,
             "dias_incompletos": 1,
-            "horas_totales": 36.14,
+            "horas_totales": 38.3,
             "dias_previstos": 22,
             "dias_previstos_sin_fichar": 0,
             "cumplimiento_pct": 86.4
           }
         }
       },
-      "total_fichajes": 36,
+      "total_fichajes": 37,
       "dias_fichados": [
         "01",
         "02",
@@ -9075,6 +9109,14 @@
       "dias_naranja_count": 19,
       "dias_sin_fichar_count": 12,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "16:45:24",
+          "tipo": "Salida",
+          "isEntrada": false,
+          "punto": "PROY08324-P2-C001 - FCC AQUALIA SANT FELIU DE GUÍXOLS",
+          "descanso": false
+        },
         {
           "fecha": "29/12/2026",
           "hora": "14:35:49",
@@ -9609,7 +9651,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:07.486123",
+      "ultima_consulta_ok": "2026-12-29T21:26:10.396898",
       "datos_obsoletos": false,
       "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
@@ -10376,7 +10418,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:16.362104",
+      "ultima_consulta_ok": "2026-12-29T21:26:18.293044",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "noficha",
@@ -10864,7 +10906,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:10.625592",
+      "ultima_consulta_ok": "2026-12-29T21:26:13.790746",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "ok",
@@ -11515,7 +11557,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:11.615336",
+      "ultima_consulta_ok": "2026-12-29T21:26:13.910549",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "noficha",
@@ -12003,16 +12045,16 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:11.719911",
+      "ultima_consulta_ok": "2026-12-29T21:26:15.057110",
       "datos_obsoletos": false,
-      "estado_hoy": "TRABAJANDO",
+      "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (8 días, 14 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (8 días, 15 marcajes)",
       "ultimo_fichaje": {
         "fecha": "29/12/2026",
-        "hora": "12:36:39",
-        "tipo": "Entrada",
-        "isEntrada": true,
+        "hora": "20:45:04",
+        "tipo": "Salida",
+        "isEntrada": false,
         "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
         "descanso": false
       },
@@ -12307,10 +12349,16 @@
                   "tipo": "Entrada",
                   "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
                   "descanso": false
+                },
+                {
+                  "hora": "20:45:04",
+                  "tipo": "Salida",
+                  "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
+                  "descanso": false
                 }
               ],
-              "horas_trabajadas": 0.0,
-              "estado": "EN_CURSO",
+              "horas_trabajadas": 8.14,
+              "estado": "COMPLETO",
               "turno_previsto": null,
               "retraso_min": null
             },
@@ -12331,16 +12379,16 @@
           },
           "resumen": {
             "dias_fichados": 8,
-            "dias_completos": 6,
+            "dias_completos": 7,
             "dias_incompletos": 1,
-            "horas_totales": 48.97,
+            "horas_totales": 57.11,
             "dias_previstos": 22,
             "dias_previstos_sin_fichar": 0,
             "cumplimiento_pct": 36.4
           }
         }
       },
-      "total_fichajes": 14,
+      "total_fichajes": 15,
       "dias_fichados": [
         "01",
         "02",
@@ -12354,6 +12402,14 @@
       "dias_naranja_count": 8,
       "dias_sin_fichar_count": 23,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "20:45:04",
+          "tipo": "Salida",
+          "isEntrada": false,
+          "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
+          "descanso": false
+        },
         {
           "fecha": "29/12/2026",
           "hora": "12:36:39",
@@ -12712,7 +12768,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:14.888613",
+      "ultima_consulta_ok": "2026-12-29T21:26:17.967304",
       "datos_obsoletos": false,
       "estado_hoy": "BAJA_IT",
       "estado_semaforo": "baja",
@@ -13201,7 +13257,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:15.263091",
+      "ultima_consulta_ok": "2026-12-29T21:26:18.581574",
       "datos_obsoletos": false,
       "estado_hoy": "BAJA_IT",
       "estado_semaforo": "baja",
@@ -13690,16 +13746,16 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:16.122627",
+      "ultima_consulta_ok": "2026-12-29T21:26:18.638606",
       "datos_obsoletos": false,
-      "estado_hoy": "TRABAJANDO",
+      "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (18 días, 55 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (18 días, 56 marcajes)",
       "ultimo_fichaje": {
         "fecha": "29/12/2026",
-        "hora": "12:14:31",
-        "tipo": "Entrada",
-        "isEntrada": true,
+        "hora": "15:40:47",
+        "tipo": "Salida",
+        "isEntrada": false,
         "punto": "PIEC018081 - PIE NO FACTURABLE BARCELONA",
         "descanso": false
       },
@@ -14250,9 +14306,15 @@
                   "tipo": "Entrada",
                   "punto": "PIEC018081 - PIE NO FACTURABLE BARCELONA",
                   "descanso": false
+                },
+                {
+                  "hora": "15:40:47",
+                  "tipo": "Salida",
+                  "punto": "PIEC018081 - PIE NO FACTURABLE BARCELONA",
+                  "descanso": false
                 }
               ],
-              "horas_trabajadas": 4.67,
+              "horas_trabajadas": 8.11,
               "estado": "COMPLETO",
               "turno_previsto": null,
               "retraso_min": null
@@ -14276,14 +14338,14 @@
             "dias_fichados": 18,
             "dias_completos": 18,
             "dias_incompletos": 0,
-            "horas_totales": 117.36,
+            "horas_totales": 120.79,
             "dias_previstos": 22,
             "dias_previstos_sin_fichar": 0,
             "cumplimiento_pct": 81.8
           }
         }
       },
-      "total_fichajes": 55,
+      "total_fichajes": 56,
       "dias_fichados": [
         "01",
         "02",
@@ -14307,6 +14369,14 @@
       "dias_naranja_count": 18,
       "dias_sin_fichar_count": 13,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "15:40:47",
+          "tipo": "Salida",
+          "isEntrada": false,
+          "punto": "PIEC018081 - PIE NO FACTURABLE BARCELONA",
+          "descanso": false
+        },
         {
           "fecha": "29/12/2026",
           "hora": "12:14:31",
@@ -14993,14 +15063,14 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:14.637744",
+      "ultima_consulta_ok": "2026-12-29T21:26:19.745611",
       "datos_obsoletos": false,
-      "estado_hoy": "NO_FICHADO",
+      "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (11 días, 21 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (12 días, 23 marcajes)",
       "ultimo_fichaje": {
-        "fecha": "28/12/2026",
-        "hora": "19:01:13",
+        "fecha": "29/12/2026",
+        "hora": "19:00:37",
         "tipo": "Salida",
         "isEntrada": false,
         "punto": "PROY017209-P1 - DIPSALUT",
@@ -15343,9 +15413,22 @@
               "retraso_min": null
             },
             "29": {
-              "marcajes": [],
-              "horas_trabajadas": 0.0,
-              "estado": "SIN_MARCAJE",
+              "marcajes": [
+                {
+                  "hora": "16:25:07",
+                  "tipo": "Entrada",
+                  "punto": "PROY017209-P1 - DIPSALUT",
+                  "descanso": false
+                },
+                {
+                  "hora": "19:00:37",
+                  "tipo": "Salida",
+                  "punto": "PROY017209-P1 - DIPSALUT",
+                  "descanso": false
+                }
+              ],
+              "horas_trabajadas": 2.59,
+              "estado": "COMPLETO",
               "turno_previsto": null,
               "retraso_min": null
             },
@@ -15365,17 +15448,17 @@
             }
           },
           "resumen": {
-            "dias_fichados": 11,
-            "dias_completos": 10,
+            "dias_fichados": 12,
+            "dias_completos": 11,
             "dias_incompletos": 1,
-            "horas_totales": 43.2,
+            "horas_totales": 45.79,
             "dias_previstos": 22,
             "dias_previstos_sin_fichar": 0,
-            "cumplimiento_pct": 50.0
+            "cumplimiento_pct": 54.5
           }
         }
       },
-      "total_fichajes": 21,
+      "total_fichajes": 23,
       "dias_fichados": [
         "01",
         "02",
@@ -15387,11 +15470,28 @@
         "21",
         "22",
         "23",
-        "28"
+        "28",
+        "29"
       ],
-      "dias_naranja_count": 11,
-      "dias_sin_fichar_count": 20,
+      "dias_naranja_count": 12,
+      "dias_sin_fichar_count": 19,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "19:00:37",
+          "tipo": "Salida",
+          "isEntrada": false,
+          "punto": "PROY017209-P1 - DIPSALUT",
+          "descanso": false
+        },
+        {
+          "fecha": "29/12/2026",
+          "hora": "16:25:07",
+          "tipo": "Entrada",
+          "isEntrada": true,
+          "punto": "PROY017209-P1 - DIPSALUT",
+          "descanso": false
+        },
         {
           "fecha": "28/12/2026",
           "hora": "19:01:13",
@@ -15759,11 +15859,11 @@
           "status": "FICHO"
         },
         "29": {
-          "isOrange": false,
+          "isOrange": true,
           "isCyan": false,
           "isRed": true,
           "isNoContrato": false,
-          "status": "HOY"
+          "status": "FICHO"
         },
         "30": {
           "isOrange": false,
@@ -15806,7 +15906,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:26.445756",
+      "ultima_consulta_ok": "2026-12-29T21:26:30.736560",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "noficha",
@@ -16294,7 +16394,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:19.154779",
+      "ultima_consulta_ok": "2026-12-29T21:26:23.154468",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "noficha",
@@ -16782,14 +16882,14 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:19.651643",
+      "ultima_consulta_ok": "2026-12-29T21:26:23.439817",
       "datos_obsoletos": false,
-      "estado_hoy": "NO_FICHADO",
+      "estado_hoy": "TRABAJANDO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (18 días, 28 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (19 días, 29 marcajes)",
       "ultimo_fichaje": {
-        "fecha": "28/12/2026",
-        "hora": "16:10:01",
+        "fecha": "29/12/2026",
+        "hora": "16:40:18",
         "tipo": "Entrada",
         "isEntrada": true,
         "punto": "PROY011899-P1 - Dependencias Aduanas/Admón Colom",
@@ -17181,9 +17281,16 @@
               "retraso_min": null
             },
             "29": {
-              "marcajes": [],
+              "marcajes": [
+                {
+                  "hora": "16:40:18",
+                  "tipo": "Entrada",
+                  "punto": "PROY011899-P1 - Dependencias Aduanas/Admón Colom",
+                  "descanso": false
+                }
+              ],
               "horas_trabajadas": 0.0,
-              "estado": "SIN_MARCAJE",
+              "estado": "EN_CURSO",
               "turno_previsto": null,
               "retraso_min": null
             },
@@ -17203,17 +17310,17 @@
             }
           },
           "resumen": {
-            "dias_fichados": 18,
+            "dias_fichados": 19,
             "dias_completos": 6,
             "dias_incompletos": 12,
             "horas_totales": 30.4,
             "dias_previstos": 22,
             "dias_previstos_sin_fichar": 0,
-            "cumplimiento_pct": 81.8
+            "cumplimiento_pct": 86.4
           }
         }
       },
-      "total_fichajes": 28,
+      "total_fichajes": 29,
       "dias_fichados": [
         "01",
         "02",
@@ -17232,11 +17339,20 @@
         "22",
         "23",
         "24",
-        "28"
+        "28",
+        "29"
       ],
-      "dias_naranja_count": 18,
-      "dias_sin_fichar_count": 13,
+      "dias_naranja_count": 19,
+      "dias_sin_fichar_count": 12,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "16:40:18",
+          "tipo": "Entrada",
+          "isEntrada": true,
+          "punto": "PROY011899-P1 - Dependencias Aduanas/Admón Colom",
+          "descanso": false
+        },
         {
           "fecha": "28/12/2026",
           "hora": "16:10:01",
@@ -17660,11 +17776,11 @@
           "status": "FICHO"
         },
         "29": {
-          "isOrange": false,
+          "isOrange": true,
           "isCyan": false,
           "isRed": true,
           "isNoContrato": false,
-          "status": "HOY"
+          "status": "FICHO"
         },
         "30": {
           "isOrange": false,
@@ -17707,7 +17823,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:20.478956",
+      "ultima_consulta_ok": "2026-12-29T21:26:23.855837",
       "datos_obsoletos": false,
       "estado_hoy": "BAJA_IT",
       "estado_semaforo": "baja",
@@ -18196,7 +18312,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:36.099316",
+      "ultima_consulta_ok": "2026-12-29T21:26:39.732369",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "noficha",
@@ -18684,7 +18800,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:23.280624",
+      "ultima_consulta_ok": "2026-12-29T21:26:27.074482",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "nook",
@@ -19213,7 +19329,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:23.850200",
+      "ultima_consulta_ok": "2026-12-29T21:26:28.067609",
       "datos_obsoletos": false,
       "estado_hoy": "BAJA_IT",
       "estado_semaforo": "baja",
@@ -19997,7 +20113,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:24.637492",
+      "ultima_consulta_ok": "2026-12-29T21:26:28.517604",
       "datos_obsoletos": false,
       "estado_hoy": "BAJA_IT",
       "estado_semaforo": "baja",
@@ -20486,7 +20602,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:26.636791",
+      "ultima_consulta_ok": "2026-12-29T21:26:31.603971",
       "datos_obsoletos": false,
       "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
@@ -21349,7 +21465,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:28.055860",
+      "ultima_consulta_ok": "2026-12-29T21:26:32.898361",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "ok",
@@ -22402,7 +22518,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:28.976591",
+      "ultima_consulta_ok": "2026-12-29T21:26:33.239739",
       "datos_obsoletos": false,
       "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
@@ -23467,7 +23583,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:30.572825",
+      "ultima_consulta_ok": "2026-12-29T21:26:35.534333",
       "datos_obsoletos": false,
       "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
@@ -24180,7 +24296,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:31.006372",
+      "ultima_consulta_ok": "2026-12-29T21:26:36.286072",
       "datos_obsoletos": false,
       "estado_hoy": "BAJA_IT",
       "estado_semaforo": "baja",
@@ -24669,16 +24785,16 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:32.156483",
+      "ultima_consulta_ok": "2026-12-29T21:26:37.707725",
       "datos_obsoletos": false,
-      "estado_hoy": "TRABAJANDO",
+      "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (17 días, 37 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (17 días, 38 marcajes)",
       "ultimo_fichaje": {
         "fecha": "29/12/2026",
-        "hora": "14:10:05",
-        "tipo": "Entrada",
-        "isEntrada": true,
+        "hora": "20:10:08",
+        "tipo": "Salida",
+        "isEntrada": false,
         "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
         "descanso": false
       },
@@ -25120,10 +25236,16 @@
                   "tipo": "Entrada",
                   "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
                   "descanso": false
+                },
+                {
+                  "hora": "20:10:08",
+                  "tipo": "Salida",
+                  "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
+                  "descanso": false
                 }
               ],
-              "horas_trabajadas": 0.0,
-              "estado": "EN_CURSO",
+              "horas_trabajadas": 6.0,
+              "estado": "COMPLETO",
               "turno_previsto": null,
               "retraso_min": null
             },
@@ -25144,16 +25266,16 @@
           },
           "resumen": {
             "dias_fichados": 17,
-            "dias_completos": 16,
+            "dias_completos": 17,
             "dias_incompletos": 0,
-            "horas_totales": 97.45,
+            "horas_totales": 103.45,
             "dias_previstos": 22,
             "dias_previstos_sin_fichar": 0,
             "cumplimiento_pct": 77.3
           }
         }
       },
-      "total_fichajes": 37,
+      "total_fichajes": 38,
       "dias_fichados": [
         "01",
         "02",
@@ -25176,6 +25298,14 @@
       "dias_naranja_count": 17,
       "dias_sin_fichar_count": 14,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "20:10:08",
+          "tipo": "Salida",
+          "isEntrada": false,
+          "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
+          "descanso": false
+        },
         {
           "fecha": "29/12/2026",
           "hora": "14:10:05",
@@ -25718,16 +25848,16 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:33.218619",
+      "ultima_consulta_ok": "2026-12-29T21:26:38.028363",
       "datos_obsoletos": false,
-      "estado_hoy": "TRABAJANDO",
+      "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (18 días, 35 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (18 días, 36 marcajes)",
       "ultimo_fichaje": {
         "fecha": "29/12/2026",
-        "hora": "10:07:23",
-        "tipo": "Entrada",
-        "isEntrada": true,
+        "hora": "16:29:12",
+        "tipo": "Salida",
+        "isEntrada": false,
         "punto": "SVO06113-P1-C018 - AM-JU-2024-7 LOT 24",
         "descanso": false
       },
@@ -26158,10 +26288,16 @@
                   "tipo": "Entrada",
                   "punto": "SVO06113-P1-C018 - AM-JU-2024-7 LOT 24",
                   "descanso": false
+                },
+                {
+                  "hora": "16:29:12",
+                  "tipo": "Salida",
+                  "punto": "SVO06113-P1-C018 - AM-JU-2024-7 LOT 24",
+                  "descanso": false
                 }
               ],
-              "horas_trabajadas": 0.0,
-              "estado": "EN_CURSO",
+              "horas_trabajadas": 6.36,
+              "estado": "COMPLETO",
               "turno_previsto": null,
               "retraso_min": null
             },
@@ -26182,16 +26318,16 @@
           },
           "resumen": {
             "dias_fichados": 18,
-            "dias_completos": 17,
+            "dias_completos": 18,
             "dias_incompletos": 0,
-            "horas_totales": 112.7,
+            "horas_totales": 119.07,
             "dias_previstos": 22,
             "dias_previstos_sin_fichar": 0,
             "cumplimiento_pct": 81.8
           }
         }
       },
-      "total_fichajes": 35,
+      "total_fichajes": 36,
       "dias_fichados": [
         "01",
         "02",
@@ -26215,6 +26351,14 @@
       "dias_naranja_count": 18,
       "dias_sin_fichar_count": 13,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "16:29:12",
+          "tipo": "Salida",
+          "isEntrada": false,
+          "punto": "SVO06113-P1-C018 - AM-JU-2024-7 LOT 24",
+          "descanso": false
+        },
         {
           "fecha": "29/12/2026",
           "hora": "10:07:23",
@@ -26741,7 +26885,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:34.739157",
+      "ultima_consulta_ok": "2026-12-29T21:26:40.291605",
       "datos_obsoletos": false,
       "estado_hoy": "BAJA_IT",
       "estado_semaforo": "baja",
@@ -27230,7 +27374,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:35.207746",
+      "ultima_consulta_ok": "2026-12-29T21:26:40.968539",
       "datos_obsoletos": false,
       "estado_hoy": "BAJA_IT",
       "estado_semaforo": "baja",
@@ -28122,7 +28266,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:36.390210",
+      "ultima_consulta_ok": "2026-12-29T21:26:42.433524",
       "datos_obsoletos": false,
       "estado_hoy": "FINALIZADO",
       "estado_semaforo": "nook",
@@ -28707,7 +28851,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:37.559942",
+      "ultima_consulta_ok": "2026-12-29T21:26:42.764858",
       "datos_obsoletos": false,
       "estado_hoy": "BAJA_IT",
       "estado_semaforo": "baja",
@@ -29196,7 +29340,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:39.280491",
+      "ultima_consulta_ok": "2026-12-29T21:26:44.614962",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "ok",
@@ -30053,16 +30197,16 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:40.743538",
+      "ultima_consulta_ok": "2026-12-29T21:26:45.150620",
       "datos_obsoletos": false,
-      "estado_hoy": "TRABAJANDO",
+      "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (19 días, 38 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (19 días, 39 marcajes)",
       "ultimo_fichaje": {
         "fecha": "29/12/2026",
-        "hora": "13:00:22",
-        "tipo": "Entrada",
-        "isEntrada": true,
+        "hora": "17:25:04",
+        "tipo": "Salida",
+        "isEntrada": false,
         "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
         "descanso": false
       },
@@ -30512,10 +30656,16 @@
                   "tipo": "Entrada",
                   "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
                   "descanso": false
+                },
+                {
+                  "hora": "17:25:04",
+                  "tipo": "Salida",
+                  "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
+                  "descanso": false
                 }
               ],
-              "horas_trabajadas": 0.0,
-              "estado": "EN_CURSO",
+              "horas_trabajadas": 4.41,
+              "estado": "COMPLETO",
               "turno_previsto": null,
               "retraso_min": null
             },
@@ -30536,16 +30686,16 @@
           },
           "resumen": {
             "dias_fichados": 19,
-            "dias_completos": 18,
+            "dias_completos": 19,
             "dias_incompletos": 0,
-            "horas_totales": 76.84,
+            "horas_totales": 81.25,
             "dias_previstos": 22,
             "dias_previstos_sin_fichar": 0,
             "cumplimiento_pct": 86.4
           }
         }
       },
-      "total_fichajes": 38,
+      "total_fichajes": 39,
       "dias_fichados": [
         "01",
         "02",
@@ -30570,6 +30720,14 @@
       "dias_naranja_count": 19,
       "dias_sin_fichar_count": 12,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "17:25:04",
+          "tipo": "Salida",
+          "isEntrada": false,
+          "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
+          "descanso": false
+        },
         {
           "fecha": "29/12/2026",
           "hora": "13:00:22",
@@ -31120,7 +31278,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:40.724906",
+      "ultima_consulta_ok": "2026-12-29T21:26:45.723986",
       "datos_obsoletos": false,
       "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
@@ -32145,16 +32303,16 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:40.924402",
+      "ultima_consulta_ok": "2026-12-29T21:26:47.122381",
       "datos_obsoletos": false,
-      "estado_hoy": "FINALIZADO",
+      "estado_hoy": "TRABAJANDO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (18 días, 55 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (18 días, 56 marcajes)",
       "ultimo_fichaje": {
         "fecha": "29/12/2026",
-        "hora": "06:01:34",
-        "tipo": "Salida",
-        "isEntrada": false,
+        "hora": "21:50:36",
+        "tipo": "Entrada",
+        "isEntrada": true,
         "punto": "PROY018037-P2-E002, AJUNTAMENT DE FIGUERES",
         "descanso": false
       },
@@ -32705,6 +32863,12 @@
                   "tipo": "Salida",
                   "punto": "PROY018037-P2-E002, AJUNTAMENT DE FIGUERES",
                   "descanso": false
+                },
+                {
+                  "hora": "21:50:36",
+                  "tipo": "Entrada",
+                  "punto": "PROY018037-P2-E002, AJUNTAMENT DE FIGUERES",
+                  "descanso": false
                 }
               ],
               "horas_trabajadas": 6.03,
@@ -32738,7 +32902,7 @@
           }
         }
       },
-      "total_fichajes": 55,
+      "total_fichajes": 56,
       "dias_fichados": [
         "01",
         "03",
@@ -32762,6 +32926,14 @@
       "dias_naranja_count": 18,
       "dias_sin_fichar_count": 13,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "21:50:36",
+          "tipo": "Entrada",
+          "isEntrada": true,
+          "punto": "PROY018037-P2-E002, AJUNTAMENT DE FIGUERES",
+          "descanso": false
+        },
         {
           "fecha": "29/12/2026",
           "hora": "06:01:34",
@@ -33448,14 +33620,14 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:41.891571",
+      "ultima_consulta_ok": "2026-12-29T21:26:47.700709",
       "datos_obsoletos": false,
-      "estado_hoy": "NO_FICHADO",
+      "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (18 días, 37 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (19 días, 39 marcajes)",
       "ultimo_fichaje": {
-        "fecha": "28/12/2026",
-        "hora": "20:40:35",
+        "fecha": "29/12/2026",
+        "hora": "20:43:02",
         "tipo": "Salida",
         "isEntrada": false,
         "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
@@ -33901,9 +34073,22 @@
               "retraso_min": null
             },
             "29": {
-              "marcajes": [],
-              "horas_trabajadas": 0.0,
-              "estado": "SIN_MARCAJE",
+              "marcajes": [
+                {
+                  "hora": "16:00:57",
+                  "tipo": "Entrada",
+                  "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
+                  "descanso": false
+                },
+                {
+                  "hora": "20:43:02",
+                  "tipo": "Salida",
+                  "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
+                  "descanso": false
+                }
+              ],
+              "horas_trabajadas": 4.7,
+              "estado": "COMPLETO",
               "turno_previsto": null,
               "retraso_min": null
             },
@@ -33923,17 +34108,17 @@
             }
           },
           "resumen": {
-            "dias_fichados": 18,
-            "dias_completos": 18,
+            "dias_fichados": 19,
+            "dias_completos": 19,
             "dias_incompletos": 0,
-            "horas_totales": 78.33,
+            "horas_totales": 83.03,
             "dias_previstos": 22,
             "dias_previstos_sin_fichar": 0,
-            "cumplimiento_pct": 81.8
+            "cumplimiento_pct": 86.4
           }
         }
       },
-      "total_fichajes": 37,
+      "total_fichajes": 39,
       "dias_fichados": [
         "01",
         "02",
@@ -33952,11 +34137,28 @@
         "22",
         "23",
         "24",
-        "28"
+        "28",
+        "29"
       ],
-      "dias_naranja_count": 18,
-      "dias_sin_fichar_count": 13,
+      "dias_naranja_count": 19,
+      "dias_sin_fichar_count": 12,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "20:43:02",
+          "tipo": "Salida",
+          "isEntrada": false,
+          "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
+          "descanso": false
+        },
+        {
+          "fecha": "29/12/2026",
+          "hora": "16:00:57",
+          "tipo": "Entrada",
+          "isEntrada": true,
+          "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
+          "descanso": false
+        },
         {
           "fecha": "28/12/2026",
           "hora": "20:40:35",
@@ -34452,11 +34654,11 @@
           "status": "FICHO"
         },
         "29": {
-          "isOrange": false,
+          "isOrange": true,
           "isCyan": false,
           "isRed": true,
           "isNoContrato": false,
-          "status": "HOY"
+          "status": "FICHO"
         },
         "30": {
           "isOrange": false,
@@ -34499,7 +34701,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:43.480197",
+      "ultima_consulta_ok": "2026-12-29T21:26:49.302119",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "ok",
@@ -35236,7 +35438,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:45.075790",
+      "ultima_consulta_ok": "2026-12-29T21:26:49.999188",
       "datos_obsoletos": false,
       "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
@@ -36955,7 +37157,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:52.998896",
+      "ultima_consulta_ok": "2026-12-29T21:26:58.425302",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "noficha",
@@ -37443,17 +37645,17 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:45.197758",
+      "ultima_consulta_ok": "2026-12-29T21:26:51.876489",
       "datos_obsoletos": false,
-      "estado_hoy": "TRABAJANDO",
+      "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (18 días, 31 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (18 días, 32 marcajes)",
       "ultimo_fichaje": {
         "fecha": "29/12/2026",
-        "hora": "06:28:57",
-        "tipo": "Entrada",
-        "isEntrada": true,
-        "punto": "SVO00498-P1-C018 - Conservación, mnto y limpieza Castell-Pl",
+        "hora": "19:45:11",
+        "tipo": "Salida",
+        "isEntrada": false,
+        "punto": "PROY012209-P1 - Conservació i manteniment vies publiques",
         "descanso": false
       },
       "meses": {
@@ -37859,10 +38061,16 @@
                   "tipo": "Entrada",
                   "punto": "SVO00498-P1-C018 - Conservación, mnto y limpieza Castell-Pl",
                   "descanso": false
+                },
+                {
+                  "hora": "19:45:11",
+                  "tipo": "Salida",
+                  "punto": "PROY012209-P1 - Conservació i manteniment vies publiques",
+                  "descanso": false
                 }
               ],
-              "horas_trabajadas": 0.0,
-              "estado": "EN_CURSO",
+              "horas_trabajadas": 13.27,
+              "estado": "COMPLETO",
               "turno_previsto": null,
               "retraso_min": null
             },
@@ -37883,16 +38091,16 @@
           },
           "resumen": {
             "dias_fichados": 18,
-            "dias_completos": 11,
+            "dias_completos": 12,
             "dias_incompletos": 6,
-            "horas_totales": 88.15,
+            "horas_totales": 101.43,
             "dias_previstos": 22,
             "dias_previstos_sin_fichar": 0,
             "cumplimiento_pct": 81.8
           }
         }
       },
-      "total_fichajes": 31,
+      "total_fichajes": 32,
       "dias_fichados": [
         "01",
         "02",
@@ -37916,6 +38124,14 @@
       "dias_naranja_count": 18,
       "dias_sin_fichar_count": 13,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "19:45:11",
+          "tipo": "Salida",
+          "isEntrada": false,
+          "punto": "PROY012209-P1 - Conservació i manteniment vies publiques",
+          "descanso": false
+        },
         {
           "fecha": "29/12/2026",
           "hora": "06:28:57",
@@ -38410,16 +38626,16 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:46.166585",
+      "ultima_consulta_ok": "2026-12-29T21:26:52.669131",
       "datos_obsoletos": false,
-      "estado_hoy": "TRABAJANDO",
+      "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (20 días, 47 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (20 días, 48 marcajes)",
       "ultimo_fichaje": {
         "fecha": "29/12/2026",
-        "hora": "09:48:56",
-        "tipo": "Entrada",
-        "isEntrada": true,
+        "hora": "18:30:52",
+        "tipo": "Salida",
+        "isEntrada": false,
         "punto": "PROY018037-P2-E002, AJUNTAMENT DE FIGUERES",
         "descanso": false
       },
@@ -38924,10 +39140,16 @@
                   "tipo": "Entrada",
                   "punto": "PROY018037-P2-E002, AJUNTAMENT DE FIGUERES",
                   "descanso": false
+                },
+                {
+                  "hora": "18:30:52",
+                  "tipo": "Salida",
+                  "punto": "PROY018037-P2-E002, AJUNTAMENT DE FIGUERES",
+                  "descanso": false
                 }
               ],
-              "horas_trabajadas": 0.0,
-              "estado": "EN_CURSO",
+              "horas_trabajadas": 8.7,
+              "estado": "COMPLETO",
               "turno_previsto": null,
               "retraso_min": null
             },
@@ -38948,16 +39170,16 @@
           },
           "resumen": {
             "dias_fichados": 20,
-            "dias_completos": 19,
+            "dias_completos": 20,
             "dias_incompletos": 0,
-            "horas_totales": 116.89,
+            "horas_totales": 125.59,
             "dias_previstos": 22,
             "dias_previstos_sin_fichar": 0,
             "cumplimiento_pct": 90.9
           }
         }
       },
-      "total_fichajes": 47,
+      "total_fichajes": 48,
       "dias_fichados": [
         "01",
         "02",
@@ -38983,6 +39205,14 @@
       "dias_naranja_count": 20,
       "dias_sin_fichar_count": 11,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "18:30:52",
+          "tipo": "Salida",
+          "isEntrada": false,
+          "punto": "PROY018037-P2-E002, AJUNTAMENT DE FIGUERES",
+          "descanso": false
+        },
         {
           "fecha": "29/12/2026",
           "hora": "09:48:56",
@@ -39605,7 +39835,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:47.730167",
+      "ultima_consulta_ok": "2026-12-29T21:26:53.956781",
       "datos_obsoletos": false,
       "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
@@ -40660,7 +40890,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:49.952696",
+      "ultima_consulta_ok": "2026-12-29T21:26:54.575368",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "ok",
@@ -41623,7 +41853,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:49.441715",
+      "ultima_consulta_ok": "2026-12-29T21:26:56.674080",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "ok",
@@ -43130,7 +43360,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:50.368295",
+      "ultima_consulta_ok": "2026-12-29T21:26:57.278955",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "ok",
@@ -43781,7 +44011,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:51.865743",
+      "ultima_consulta_ok": "2026-12-29T21:26:58.373882",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "ok",
@@ -44398,7 +44628,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:53.548845",
+      "ultima_consulta_ok": "2026-12-29T21:26:59.684509",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "nook",
@@ -45003,7 +45233,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:54.222531",
+      "ultima_consulta_ok": "2026-12-29T21:27:01.474813",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "ok",
@@ -45760,7 +45990,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:54.627543",
+      "ultima_consulta_ok": "2026-12-29T21:27:02.067293",
       "datos_obsoletos": false,
       "estado_hoy": "BAJA_IT",
       "estado_semaforo": "baja",
@@ -46249,16 +46479,16 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:56.031596",
+      "ultima_consulta_ok": "2026-12-29T21:27:03.178160",
       "datos_obsoletos": false,
-      "estado_hoy": "TRABAJANDO",
+      "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (17 días, 31 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (17 días, 32 marcajes)",
       "ultimo_fichaje": {
         "fecha": "29/12/2026",
-        "hora": "15:13:26",
-        "tipo": "Entrada",
-        "isEntrada": true,
+        "hora": "20:58:57",
+        "tipo": "Salida",
+        "isEntrada": false,
         "punto": "PROY015730-P1 - LIMPIEZA INDRA  ROC BORONAT",
         "descanso": false
       },
@@ -46664,10 +46894,16 @@
                   "tipo": "Entrada",
                   "punto": "PROY015730-P1 - LIMPIEZA INDRA  ROC BORONAT",
                   "descanso": false
+                },
+                {
+                  "hora": "20:58:57",
+                  "tipo": "Salida",
+                  "punto": "PROY015730-P1 - LIMPIEZA INDRA  ROC BORONAT",
+                  "descanso": false
                 }
               ],
-              "horas_trabajadas": 0.0,
-              "estado": "EN_CURSO",
+              "horas_trabajadas": 5.76,
+              "estado": "COMPLETO",
               "turno_previsto": null,
               "retraso_min": null
             },
@@ -46688,16 +46924,16 @@
           },
           "resumen": {
             "dias_fichados": 17,
-            "dias_completos": 14,
+            "dias_completos": 15,
             "dias_incompletos": 2,
-            "horas_totales": 87.54,
+            "horas_totales": 93.3,
             "dias_previstos": 22,
             "dias_previstos_sin_fichar": 0,
             "cumplimiento_pct": 77.3
           }
         }
       },
-      "total_fichajes": 31,
+      "total_fichajes": 32,
       "dias_fichados": [
         "03",
         "04",
@@ -46720,6 +46956,14 @@
       "dias_naranja_count": 17,
       "dias_sin_fichar_count": 14,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "20:58:57",
+          "tipo": "Salida",
+          "isEntrada": false,
+          "punto": "PROY015730-P1 - LIMPIEZA INDRA  ROC BORONAT",
+          "descanso": false
+        },
         {
           "fecha": "29/12/2026",
           "hora": "15:13:26",
@@ -47214,7 +47458,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:57.364943",
+      "ultima_consulta_ok": "2026-12-29T21:27:03.246595",
       "datos_obsoletos": false,
       "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
@@ -47867,7 +48111,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:57.857416",
+      "ultima_consulta_ok": "2026-12-29T21:27:04.492117",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "noficha",
@@ -48355,14 +48599,14 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:58.524363",
+      "ultima_consulta_ok": "2026-12-29T21:27:06.720754",
       "datos_obsoletos": false,
-      "estado_hoy": "NO_FICHADO",
+      "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (18 días, 36 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (19 días, 38 marcajes)",
       "ultimo_fichaje": {
-        "fecha": "28/12/2026",
-        "hora": "11:49:06",
+        "fecha": "29/12/2026",
+        "hora": "18:41:51",
         "tipo": "Salida",
         "isEntrada": false,
         "punto": "SVO08090-P1-C018 - Calonge",
@@ -48802,9 +49046,22 @@
               "retraso_min": null
             },
             "29": {
-              "marcajes": [],
-              "horas_trabajadas": 0.0,
-              "estado": "SIN_MARCAJE",
+              "marcajes": [
+                {
+                  "hora": "16:38:04",
+                  "tipo": "Entrada",
+                  "punto": "SVO08090-P1-C018 - Calonge",
+                  "descanso": false
+                },
+                {
+                  "hora": "18:41:51",
+                  "tipo": "Salida",
+                  "punto": "SVO08090-P1-C018 - Calonge",
+                  "descanso": false
+                }
+              ],
+              "horas_trabajadas": 2.06,
+              "estado": "COMPLETO",
               "turno_previsto": null,
               "retraso_min": null
             },
@@ -48824,17 +49081,17 @@
             }
           },
           "resumen": {
-            "dias_fichados": 18,
-            "dias_completos": 18,
+            "dias_fichados": 19,
+            "dias_completos": 19,
             "dias_incompletos": 0,
-            "horas_totales": 36.62,
+            "horas_totales": 38.69,
             "dias_previstos": 22,
             "dias_previstos_sin_fichar": 0,
-            "cumplimiento_pct": 81.8
+            "cumplimiento_pct": 86.4
           }
         }
       },
-      "total_fichajes": 36,
+      "total_fichajes": 38,
       "dias_fichados": [
         "01",
         "02",
@@ -48853,11 +49110,28 @@
         "22",
         "23",
         "24",
-        "28"
+        "28",
+        "29"
       ],
-      "dias_naranja_count": 18,
-      "dias_sin_fichar_count": 13,
+      "dias_naranja_count": 19,
+      "dias_sin_fichar_count": 12,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "18:41:51",
+          "tipo": "Salida",
+          "isEntrada": false,
+          "punto": "SVO08090-P1-C018 - Calonge",
+          "descanso": false
+        },
+        {
+          "fecha": "29/12/2026",
+          "hora": "16:38:04",
+          "tipo": "Entrada",
+          "isEntrada": true,
+          "punto": "SVO08090-P1-C018 - Calonge",
+          "descanso": false
+        },
         {
           "fecha": "28/12/2026",
           "hora": "11:49:06",
@@ -49345,11 +49619,11 @@
           "status": "FICHO"
         },
         "29": {
-          "isOrange": false,
+          "isOrange": true,
           "isCyan": false,
           "isRed": true,
           "isNoContrato": false,
-          "status": "HOY"
+          "status": "FICHO"
         },
         "30": {
           "isOrange": false,
@@ -49392,7 +49666,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:17:58.957098",
+      "ultima_consulta_ok": "2026-12-29T21:27:06.803161",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "nook",
@@ -49905,14 +50179,14 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:18:00.380734",
+      "ultima_consulta_ok": "2026-12-29T21:27:07.845289",
       "datos_obsoletos": false,
       "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (22 días, 80 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (22 días, 82 marcajes)",
       "ultimo_fichaje": {
         "fecha": "29/12/2026",
-        "hora": "09:41:31",
+        "hora": "17:44:02",
         "tipo": "Salida",
         "isEntrada": false,
         "punto": "PROY014012-P2-C001 - UNISONO BARCELONA",
@@ -50619,9 +50893,21 @@
                   "tipo": "Salida",
                   "punto": "PROY014012-P2-C001 - UNISONO BARCELONA",
                   "descanso": false
+                },
+                {
+                  "hora": "16:04:42",
+                  "tipo": "Entrada",
+                  "punto": "PROY014012-P2-C001 - UNISONO BARCELONA",
+                  "descanso": false
+                },
+                {
+                  "hora": "17:44:02",
+                  "tipo": "Salida",
+                  "punto": "PROY014012-P2-C001 - UNISONO BARCELONA",
+                  "descanso": false
                 }
               ],
-              "horas_trabajadas": 3.85,
+              "horas_trabajadas": 5.51,
               "estado": "COMPLETO",
               "turno_previsto": null,
               "retraso_min": null
@@ -50645,14 +50931,14 @@
             "dias_fichados": 22,
             "dias_completos": 22,
             "dias_incompletos": 0,
-            "horas_totales": 117.44,
+            "horas_totales": 119.09,
             "dias_previstos": 22,
             "dias_previstos_sin_fichar": 0,
             "cumplimiento_pct": 100.0
           }
         }
       },
-      "total_fichajes": 80,
+      "total_fichajes": 82,
       "dias_fichados": [
         "01",
         "02",
@@ -50680,6 +50966,22 @@
       "dias_naranja_count": 22,
       "dias_sin_fichar_count": 9,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "17:44:02",
+          "tipo": "Salida",
+          "isEntrada": false,
+          "punto": "PROY014012-P2-C001 - UNISONO BARCELONA",
+          "descanso": false
+        },
+        {
+          "fecha": "29/12/2026",
+          "hora": "16:04:42",
+          "tipo": "Entrada",
+          "isEntrada": true,
+          "punto": "PROY014012-P2-C001 - UNISONO BARCELONA",
+          "descanso": false
+        },
         {
           "fecha": "29/12/2026",
           "hora": "09:41:31",
@@ -51566,7 +51868,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:18:09.755705",
+      "ultima_consulta_ok": "2026-12-29T21:27:16.158022",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "noficha",
@@ -52054,14 +52356,14 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:18:03.219201",
+      "ultima_consulta_ok": "2026-12-29T21:27:09.300973",
       "datos_obsoletos": false,
-      "estado_hoy": "NO_FICHADO",
+      "estado_hoy": "FINALIZADO",
       "estado_semaforo": "ok",
-      "diagnostico": "🟢 Ficha con regularidad (4 días, 9 marcajes)",
+      "diagnostico": "🟢 Ficha con regularidad (5 días, 11 marcajes)",
       "ultimo_fichaje": {
-        "fecha": "28/12/2026",
-        "hora": "20:52:01",
+        "fecha": "29/12/2026",
+        "hora": "20:53:43",
         "tipo": "Salida",
         "isEntrada": false,
         "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
@@ -52325,9 +52627,22 @@
               "retraso_min": null
             },
             "29": {
-              "marcajes": [],
-              "horas_trabajadas": 0.0,
-              "estado": "SIN_MARCAJE",
+              "marcajes": [
+                {
+                  "hora": "16:46:58",
+                  "tipo": "Entrada",
+                  "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
+                  "descanso": false
+                },
+                {
+                  "hora": "20:53:43",
+                  "tipo": "Salida",
+                  "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
+                  "descanso": false
+                }
+              ],
+              "horas_trabajadas": 4.11,
+              "estado": "COMPLETO",
               "turno_previsto": null,
               "retraso_min": null
             },
@@ -52347,26 +52662,43 @@
             }
           },
           "resumen": {
-            "dias_fichados": 4,
-            "dias_completos": 4,
+            "dias_fichados": 5,
+            "dias_completos": 5,
             "dias_incompletos": 0,
-            "horas_totales": 10.91,
+            "horas_totales": 15.03,
             "dias_previstos": 22,
             "dias_previstos_sin_fichar": 0,
-            "cumplimiento_pct": 18.2
+            "cumplimiento_pct": 22.7
           }
         }
       },
-      "total_fichajes": 9,
+      "total_fichajes": 11,
       "dias_fichados": [
         "17",
         "23",
         "24",
-        "28"
+        "28",
+        "29"
       ],
-      "dias_naranja_count": 4,
-      "dias_sin_fichar_count": 27,
+      "dias_naranja_count": 5,
+      "dias_sin_fichar_count": 26,
       "fichajes": [
+        {
+          "fecha": "29/12/2026",
+          "hora": "20:53:43",
+          "tipo": "Salida",
+          "isEntrada": false,
+          "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
+          "descanso": false
+        },
+        {
+          "fecha": "29/12/2026",
+          "hora": "16:46:58",
+          "tipo": "Entrada",
+          "isEntrada": true,
+          "punto": "PROY015730-P2-C018 - LIMPIEZA INDRA  ROC BORONAT",
+          "descanso": false
+        },
         {
           "fecha": "28/12/2026",
           "hora": "20:52:01",
@@ -52638,11 +52970,11 @@
           "status": "FICHO"
         },
         "29": {
-          "isOrange": false,
+          "isOrange": true,
           "isCyan": false,
           "isRed": true,
           "isNoContrato": false,
-          "status": "HOY"
+          "status": "FICHO"
         },
         "30": {
           "isOrange": false,
@@ -52685,7 +53017,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:18:10.809922",
+      "ultima_consulta_ok": "2026-12-29T21:27:19.348273",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "noficha",
@@ -53173,7 +53505,7 @@
       "sync_ok": true,
       "sync_error": null,
       "intentos": 1,
-      "ultima_consulta_ok": "2026-12-29T14:18:03.354796",
+      "ultima_consulta_ok": "2026-12-29T21:27:11.397538",
       "datos_obsoletos": false,
       "estado_hoy": "NO_FICHADO",
       "estado_semaforo": "ok",
